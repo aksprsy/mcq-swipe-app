@@ -1,0 +1,96 @@
+{
+  "subject": "English",
+  "source": "Pinnacle",
+  "chapters": [
+    {
+      "order": 1,
+      "chapter": "Spot the Error",
+      "file": "01_spot_the_error.json",
+      "total_questions": 697
+    },
+    {
+      "order": 2,
+      "chapter": "Sentence Improvement",
+      "file": "02_sentence_improvement.json",
+      "total_questions": 739
+    },
+    {
+      "order": 3,
+      "chapter": "Narration",
+      "file": "03_narration.json",
+      "total_questions": 238
+    },
+    {
+      "order": 4,
+      "chapter": "Active passive",
+      "file": "04_active_passive.json",
+      "total_questions": 250
+    },
+    {
+      "order": 5,
+      "chapter": "Para jumble",
+      "file": "05_para_jumble.json",
+      "total_questions": 330
+    },
+    {
+      "order": 6,
+      "chapter": "Fill in the blanks",
+      "file": "06_fill_in_the_blanks.json",
+      "total_questions": 656
+    },
+    {
+      "order": 7,
+      "chapter": "Cloze Test",
+      "file": "07_cloze_test.json",
+      "total_questions": 668
+    },
+    {
+      "order": 8,
+      "chapter": "Comprehension",
+      "file": "08_comprehension.json",
+      "total_questions": 297
+    },
+    {
+      "order": 9,
+      "chapter": "One Word Substitution",
+      "file": "09_one_word_substitution.json",
+      "total_questions": 678
+    },
+    {
+      "order": 10,
+      "chapter": "Idioms",
+      "file": "10_idioms.json",
+      "total_questions": 761
+    },
+    {
+      "order": 11,
+      "chapter": "Synonyms",
+      "file": "11_synonyms.json",
+      "total_questions": 762
+    },
+    {
+      "order": 12,
+      "chapter": "Antonyms",
+      "file": "12_antonyms.json",
+      "total_questions": 740
+    },
+    {
+      "order": 13,
+      "chapter": "Spelling check",
+      "file": "13_spelling_check.json",
+      "total_questions": 653
+    },
+    {
+      "order": 14,
+      "chapter": "Homonyms",
+      "file": "14_homonyms.json",
+      "total_questions": 118
+    },
+    {
+      "order": 15,
+      "chapter": "Miscellaneous",
+      "file": "15_miscellaneous.json",
+      "total_questions": 12
+    }
+  ]
+}
