@@ -139,11 +139,10 @@
       box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.65);
     }
 
-    /* ===== Advanced Emote-Style Radial Wheel ===== */
+    /* ===== Crystal-Clear Emote-Style Radial Wheel (NO blur) ===== */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 6, 23, 0.42);
-      backdrop-filter: blur(2px);
+      background: rgba(2, 6, 23, 0.14); /* Very light tint, zero blur */
       pointer-events: none;
       opacity: 0; visibility: hidden;
       transition: opacity 0.14s ease, visibility 0.14s ease;
@@ -166,17 +165,16 @@
     .wheel-ring {
       position: absolute; inset: 12px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 23, 42, 0.42) 32%, rgba(15, 23, 42, 0.88) 100%);
-      border: 1.5px solid rgba(148, 163, 184, 0.35);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(56, 189, 248, 0.14);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.22) 32%, rgba(15, 23, 42, 0.62) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.12);
       overflow: hidden;
     }
-    /* Diagonal quadrant cross lines */
     .wheel-ring::before, .wheel-ring::after {
       content: "";
       position: absolute; left: 50%; top: 50%;
       width: 100%; height: 1px;
-      background: rgba(148, 163, 184, 0.22);
+      background: rgba(148, 163, 184, 0.26);
       transform-origin: center;
     }
     .wheel-ring::before { transform: translate(-50%, -50%) rotate(45deg); }
@@ -188,13 +186,13 @@
       border-radius: 50%;
       opacity: 0;
       transition: opacity 0.1s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
-      background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.42) 0deg 90deg, transparent 90deg 360deg);
+      background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.46) 0deg 90deg, transparent 90deg 360deg);
     }
     .wheel-arc.active { opacity: 1; }
-    .wheel-arc.dir-b { transform: rotate(0deg); }    /* Up */
-    .wheel-arc.dir-c { transform: rotate(90deg); }   /* Right */
-    .wheel-arc.dir-d { transform: rotate(180deg); }  /* Down */
-    .wheel-arc.dir-a { transform: rotate(270deg); }  /* Left */
+    .wheel-arc.dir-b { transform: rotate(0deg); }
+    .wheel-arc.dir-c { transform: rotate(90deg); }
+    .wheel-arc.dir-d { transform: rotate(180deg); }
+    .wheel-arc.dir-a { transform: rotate(270deg); }
 
     /* Expanding shockwave pulse on answer */
     .wheel-burst {
@@ -230,7 +228,7 @@
       position: absolute; width: 52px; height: 52px;
       border-radius: 50%;
       background: rgba(30, 41, 59, 0.92);
-      border: 2px solid rgba(148, 163, 184, 0.45);
+      border: 2px solid rgba(148, 163, 184, 0.55);
       color: #f8fafc; font-size: 18px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
@@ -243,10 +241,10 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
       transform: translate(-50%, -50%) scale(1.22);
     }
-    .w-a { left: 26px;  top: 122px; }  /* Left */
-    .w-b { left: 122px; top: 26px;  }  /* Up */
-    .w-c { left: 218px; top: 122px; }  /* Right */
-    .w-d { left: 122px; top: 218px; }  /* Down */
+    .w-a { left: 26px;  top: 122px; }
+    .w-b { left: 122px; top: 26px;  }
+    .w-c { left: 218px; top: 122px; }
+    .w-d { left: 122px; top: 218px; }
 
     /* Center hub */
     .w-center {
@@ -254,7 +252,7 @@
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: rgba(15, 23, 42, 0.94);
-      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
       color: var(--text); font-size: 12px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; text-align: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
@@ -403,12 +401,13 @@
         let lpTimer = null;
         let wasLP = false;
         let moved = false;
-        let sx = 0;
+        let sx = 0, sy = 0;
 
         el.addEventListener("touchstart", (e) => {
           wasLP = false;
           moved = false;
           sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
           lpTimer = setTimeout(() => {
             if (!moved) {
               wasLP = true;
@@ -418,7 +417,7 @@
         }, { passive: true });
 
         el.addEventListener("touchmove", (e) => {
-          if (Math.abs(e.touches[0].clientX - sx) > 8) {
+          if (Math.hypot(e.touches[0].clientX - sx, e.touches[0].clientY - sy) > 8) {
             moved = true;
             clearTimeout(lpTimer);
           }
@@ -463,25 +462,26 @@
       }
     }
 
-    // Slide directly across the freeze pane (left/right) to step between questions
+    // Track drag globally on window so you can pull down from the freeze pane into open space and scrub left/right
     function setupFreezePaneSwipe() {
       const strip = document.getElementById("bubbleStrip");
+      let scrubbing = false;
       let startX = 0;
       let accum = 0;
       const STEP_PX = 28;
 
       strip.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
+        scrubbing = true;
         startX = e.touches[0].clientX;
         accum = 0;
       }, { passive: true });
 
-      strip.addEventListener("touchmove", (e) => {
-        if (e.touches.length !== 1) return;
+      window.addEventListener("touchmove", (e) => {
+        if (!scrubbing || e.touches.length !== 1) return;
+        e.preventDefault();
         const x = e.touches[0].clientX;
-        const dx = x - startX;
-        if (Math.abs(dx) > 4) e.preventDefault();
-        accum += dx;
+        accum += x - startX;
         startX = x;
 
         const qs = visibleQs();
@@ -504,6 +504,9 @@
           renderBar();
         }
       }, { passive: false });
+
+      window.addEventListener("touchend", () => { scrubbing = false; });
+      window.addEventListener("touchcancel", () => { scrubbing = false; });
     }
 
     // Center-line active page tracker
@@ -542,7 +545,7 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 380);
     }
 
-    // Advanced Emote-Style Radial Wheel
+    // Crystal-Clear Emote-Style Radial Wheel (stays open while you browse options until you lift your finger)
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const overlay = document.getElementById("wheelOverlay");
@@ -623,7 +626,6 @@
         STATE.picked[qNum] = currentChoice;
         saveStore();
 
-        // Trigger fancy burst + center status + edge flash
         locking = true;
         triggerEdgeFlash(isCorrect);
         burst.className = "wheel-burst";
