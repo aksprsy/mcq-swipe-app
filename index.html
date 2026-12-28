@@ -298,6 +298,7 @@
       margin-bottom: 10px;
       background: #ffffff;
       border: 1px solid var(--border);
+      cursor: zoom-in;
     }
     .sol-img {
       width: 100%;
@@ -307,6 +308,7 @@
       margin-top: 6px;
       background: #ffffff;
       border: 1px solid var(--border);
+      cursor: zoom-in;
     }
     .opts {
       display: flex;
@@ -397,11 +399,49 @@
       text-align: center;
     }
     .hidden { display: none !important; }
+
+    /* Fullscreen Image Zoom Lightbox */
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: auto;
+      touch-action: pinch-zoom pan-x pan-y;
+    }
+    .img-modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      touch-action: pinch-zoom pan-x pan-y;
+    }
+    .img-modal-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10000;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="topbar">
+      <button id="homeBtn" class="icon-btn hidden" onclick="goHome()" title="Home">🏠</button>
       <button id="backBtn" class="icon-btn hidden" onclick="goBack()">← Back</button>
       <div id="topTitle" class="topbar-title">MCQ Swipe Wheel</div>
       <button id="modeBtn" class="icon-btn hidden" onclick="toggleMode()">Quiz</button>
@@ -410,6 +450,12 @@
     </div>
 
     <div id="viewContainer"></div>
+  </div>
+
+  <!-- Lightbox Modal for Tap-to-Zoom Images -->
+  <div id="imgModal" class="img-modal hidden" onclick="closeImgModal(event)">
+    <button class="img-modal-close" onclick="closeImgModal(event)">×</button>
+    <img id="imgModalSrc" src="" alt="Zoomed image" />
   </div>
 
   <script>
@@ -508,6 +554,20 @@
       render();
     }
 
+    function openImgModal(src) {
+      const modal = document.getElementById("imgModal");
+      const img = document.getElementById("imgModalSrc");
+      if (!modal || !img) return;
+      img.src = src;
+      modal.classList.remove("hidden");
+    }
+
+    function closeImgModal(e) {
+      if (e && e.target && e.target.id === "imgModalSrc") return;
+      const modal = document.getElementById("imgModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
     function formatPassage(text, qId) {
       if (!text) return "";
       const esc = text
@@ -567,6 +627,12 @@
       return LIBRARY[STATE.subjectIdx].books[STATE.bookIdx].basePath;
     }
 
+    function goHome() {
+      STATE.screen = "subjects";
+      STATE.showPassage = false;
+      render();
+    }
+
     function goBack() {
       const order = {
         books: "subjects",
@@ -580,6 +646,7 @@
     }
 
     function render() {
+      const homeBtn = document.getElementById("homeBtn");
       const backBtn = document.getElementById("backBtn");
       const modeBtn = document.getElementById("modeBtn");
       const topTitle = document.getElementById("topTitle");
@@ -587,6 +654,7 @@
       const container = document.getElementById("viewContainer");
 
       soundBtn.textContent = STATE.sound ? "🔊" : "🔇";
+      homeBtn.classList.toggle("hidden", STATE.screen === "subjects");
       backBtn.classList.toggle("hidden", STATE.screen === "subjects");
       modeBtn.classList.toggle("hidden", STATE.screen !== "quiz");
       modeBtn.textContent = STATE.mode === "quiz" ? "Quiz" : "Study";
@@ -696,12 +764,12 @@
               <div class="item-sub" style="margin-bottom:4px">Q.${q.id} • Ans: <strong style="color:var(--green)">${(q.answer || "?").toUpperCase()}</strong></div>
               ${q.passage ? `<div class="passage-box">${formatPassage(q.passage, q.id)}</div>` : ""}
               ${q.question ? `<div class="q-text">${q.question}</div>` : ""}
-              ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" loading="lazy" />` : ""}
+              ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" loading="lazy" onclick="openImgModal(this.src)" />` : ""}
               ${!q.image && q.answer && q.options?.[q.answer] ? `<div class="item-sub">Correct: (${q.answer}) ${q.options[q.answer]}</div>` : ""}
               ${q.explanation || q.solution_image ? `
                 <div class="exp-box">
                   ${q.explanation ? `<div>${q.explanation}</div>` : ""}
-                  ${q.solution_image ? `<img class="sol-img" src="${basePath + q.solution_image}" alt="Sol.${q.id}" loading="lazy" />` : ""}
+                  ${q.solution_image ? `<img class="sol-img" src="${basePath + q.solution_image}" alt="Sol.${q.id}" loading="lazy" onclick="openImgModal(this.src)" />` : ""}
                 </div>
               ` : ""}
             </div>
@@ -758,13 +826,13 @@
             <div id="qCard" class="q-card">
               ${passageHtml}
               ${q.question ? `<div class="q-text"><strong>Q.${q.id}.</strong> ${q.question}</div>` : `<div class="q-text"><strong>Q.${q.id}.</strong></div>`}
-              ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" />` : ""}
+              ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" onclick="openImgModal(this.src)" />` : ""}
               <div class="opts">${optsHtml}</div>
               ${showAnswer ? `
                 <div class="exp-box">
                   <strong>Answer: (${(q.answer || "?").toUpperCase()})</strong>
                   ${q.explanation ? `<div style="margin-top:4px">${q.explanation}</div>` : ""}
-                  ${q.solution_image ? `<img class="sol-img" src="${basePath + q.solution_image}" alt="Sol.${q.id}" />` : ""}
+                  ${q.solution_image ? `<img class="sol-img" src="${basePath + q.solution_image}" alt="Sol.${q.id}" onclick="openImgModal(this.src)" />` : ""}
                 </div>
               ` : ""}
             </div>
@@ -921,7 +989,7 @@
       }
 
       function onStart(e) {
-        if (e.target.closest("button") || e.target.closest(".passage-box")) return;
+        if (e.target.closest("button") || e.target.closest(".passage-box") || e.target.closest("img")) return;
         const pt = e.touches ? e.touches[0] : e;
         active = true;
         startX = pt.clientX;
