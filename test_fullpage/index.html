@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <title>Number System — Full-Page OMR Prototype</title>
+  <title>Number System — Full-Page OMR</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -35,21 +35,41 @@
       user-select: none; -webkit-touch-callout: none;
     }
     .bar-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      flex-wrap: wrap;
+    }
+    .left-meta, .right-tools {
+      display: flex; align-items: center; gap: 4px;
     }
     .page-badge {
       font-size: 11px; font-weight: 700; color: var(--accent);
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap;
     }
-    .filters { display: flex; gap: 4px; }
-    .f-btn {
+    .stat-pill {
+      font-size: 10px; font-weight: 700; color: var(--text);
+      background: var(--bar); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .timer-btn {
+      font-size: 10px; font-weight: 700; color: var(--muted);
+      background: var(--bar); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 7px; cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-btn.running {
+      color: #dcfce7; border-color: var(--green); background: rgba(34, 197, 94, 0.18);
+    }
+
+    .filters { display: flex; gap: 3px; }
+    .f-btn, .tool-btn {
       font-size: 10.5px; font-weight: 600; color: var(--muted);
       background: var(--bar); border: 1px solid var(--border);
-      border-radius: 6px; padding: 2px 7px; cursor: pointer;
+      border-radius: 6px; padding: 2px 6px; cursor: pointer;
     }
     .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .tool-btn { font-size: 11px; padding: 2px 5px; color: var(--text); }
 
     /* Compact multi-row bubble strip */
     .bubble-strip {
@@ -123,6 +143,11 @@
       background: linear-gradient(135deg, #dc2626, #ef4444);
       border: 1.5px solid #fee2e2;
       box-shadow: 0 0 20px rgba(239, 68, 68, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .result-toast.info {
+      background: rgba(30, 41, 59, 0.96);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
     }
 
     /* Continuous Vertical Page Stack */
@@ -285,16 +310,55 @@
       display: flex; align-items: center; justify-content: center; text-align: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
+
+    /* Backup / Restore Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 1200;
+      background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 360px;
+      background: var(--bar); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .modal textarea {
+      width: 100%; height: 110px;
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px; font-size: 11px; font-family: monospace;
+      resize: none;
+    }
+    .modal-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+    .m-btn {
+      font-size: 11.5px; font-weight: 700; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; cursor: pointer;
+    }
+    .m-btn.primary { background: var(--accent); border-color: var(--accent); color: #0f172a; }
   </style>
 </head>
 <body>
   <div class="top-bar" id="topBar">
     <div class="bar-row">
-      <div id="pageBadge" class="page-badge">p.13</div>
-      <div class="filters">
-        <button class="f-btn active" data-f="all" onclick="setFilter('all')">All</button>
-        <button class="f-btn" data-f="wrong" onclick="setFilter('wrong')">Wrong</button>
-        <button class="f-btn" data-f="starred" onclick="setFilter('starred')">★</button>
+      <div class="left-meta">
+        <div id="pageBadge" class="page-badge">p.13</div>
+        <div id="statPill" class="stat-pill">0/0</div>
+        <button id="timerBtn" class="timer-btn" title="Tap to start/pause, double-tap to reset">00:00</button>
+      </div>
+      <div class="right-tools">
+        <div class="filters">
+          <button class="f-btn active" data-f="all" onclick="setFilter('all')">All</button>
+          <button class="f-btn" data-f="wrong" onclick="setFilter('wrong')">Wrong</button>
+          <button class="f-btn" data-f="starred" onclick="setFilter('starred')">★</button>
+        </div>
+        <button id="soundBtn" class="tool-btn" onclick="toggleSound()" title="Sound">🔊</button>
+        <button class="tool-btn" onclick="resetCurrentPage()" title="Reset page">↺</button>
+        <button class="tool-btn" onclick="openBackupModal()" title="Backup / Restore">💾</button>
       </div>
     </div>
     <div id="bubbleStrip" class="bubble-strip"></div>
@@ -322,6 +386,19 @@
     </div>
   </div>
 
+  <!-- Backup / Restore Modal -->
+  <div id="backupModal" class="modal-bg" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal">
+      <div class="modal-title">Backup / Restore Progress</div>
+      <textarea id="backupText" placeholder="Export JSON or paste a saved backup here..."></textarea>
+      <div class="modal-actions">
+        <button class="m-btn" onclick="downloadBackup()">Download JSON</button>
+        <button class="m-btn" onclick="importBackup()">Restore</button>
+        <button class="m-btn primary" onclick="closeBackupModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STATE = {
       data: null,
@@ -329,7 +406,11 @@
       activeQ: 1,
       filter: "all",
       picked: {},
-      starred: {}
+      starred: {},
+      sound: true,
+      elapsedSec: 0,
+      timerRunning: false,
+      timerId: null
     };
 
     const STORE_KEY = "ns_fullpage_proto_v1";
@@ -338,14 +419,161 @@
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
         STATE.picked = s.picked || {};
         STATE.starred = s.starred || {};
+        if (typeof s.sound === "boolean") STATE.sound = s.sound;
       } catch {}
+      document.getElementById("soundBtn").textContent = STATE.sound ? "🔊" : "🔇";
     }
     function saveStore() {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ picked: STATE.picked, starred: STATE.starred }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        picked: STATE.picked,
+        starred: STATE.starred,
+        sound: STATE.sound
+      }));
+    }
+
+    // Web Audio API chimes
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!STATE.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.22);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.18);
+        }
+      } catch {}
+    }
+
+    function toggleSound() {
+      STATE.sound = !STATE.sound;
+      document.getElementById("soundBtn").textContent = STATE.sound ? "🔊" : "🔇";
+      saveStore();
+      showToast("info", STATE.sound ? "Sound ON" : "Sound OFF");
+    }
+
+    // Timer helpers
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+    function renderTimer() {
+      const btn = document.getElementById("timerBtn");
+      btn.textContent = formatTime(STATE.elapsedSec);
+      btn.classList.toggle("running", STATE.timerRunning);
+    }
+    function startTimer() {
+      if (STATE.timerRunning) return;
+      STATE.timerRunning = true;
+      STATE.timerId = setInterval(() => {
+        STATE.elapsedSec++;
+        renderTimer();
+      }, 1000);
+      renderTimer();
+    }
+    function pauseTimer() {
+      STATE.timerRunning = false;
+      clearInterval(STATE.timerId);
+      STATE.timerId = null;
+      renderTimer();
+    }
+    function resetTimer() {
+      pauseTimer();
+      STATE.elapsedSec = 0;
+      renderTimer();
+      showToast("info", "Timer reset");
+    }
+
+    let timerTap = 0;
+    function setupTimerButton() {
+      const btn = document.getElementById("timerBtn");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const now = Date.now();
+        if (now - timerTap < 300) {
+          resetTimer();
+          timerTap = 0;
+          return;
+        }
+        timerTap = now;
+        if (STATE.timerRunning) pauseTimer();
+        else startTimer();
+      });
+    }
+
+    function resetCurrentPage() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      if (!pageObj) return;
+      const hasAny = pageObj.questions.some(q => STATE.picked[q]);
+      if (!hasAny) {
+        showToast("info", `p.${pageObj.page} is already clear`);
+        return;
+      }
+      if (!confirm(`Clear all picked answers on p.${pageObj.page}?`)) return;
+      pageObj.questions.forEach(q => delete STATE.picked[q]);
+      saveStore();
+      renderBar();
+      showToast("info", `Cleared p.${pageObj.page}`);
+    }
+
+    // Backup / Restore
+    function openBackupModal() {
+      const payload = JSON.stringify({
+        chapter: STATE.data.chapter,
+        picked: STATE.picked,
+        starred: STATE.starred,
+        savedAt: new Date().toISOString()
+      }, null, 2);
+      document.getElementById("backupText").value = payload;
+      document.getElementById("backupModal").classList.add("show");
+    }
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.remove("show");
+    }
+    function downloadBackup() {
+      const text = document.getElementById("backupText").value;
+      const blob = new Blob([text], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "number_system_backup.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    function importBackup() {
+      try {
+        const obj = JSON.parse(document.getElementById("backupText").value);
+        if (obj.picked && typeof obj.picked === "object") STATE.picked = obj.picked;
+        if (obj.starred && typeof obj.starred === "object") STATE.starred = obj.starred;
+        saveStore();
+        renderBar();
+        closeBackupModal();
+        showToast("info", "Progress restored");
+      } catch {
+        alert("Invalid JSON backup.");
+      }
     }
 
     async function init() {
       loadStore();
+      setupTimerButton();
       const res = await fetch("./number_system_pages.json");
       STATE.data = await res.json();
       if (STATE.data.pages[0]?.questions[0]) {
@@ -388,6 +616,16 @@
       return pageObj.questions;
     }
 
+    function updateStats() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      const pQs = pageObj.questions;
+      const done = pQs.filter(q => STATE.picked[q]).length;
+      const right = pQs.filter(q => STATE.picked[q] && STATE.picked[q] === STATE.data.answers[q]).length;
+      const pill = document.getElementById("statPill");
+      if (done === 0) pill.textContent = `0/${pQs.length}`;
+      else pill.textContent = `${done}/${pQs.length} • ${Math.round((right / done) * 100)}%`;
+    }
+
     function updateActiveHighlight() {
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       document.querySelectorAll("#bubbleStrip .bubble").forEach(el => {
@@ -400,6 +638,7 @@
     function renderBar() {
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       document.getElementById("pageBadge").textContent = `p.${pageObj.page}`;
+      updateStats();
 
       const qs = visibleQs();
       const strip = document.getElementById("bubbleStrip");
@@ -433,12 +672,18 @@
       renderBar();
     }
 
-    function scrollToQuestionPage(qNum) {
+    let scrollDebounce = null;
+    function scrollToQuestionPage(qNum, immediate = false) {
       if (STATE.filter === "all") return;
-      const idx = STATE.data.pages.findIndex(p => p.questions.includes(qNum));
-      if (idx >= 0) {
-        document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      const run = () => {
+        const idx = STATE.data.pages.findIndex(p => p.questions.includes(qNum));
+        if (idx >= 0) {
+          document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+      clearTimeout(scrollDebounce);
+      if (immediate) run();
+      else scrollDebounce = setTimeout(run, 180);
     }
 
     function jumpNextUnanswered() {
@@ -452,7 +697,7 @@
       }
     }
 
-    // Unified freeze-pane handler: tap bubble, long-press to star, or drag 2D (left/right/up/down/diagonal) with higher sensitivity
+    // Unified freeze-pane handler: tap bubble, double-tap to clear/undo, long-press to star, or drag 2D
     function setupFreezePaneSwipe() {
       const topBar = document.getElementById("topBar");
       let active = false;
@@ -460,6 +705,8 @@
       let lpTimer = null;
       let wasLP = false;
       let touchedBubbleQ = null;
+      let lastTapQ = null;
+      let lastTapTime = 0;
       let startX = 0, startY = 0;
       let lastX = 0, lastY = 0;
       let accumX = 0, accumY = 0;
@@ -493,7 +740,7 @@
       }
 
       topBar.addEventListener("touchstart", (e) => {
-        if (e.target.closest(".f-btn")) return;
+        if (e.target.closest("button")) return;
         if (e.touches.length !== 1) return;
 
         const t = e.touches[0];
@@ -563,8 +810,9 @@
         }
 
         if (changed) {
-          if (navigator.vibrate) navigator.vibrate(10);
+          if (navigator.vibrate) navigator.vibrate(8);
           updateActiveHighlight();
+          scrollToQuestionPage(STATE.activeQ, false);
         }
       }, { passive: false });
 
@@ -572,9 +820,20 @@
         if (!active) return;
         clearTimeout(lpTimer);
         if (!scrubbing && !wasLP && touchedBubbleQ !== null) {
-          STATE.activeQ = touchedBubbleQ;
-          scrollToQuestionPage(touchedBubbleQ);
-          updateActiveHighlight();
+          const now = Date.now();
+          if (lastTapQ === touchedBubbleQ && now - lastTapTime < 300 && STATE.picked[touchedBubbleQ]) {
+            delete STATE.picked[touchedBubbleQ];
+            saveStore();
+            renderBar();
+            showToast("info", `Cleared Q.${touchedBubbleQ}`);
+            lastTapQ = null;
+          } else {
+            STATE.activeQ = touchedBubbleQ;
+            scrollToQuestionPage(touchedBubbleQ, true);
+            updateActiveHighlight();
+            lastTapQ = touchedBubbleQ;
+            lastTapTime = now;
+          }
         }
         active = false;
         scrubbing = false;
@@ -608,7 +867,10 @@
           if (bestIdx !== STATE.activePageIdx) {
             STATE.activePageIdx = bestIdx;
             if (STATE.filter === "all") renderBar();
-            else document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[bestIdx].page}`;
+            else {
+              document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[bestIdx].page}`;
+              updateStats();
+            }
           }
           ticking = false;
         });
@@ -616,12 +878,12 @@
     }
 
     let toastTimer = null;
-    function showResultToast(isCorrect, text) {
+    function showToast(type, text) {
       const toast = document.getElementById("resultToast");
       const topBar = document.getElementById("topBar");
       toast.style.top = `${topBar.getBoundingClientRect().bottom + 10}px`;
       toast.textContent = text;
-      toast.className = "result-toast " + (isCorrect ? "ok" : "bad");
+      toast.className = "result-toast " + type;
       void toast.offsetWidth;
       toast.classList.add("show");
       clearTimeout(toastTimer);
@@ -709,6 +971,8 @@
           return;
         }
 
+        if (!STATE.timerRunning && STATE.elapsedSec === 0) startTimer();
+
         const qNum = STATE.activeQ;
         const ans = STATE.data.answers[qNum];
         const isCorrect = currentChoice === ans;
@@ -716,16 +980,17 @@
         saveStore();
 
         locking = true;
+        playTone(isCorrect);
         triggerEdgeFlash(isCorrect);
         burst.className = "wheel-burst";
         void burst.offsetWidth;
         burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
 
         if (isCorrect) {
-          showResultToast(true, `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`);
+          showToast("ok", `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`);
           if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
         } else {
-          showResultToast(false, `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`);
+          showToast("bad", `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`);
           wheel.classList.add("shake");
           if (navigator.vibrate) navigator.vibrate(65);
         }
