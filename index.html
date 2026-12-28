@@ -238,6 +238,47 @@
       border-color: var(--red);
       box-shadow: 0 0 18px rgba(239, 68, 68, 0.4);
     }
+
+    /* Collapsible Passage Box */
+    .passage-toggle {
+      width: 100%;
+      margin-bottom: 9px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--exp-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .passage-box {
+      max-height: 220px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      user-select: text;
+      margin-bottom: 11px;
+      padding: 10px 11px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .passage-box mark {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      border: 1px solid var(--exp-border);
+    }
+
     .q-text {
       font-size: 14.5px;
       font-weight: 500;
@@ -417,6 +458,7 @@
       mode: "quiz",
       sound: true,
       theme: "dark",
+      showPassage: false,
       answers: {},
       mistakes: {},
       doubts: {},
@@ -459,6 +501,21 @@
       STATE.theme = STATE.theme === "dark" ? "light" : "dark";
       applyTheme();
       saveStore();
+    }
+
+    function togglePassage() {
+      STATE.showPassage = !STATE.showPassage;
+      render();
+    }
+
+    function formatPassage(text, qId) {
+      if (!text) return "";
+      const esc = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const re = new RegExp(`\\(\\s*${qId}\\s*\\)`, "g");
+      return esc.replace(re, `<mark>(${qId})</mark>`);
     }
 
     let audioCtx = null;
@@ -637,6 +694,7 @@
           <div class="list">` + qs.map(q => `
             <div class="card">
               <div class="item-sub" style="margin-bottom:4px">Q.${q.id} • Ans: <strong style="color:var(--green)">${(q.answer || "?").toUpperCase()}</strong></div>
+              ${q.passage ? `<div class="passage-box">${formatPassage(q.passage, q.id)}</div>` : ""}
               ${q.question ? `<div class="q-text">${q.question}</div>` : ""}
               ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" loading="lazy" />` : ""}
               ${!q.image && q.answer && q.options?.[q.answer] ? `<div class="item-sub">Correct: (${q.answer}) ${q.options[q.answer]}</div>` : ""}
@@ -666,6 +724,14 @@
 
         topTitle.textContent = `${STATE.setLabel} • ${STATE.qIndex + 1}/${STATE.activeQuestions.length}`;
 
+        const passageHtml = q.passage ? `
+          <button class="passage-toggle" onclick="togglePassage()">
+            <span>${STATE.showPassage ? "Hide Passage" : "📖 Read Passage"}</span>
+            <span>${STATE.showPassage ? "▲" : "▼"}</span>
+          </button>
+          ${STATE.showPassage ? `<div class="passage-box">${formatPassage(q.passage, q.id)}</div>` : ""}
+        ` : "";
+
         const optsHtml = ["a", "b", "c", "d"].map(k => {
           let cls = "opt";
           if (showAnswer && k === q.answer) cls += " correct";
@@ -690,6 +756,7 @@
             </div>
 
             <div id="qCard" class="q-card">
+              ${passageHtml}
               ${q.question ? `<div class="q-text"><strong>Q.${q.id}.</strong> ${q.question}</div>` : `<div class="q-text"><strong>Q.${q.id}.</strong></div>`}
               ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" />` : ""}
               <div class="opts">${optsHtml}</div>
@@ -734,6 +801,7 @@
       document.getElementById("viewContainer").innerHTML = `<div class="card hint">Loading ${STATE.chapterMeta.chapter}...</div>`;
       const res = await fetch(bk.basePath + STATE.chapterMeta.file);
       STATE.chapterData = await res.json();
+      STATE.showPassage = false;
       STATE.screen = "sets";
       render();
     }
@@ -853,7 +921,7 @@
       }
 
       function onStart(e) {
-        if (e.target.closest("button")) return;
+        if (e.target.closest("button") || e.target.closest(".passage-box")) return;
         const pt = e.touches ? e.touches[0] : e;
         active = true;
         startX = pt.clientX;
