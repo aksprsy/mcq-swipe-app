@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MCQ Swipe Wheel</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --violet: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px 12px;
+      gap: 8px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .icon-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Pills & Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      cursor: pointer;
+    }
+    .item:active { transform: scale(0.99); }
+    .item-title { font-weight: 600; font-size: 12.5px; }
+    .item-sub { font-size: 10.5px; color: var(--muted); }
+    .badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.green { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+    .badge.violet { border-color: var(--violet); color: #d8b4fe; background: rgba(168, 85, 247, 0.14); }
+
+    /* Set Grid */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .set-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .set-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .set-card.done { border-color: var(--green); background: var(--green-bg); }
+    .set-card.prog { border-color: var(--accent); }
+    .set-card .s-name { font-weight: 700; font-size: 11.5px; }
+    .set-card .s-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* Quiz View */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .exam-pill {
+      font-size: 9.5px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 6px;
+      border-radius: 999px;
+      max-width: 65%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .q-card.flash-green {
+      border-color: var(--green);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+    }
+    .q-card.flash-red {
+      border-color: var(--red);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.4);
+    }
+    .q-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      word-wrap: break-word;
+    }
+    .q-text u {
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt .key {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 14px;
+    }
+    .opt.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+    .opt.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+    .study-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-left: auto;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .exp-box {
+      margin-top: 8px;
+      padding: 7px 8px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+    .exp-box strong { color: var(--green); }
+
+    /* Radial Emote Wheel */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+      user-select: none;
+    }
+    .wheel {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e293b 0%, #0b1220 75%);
+      border: 1.5px solid var(--border);
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slice-label {
+      position: absolute;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 5px 9px;
+      border-radius: 999px;
+      transition: all 0.1s;
+    }
+    .slice-label.top    { top: 10px; left: 50%; transform: translateX(-50%); }
+    .slice-label.bottom { bottom: 10px; left: 50%; transform: translateX(-50%); }
+    .slice-label.left   { left: 10px; top: 50%; transform: translateY(-50%); }
+    .slice-label.right  { right: 10px; top: 50%; transform: translateY(-50%); }
+    .slice-label.active {
+      color: #0f172a;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+    .knob {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .nav-bar {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .btn {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+    .hint {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <button id="backBtn" class="icon-btn hidden" onclick="goBack()">← Back</button>
+      <div id="topTitle" class="topbar-title">MCQ Swipe Wheel</div>
+      <button id="modeBtn" class="icon-btn hidden" onclick="toggleMode()">Quiz</button>
+      <button id="soundBtn" class="icon-btn" onclick="toggleSound()">🔊</button>
+    </div>
+
+    <div id="viewContainer"></div>
+  </div>
+
+  <script>
+    // ========= ADD NEW SUBJECTS / BOOKS HERE =========
+    const LIBRARY = [
+      {
+        subject: "English",
+        books: [
+          {
+            name: "Pinnacle (8th Edition)",
+            manifestPath: "data/english/pinnacle/manifest.json",
+            basePath: "data/english/pinnacle/"
+          }
+        ]
+      }
+      // Later, add General Awareness or Teacher B right here!
+    ];
+    // =================================================
+
+    const STATE = {
+      screen: "subjects", // subjects | books | chapters | sets | quiz | mistakes
+      subjectIdx: 0,
+      bookIdx: 0,
+      manifest: null,
+      chapterMeta: null,
+      chapterData: null,
+      batchSize: 50,
+      activeQuestions: [],
+      setKey: "",
+      setLabel: "",
+      qIndex: 0,
+      mode: "quiz", // quiz | study
+      sound: true,
+      answers: {}, // localStorage-backed per setKey: { [qId]: "a"|"b"|"c"|"d" }
+      mistakes: {}, // per chapterKey: [qId]
+      doubts: {},   // per chapterKey: [qId]
+      selected: null
+    };
+
+    const STORE_KEY = "mcq_swipe_progress_v1";
+    function loadStore() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+        STATE.answers = s.answers || {};
+        STATE.mistakes = s.mistakes || {};
+        STATE.doubts = s.doubts || {};
+        STATE.batchSize = s.batchSize || 50;
+        if (typeof s.sound === "boolean") STATE.sound = s.sound;
+      } catch {}
+    }
+    function saveStore() {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        answers: STATE.answers,
+        mistakes: STATE.mistakes,
+        doubts: STATE.doubts,
+        batchSize: STATE.batchSize,
+        sound: STATE.sound
+      }));
+    }
+
+    // Lightweight built-in chime sound (no MP3 needed)
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!STATE.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.22);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.18);
+        }
+      } catch {}
+    }
+
+    function toggleSound() {
+      STATE.sound = !STATE.sound;
+      document.getElementById("soundBtn").textContent = STATE.sound ? "🔊" : "🔇";
+      saveStore();
+    }
+
+    function toggleMode() {
+      STATE.mode = STATE.mode === "quiz" ? "study" : "quiz";
+      render();
+    }
+
+    function chapterStorageKey() {
+      const b = LIBRARY[STATE.subjectIdx].books[STATE.bookIdx];
+      return `${b.basePath}${STATE.chapterMeta.file}`;
+    }
+
+    function goBack() {
+      const order = {
+        books: "subjects",
+        chapters: "books",
+        sets: "chapters",
+        quiz: "sets",
+        mistakes: "sets"
+      };
+      STATE.screen = order[STATE.screen] || "subjects";
+      render();
+    }
+
+    function render() {
+      const backBtn = document.getElementById("backBtn");
+      const modeBtn = document.getElementById("modeBtn");
+      const topTitle = document.getElementById("topTitle");
+      const soundBtn = document.getElementById("soundBtn");
+      const container = document.getElementById("viewContainer");
+
+      soundBtn.textContent = STATE.sound ? "🔊" : "🔇";
+      backBtn.classList.toggle("hidden", STATE.screen === "subjects");
+      modeBtn.classList.toggle("hidden", STATE.screen !== "quiz");
+      modeBtn.textContent = STATE.mode === "quiz" ? "Quiz" : "Study";
+      modeBtn.classList.toggle("active", STATE.mode === "study");
+
+      if (STATE.screen === "subjects") {
+        topTitle.textContent = "MCQ Swipe Wheel";
+        container.innerHTML = `<div class="list">` + LIBRARY.map((sub, i) => `
+          <div class="item" onclick="openSubject(${i})">
+            <div>
+              <div class="item-title">${sub.subject}</div>
+              <div class="item-sub">${sub.books.length} book(s)</div>
+            </div>
+            <span class="badge">Open →</span>
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      else if (STATE.screen === "books") {
+        const sub = LIBRARY[STATE.subjectIdx];
+        topTitle.textContent = sub.subject;
+        container.innerHTML = `<div class="list">` + sub.books.map((bk, i) => `
+          <div class="item" onclick="openBook(${i})">
+            <div>
+              <div class="item-title">${bk.name}</div>
+              <div class="item-sub">${bk.basePath}</div>
+            </div>
+            <span class="badge">Load →</span>
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      else if (STATE.screen === "chapters") {
+        const bk = LIBRARY[STATE.subjectIdx].books[STATE.bookIdx];
+        topTitle.textContent = bk.name;
+        const chs = STATE.manifest?.chapters || [];
+        container.innerHTML = `<div class="list">` + chs.map((ch, i) => `
+          <div class="item" onclick="openChapter(${i})">
+            <div>
+              <div class="item-title">${ch.order}. ${ch.chapter}</div>
+              <div class="item-sub">${ch.total_questions} questions</div>
+            </div>
+            <span class="badge">Sets →</span>
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      else if (STATE.screen === "sets") {
+        const qs = STATE.chapterData?.questions || [];
+        const cKey = chapterStorageKey();
+        const mList = STATE.mistakes[cKey] || [];
+        const dList = STATE.doubts[cKey] || [];
+        topTitle.textContent = STATE.chapterMeta.chapter;
+
+        const totalSets = Math.ceil(qs.length / STATE.batchSize);
+        let gridHtml = "";
+        for (let s = 0; s < totalSets; s++) {
+          const start = s * STATE.batchSize + 1;
+          const end = Math.min((s + 1) * STATE.batchSize, qs.length);
+          const sKey = `${cKey}::${STATE.batchSize}::${s}`;
+          const ansMap = STATE.answers[sKey] || {};
+          const doneCount = Object.keys(ansMap).length;
+          const cls = doneCount >= (end - start + 1) ? "done" : doneCount > 0 ? "prog" : "";
+          gridHtml += `
+            <div class="set-card ${cls}" onclick="openSet(${s})">
+              <div class="s-name">Set ${s + 1}</div>
+              <div class="s-meta">${start}–${end} • ${doneCount}/${end - start + 1}</div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="list">
+            <div class="card controls-row">
+              <span class="item-sub">Batch size:</span>
+              <div class="seg">
+                ${[10, 25, 50].map(sz => `
+                  <button class="${STATE.batchSize === sz ? "active" : ""}" onclick="setBatchSize(${sz})">${sz}</button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="controls-row">
+              <button class="btn" onclick="openBucket('mistakes')">Mistakes (${mList.length})</button>
+              <button class="btn" onclick="openBucket('doubts')">Doubts (${dList.length})</button>
+            </div>
+            <div class="set-grid">${gridHtml}</div>
+          </div>
+        `;
+      }
+
+      else if (STATE.screen === "mistakes") {
+        const cKey = chapterStorageKey();
+        const isMistake = STATE.setLabel === "Mistakes";
+        const ids = (isMistake ? STATE.mistakes[cKey] : STATE.doubts[cKey]) || [];
+        const qs = STATE.chapterData.questions.filter(q => ids.includes(q.id));
+        topTitle.textContent = `${STATE.setLabel} (${qs.length})`;
+
+        if (!qs.length) {
+          container.innerHTML = `<div class="card hint">Nothing here yet.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <button class="btn primary" style="margin-bottom:8px;width:100%" onclick="practiceBucket('${isMistake ? "mistakes" : "doubts"}')">Practice All in Wheel →</button>
+          <div class="list">` + qs.map(q => `
+            <div class="card">
+              <div class="item-sub" style="margin-bottom:4px">Q.${q.id} • Ans: <strong style="color:var(--green)">${(q.answer || "?").toUpperCase()}</strong></div>
+              <div class="q-text">${q.question}</div>
+              ${q.answer && q.options?.[q.answer] ? `<div class="item-sub">Correct: (${q.answer}) ${q.options[q.answer]}</div>` : ""}
+              ${q.explanation ? `<div class="exp-box">${q.explanation}</div>` : ""}
+            </div>
+          `).join("") + `</div>`;
+      }
+
+      else if (STATE.screen === "quiz") {
+        const q = STATE.activeQuestions[STATE.qIndex];
+        if (!q) {
+          container.innerHTML = `<div class="card hint">No questions in this set.</div>`;
+          return;
+        }
+        const cKey = chapterStorageKey();
+        const isDoubt = (STATE.doubts[cKey] || []).includes(q.id);
+        const savedPick = (STATE.answers[STATE.setKey] || {})[q.id];
+        const picked = STATE.selected ?? savedPick ?? null;
+        const isStudy = STATE.mode === "study";
+        const showAnswer = isStudy || picked !== null;
+
+        topTitle.textContent = `${STATE.setLabel} • ${STATE.qIndex + 1}/${STATE.activeQuestions.length}`;
+
+        const optsHtml = ["a", "b", "c", "d"].map(k => {
+          let cls = "opt";
+          if (showAnswer && k === q.answer) cls += " correct";
+          else if (!isStudy && picked === k && k !== q.answer) cls += " wrong";
+          const dot = isStudy && k === q.answer ? `<span class="study-dot"></span>` : "";
+          return `
+            <div class="${cls}" onclick="submitAnswer('${k}')">
+              <span class="key">${k.toUpperCase()})</span>
+              <span>${q.options?.[k] ?? ""}</span>
+              ${dot}
+            </div>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 70px)">
+            <div class="quiz-meta">
+              <span class="exam-pill">${q.exam || STATE.chapterMeta.chapter}</span>
+              <button class="icon-btn ${isDoubt ? "active" : ""}" onclick="toggleDoubt(${q.id})">
+                ${isDoubt ? "★ Doubt" : "☆ Doubt"}
+              </button>
+            </div>
+
+            <div id="qCard" class="q-card">
+              <div class="q-text"><strong>Q.${q.id}.</strong> ${q.question}</div>
+              <div class="opts">${optsHtml}</div>
+              ${showAnswer ? `
+                <div class="exp-box">
+                  <strong>Answer: (${(q.answer || "?").toUpperCase()})</strong>
+                  ${q.explanation ? `<div style="margin-top:3px">${q.explanation}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="wheel-wrap">
+              <div id="wheel" class="wheel">
+                <span id="lbl-a" class="slice-label left">A</span>
+                <span id="lbl-b" class="slice-label top">B</span>
+                <span id="lbl-c" class="slice-label right">C</span>
+                <span id="lbl-d" class="slice-label bottom">D</span>
+                <div id="knob" class="knob">SWIPE</div>
+              </div>
+              <div class="hint">← A &nbsp;•&nbsp; ↑ B &nbsp;•&nbsp; → C &nbsp;•&nbsp; ↓ D</div>
+              <div class="nav-bar">
+                <button class="btn" onclick="prevQ()" ${STATE.qIndex === 0 ? "disabled" : ""}>← Prev</button>
+                <button class="btn primary" onclick="nextQ()">${STATE.qIndex === STATE.activeQuestions.length - 1 ? "Finish" : "Next →"}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        attachWheelEvents();
+      }
+    }
+
+    function openSubject(idx) {
+      STATE.subjectIdx = idx;
+      STATE.screen = "books";
+      render();
+    }
+
+    async function openBook(idx) {
+      STATE.bookIdx = idx;
+      const bk = LIBRARY[STATE.subjectIdx].books[idx];
+      document.getElementById("viewContainer").innerHTML = `<div class="card hint">Loading book...</div>`;
+      const res = await fetch(bk.manifestPath);
+      STATE.manifest = await res.json();
+      STATE.screen = "chapters";
+      render();
+    }
+
+    async function openChapter(idx) {
+      STATE.chapterMeta = STATE.manifest.chapters[idx];
+      const bk = LIBRARY[STATE.subjectIdx].books[STATE.bookIdx];
+      document.getElementById("viewContainer").innerHTML = `<div class="card hint">Loading ${STATE.chapterMeta.chapter}...</div>`;
+      const res = await fetch(bk.basePath + STATE.chapterMeta.file);
+      STATE.chapterData = await res.json();
+      STATE.screen = "sets";
+      render();
+    }
+
+    function setBatchSize(sz) {
+      STATE.batchSize = sz;
+      saveStore();
+      render();
+    }
+
+    function openSet(setIdx) {
+      const qs = STATE.chapterData.questions;
+      const start = setIdx * STATE.batchSize;
+      const end = Math.min(start + STATE.batchSize, qs.length);
+      STATE.activeQuestions = qs.slice(start, end);
+      STATE.setKey = `${chapterStorageKey()}::${STATE.batchSize}::${setIdx}`;
+      STATE.setLabel = `Set ${setIdx + 1}`;
+      STATE.qIndex = 0;
+      STATE.selected = null;
+      STATE.screen = "quiz";
+      render();
+    }
+
+    function openBucket(type) {
+      STATE.setLabel = type === "mistakes" ? "Mistakes" : "Doubts";
+      STATE.screen = "mistakes";
+      render();
+    }
+
+    function practiceBucket(type) {
+      const cKey = chapterStorageKey();
+      const ids = (type === "mistakes" ? STATE.mistakes[cKey] : STATE.doubts[cKey]) || [];
+      STATE.activeQuestions = STATE.chapterData.questions.filter(q => ids.includes(q.id));
+      STATE.setKey = `${cKey}::${type}`;
+      STATE.setLabel = type === "mistakes" ? "Mistakes" : "Doubts";
+      STATE.qIndex = 0;
+      STATE.selected = null;
+      STATE.screen = "quiz";
+      render();
+    }
+
+    function toggleDoubt(qId) {
+      const cKey = chapterStorageKey();
+      if (!STATE.doubts[cKey]) STATE.doubts[cKey] = [];
+      const idx = STATE.doubts[cKey].indexOf(qId);
+      if (idx >= 0) STATE.doubts[cKey].splice(idx, 1);
+      else STATE.doubts[cKey].push(qId);
+      saveStore();
+      render();
+    }
+
+    function submitAnswer(choice) {
+      if (STATE.mode === "study") {
+        nextQ();
+        return;
+      }
+      const q = STATE.activeQuestions[STATE.qIndex];
+      if (!q) return;
+      STATE.selected = choice;
+
+      if (!STATE.answers[STATE.setKey]) STATE.answers[STATE.setKey] = {};
+      STATE.answers[STATE.setKey][q.id] = choice;
+
+      const cKey = chapterStorageKey();
+      if (!STATE.mistakes[cKey]) STATE.mistakes[cKey] = [];
+      const isRight = choice === q.answer;
+      if (!isRight && !STATE.mistakes[cKey].includes(q.id)) {
+        STATE.mistakes[cKey].push(q.id);
+      } else if (isRight) {
+        STATE.mistakes[cKey] = STATE.mistakes[cKey].filter(id => id !== q.id);
+      }
+
+      saveStore();
+      playTone(isRight);
+      render();
+
+      const card = document.getElementById("qCard");
+      if (card) {
+        card.classList.add(isRight ? "flash-green" : "flash-red");
+        setTimeout(() => card.classList.remove("flash-green", "flash-red"), 450);
+      }
+    }
+
+    function prevQ() {
+      if (STATE.qIndex > 0) {
+        STATE.qIndex--;
+        STATE.selected = null;
+        render();
+      }
+    }
+
+    function nextQ() {
+      if (STATE.qIndex < STATE.activeQuestions.length - 1) {
+        STATE.qIndex++;
+        STATE.selected = null;
+        render();
+      } else {
+        STATE.screen = "sets";
+        render();
+      }
+    }
+
+    function attachWheelEvents() {
+      const wheel = document.getElementById("wheel");
+      const knob = document.getElementById("knob");
+      if (!wheel || !knob) return;
+
+      let active = false;
+      let startX = 0, startY = 0;
+      let currentDir = null;
+
+      function setHighlight(dir) {
+        currentDir = dir;
+        ["a", "b", "c", "d"].forEach(k => {
+          const el = document.getElementById(`lbl-${k}`);
+          if (el) el.classList.toggle("active", k === dir);
+        });
+        knob.textContent = dir ? dir.toUpperCase() : "SWIPE";
+      }
+
+      function onStart(e) {
+        const pt = e.touches ? e.touches[0] : e;
+        active = true;
+        startX = pt.clientX;
+        startY = pt.clientY;
+        setHighlight(null);
+      }
+
+      function onMove(e) {
+        if (!active) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - startX;
+        const dy = pt.clientY - startY;
+        const dist = Math.hypot(dx, dy);
+
+        const clamped = Math.min(dist, 34);
+        const angle = Math.atan2(dy, dx);
+        knob.style.transform = `translate(${Math.cos(angle) * clamped}px, ${Math.sin(angle) * clamped}px)`;
+
+        if (dist < 22) {
+          setHighlight(null);
+        } else if (Math.abs(dx) > Math.abs(dy)) {
+          setHighlight(dx < 0 ? "a" : "c"); // Left = A, Right = C
+        } else {
+          setHighlight(dy < 0 ? "b" : "d"); // Up = B, Down = D
+        }
+      }
+
+      function onEnd() {
+        if (!active) return;
+        active = false;
+        knob.style.transform = "translate(0, 0)";
+        const chosen = currentDir;
+        setHighlight(null);
+        if (chosen) submitAnswer(chosen);
+      }
+
+      wheel.addEventListener("touchstart", onStart, { passive: true });
+      wheel.addEventListener("touchmove", onMove, { passive: true });
+      wheel.addEventListener("touchend", onEnd);
+      wheel.addEventListener("mousedown", onStart);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onEnd);
+    }
+
+    loadStore();
+    render();
+  </script>
+</body>
+</html>
