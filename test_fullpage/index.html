@@ -29,7 +29,7 @@
       background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 5px 6px;
+      padding: 5px 6px 0;
       display: flex; flex-direction: column; gap: 5px;
     }
     .bar-row {
@@ -49,7 +49,7 @@
     }
     .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
 
-    /* Compact multi-row bubble strip (no horizontal scrolling needed) */
+    /* Compact multi-row bubble strip */
     .bubble-strip {
       display: flex; flex-wrap: wrap; gap: 4px;
       align-items: center;
@@ -63,10 +63,27 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       cursor: pointer; user-select: none; -webkit-touch-callout: none;
     }
-    .bubble.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.45); }
+    .bubble.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.5); }
     .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 10px; }
     .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 9.5px; }
     .bubble.starred::after { content: "★"; color: var(--gold); font-size: 9px; margin-left: 1px; }
+
+    /* Swipe Scrubber Track right below freeze pane */
+    .scrubber {
+      margin: 2px -6px 0;
+      height: 22px;
+      background: rgba(30, 41, 59, 0.9);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; color: var(--muted);
+      letter-spacing: 0.4px;
+      touch-action: none; user-select: none; -webkit-touch-callout: none;
+      cursor: ew-resize;
+    }
+    .scrubber.dragging {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
 
     /* Continuous Vertical Page Stack */
     .pages-wrap {
@@ -102,36 +119,36 @@
       cursor: pointer; user-select: none;
     }
 
-    /* Radial Wheel Overlay */
+    /* Wider Radial Wheel Overlay (keeps A/B/C/D clear of your thumb) */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       pointer-events: none;
       display: none;
     }
     .wheel-overlay.show { display: block; }
     .wheel {
-      position: fixed; width: 156px; height: 156px;
+      position: fixed; width: 228px; height: 228px;
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
     .w-opt {
-      position: absolute; width: 46px; height: 46px;
+      position: absolute; width: 50px; height: 50px;
       border-radius: 50%;
       background: #1e293b; border: 2px solid var(--border);
-      color: #fff; font-size: 16px; font-weight: 800;
+      color: #fff; font-size: 17px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
       transition: transform 0.08s, background 0.08s, border-color 0.08s;
     }
     .w-opt.lit { background: var(--accent); border-color: #fff; transform: translate(-50%, -50%) scale(1.18); }
-    .w-a { left: 22px; top: 78px; }
-    .w-b { left: 78px; top: 22px; }
-    .w-c { left: 134px; top: 78px; }
-    .w-d { left: 78px; top: 134px; }
+    .w-a { left: 22px;  top: 114px; }  /* Left */
+    .w-b { left: 114px; top: 22px;  }  /* Up */
+    .w-c { left: 206px; top: 114px; }  /* Right */
+    .w-d { left: 114px; top: 206px; }  /* Down */
     .w-center {
-      position: absolute; left: 78px; top: 78px; width: 42px; height: 42px;
+      position: absolute; left: 114px; top: 114px; width: 42px; height: 42px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: rgba(15, 23, 42, 0.9); border: 1.5px dashed var(--muted);
@@ -151,6 +168,7 @@
       </div>
     </div>
     <div id="bubbleStrip" class="bubble-strip"></div>
+    <div id="qScrubber" class="scrubber">‹&nbsp; swipe here to change Q &nbsp;›</div>
   </div>
 
   <div id="pagesWrap" class="pages-wrap"></div>
@@ -173,8 +191,8 @@
       activePageIdx: 0,
       activeQ: 1,
       filter: "all",
-      picked: {},   // { qNum: 'a' }
-      starred: {}   // { qNum: true }
+      picked: {},
+      starred: {}
     };
 
     const STORE_KEY = "ns_fullpage_proto_v1";
@@ -199,6 +217,7 @@
       renderPages();
       renderBar();
       setupCenterLineTracker();
+      setupScrubber();
       setupRadialWheel();
     }
 
@@ -222,17 +241,21 @@
       return STATE.data.pages.flatMap(p => p.questions);
     }
 
+    function visibleQs() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      if (STATE.filter === "wrong") {
+        return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== STATE.data.answers[q]);
+      } else if (STATE.filter === "starred") {
+        return allChapterQs().filter(q => STATE.starred[q]);
+      }
+      return pageObj.questions;
+    }
+
     function renderBar() {
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       document.getElementById("pageBadge").textContent = `p.${pageObj.page}`;
 
-      let qs = pageObj.questions;
-      if (STATE.filter === "wrong") {
-        qs = allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== STATE.data.answers[q]);
-      } else if (STATE.filter === "starred") {
-        qs = allChapterQs().filter(q => STATE.starred[q]);
-      }
-
+      const qs = visibleQs();
       const strip = document.getElementById("bubbleStrip");
       strip.innerHTML = qs.length ? qs.map(q => {
         const pick = STATE.picked[q];
@@ -302,6 +325,53 @@
         if (idx >= 0) document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
         renderBar();
       }
+    }
+
+    // Horizontal scrubber right below freeze pane to move active blue bubble left/right
+    function setupScrubber() {
+      const bar = document.getElementById("qScrubber");
+      let startX = 0;
+      let accum = 0;
+      const STEP_PX = 28; // Swipe ~28px per question step
+
+      bar.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        accum = 0;
+        bar.classList.add("dragging");
+      }, { passive: true });
+
+      bar.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1) return;
+        e.preventDefault();
+        const x = e.touches[0].clientX;
+        accum += x - startX;
+        startX = x;
+
+        const qs = visibleQs();
+        if (!qs.length) return;
+        let idx = qs.indexOf(STATE.activeQ);
+        if (idx < 0) idx = 0;
+
+        let changed = false;
+        while (accum >= STEP_PX) {
+          accum -= STEP_PX;
+          if (idx < qs.length - 1) { idx++; changed = true; }
+        }
+        while (accum <= -STEP_PX) {
+          accum += STEP_PX;
+          if (idx > 0) { idx--; changed = true; }
+        }
+        if (changed) {
+          STATE.activeQ = qs[idx];
+          if (navigator.vibrate) navigator.vibrate(10);
+          renderBar();
+        }
+      }, { passive: false });
+
+      bar.addEventListener("touchend", () => {
+        bar.classList.remove("dragging");
+      });
     }
 
     // Center-line active page tracker (works even when pinched/zoomed)
@@ -376,7 +446,7 @@
           return;
         }
         e.preventDefault();
-        if (Math.hypot(dx, dy) < 26) setLit(null);
+        if (Math.hypot(dx, dy) < 28) setLit(null);
         else if (Math.abs(dx) > Math.abs(dy)) setLit(dx < 0 ? "a" : "c");
         else setLit(dy < 0 ? "b" : "d");
       }, { passive: false });
