@@ -6,7 +6,7 @@
       "order": 1,
       "chapter": "Analogy",
       "file": "01_analogy.json",
-      "total_questions": 141
+      "total_questions": 142
     },
     {
       "order": 2,
@@ -24,7 +24,7 @@
       "order": 4,
       "chapter": "Odd One Out Non Verbal",
       "file": "04_odd_one_out_non_verbal.json",
-      "total_questions": 33
+      "total_questions": 37
     },
     {
       "order": 5,
@@ -36,7 +36,7 @@
       "order": 6,
       "chapter": "Series",
       "file": "06_series.json",
-      "total_questions": 223
+      "total_questions": 226
     },
     {
       "order": 7,
@@ -54,7 +54,7 @@
       "order": 9,
       "chapter": "Statement And Conclusion",
       "file": "09_statement_and_conclusion.json",
-      "total_questions": 61
+      "total_questions": 62
     },
     {
       "order": 10,
@@ -66,13 +66,13 @@
       "order": 11,
       "chapter": "Blood Relation",
       "file": "11_blood_relation.json",
-      "total_questions": 84
+      "total_questions": 86
     },
     {
       "order": 12,
       "chapter": "Venn Diagram",
       "file": "12_venn_diagram.json",
-      "total_questions": 202
+      "total_questions": 207
     },
     {
       "order": 13,
@@ -84,31 +84,31 @@
       "order": 14,
       "chapter": "Sitting Arrangement",
       "file": "14_sitting_arrangement.json",
-      "total_questions": 328
+      "total_questions": 338
     },
     {
       "order": 15,
       "chapter": "Direction",
       "file": "15_direction.json",
-      "total_questions": 81
+      "total_questions": 83
     },
     {
       "order": 16,
       "chapter": "Arithmetic Reasoning",
       "file": "16_arithmetic_reasoning.json",
-      "total_questions": 91
+      "total_questions": 93
     },
     {
       "order": 17,
       "chapter": "Mathematical Operations",
       "file": "17_mathematical_operations.json",
-      "total_questions": 433
+      "total_questions": 441
     },
     {
       "order": 18,
       "chapter": "Word Arrangement",
       "file": "18_word_arrangement.json",
-      "total_questions": 112
+      "total_questions": 114
     },
     {
       "order": 19,
@@ -120,19 +120,19 @@
       "order": 20,
       "chapter": "Calendar",
       "file": "20_calendar.json",
-      "total_questions": 60
+      "total_questions": 61
     },
     {
       "order": 21,
       "chapter": "Series Non-Verbal",
       "file": "21_series_non_verbal.json",
-      "total_questions": 34
+      "total_questions": 35
     },
     {
       "order": 22,
       "chapter": "Counting of Figures",
       "file": "22_counting_of_figures.json",
-      "total_questions": 118
+      "total_questions": 123
     },
     {
       "order": 23,
@@ -144,25 +144,25 @@
       "order": 24,
       "chapter": "Embedded Figure",
       "file": "24_embedded_figure.json",
-      "total_questions": 243
+      "total_questions": 246
     },
     {
       "order": 25,
       "chapter": "Completion of Figure",
       "file": "25_completion_of_figure.json",
-      "total_questions": 83
+      "total_questions": 87
     },
     {
       "order": 26,
       "chapter": "Mirror/Water Image",
       "file": "26_mirror_water_image.json",
-      "total_questions": 51
+      "total_questions": 52
     },
     {
       "order": 27,
       "chapter": "Order and Ranking",
       "file": "27_order_and_ranking.json",
-      "total_questions": 226
+      "total_questions": 229
     },
     {
       "order": 28,
@@ -174,19 +174,19 @@
       "order": 29,
       "chapter": "Word Formation",
       "file": "29_word_formation.json",
-      "total_questions": 24
+      "total_questions": 25
     },
     {
       "order": 30,
       "chapter": "Puzzle",
       "file": "30_puzzle.json",
-      "total_questions": 238
+      "total_questions": 241
     },
     {
       "order": 31,
       "chapter": "Input Output",
       "file": "31_input_output.json",
-      "total_questions": 20
+      "total_questions": 21
     },
     {
       "order": 32,

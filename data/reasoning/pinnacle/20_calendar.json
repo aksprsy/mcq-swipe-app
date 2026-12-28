@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Calendar",
-  "total_questions": 60,
+  "total_questions": 61,
   "questions": [
     {
       "id": 1,
@@ -289,6 +289,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/20_calendar/sol_19.png"
+    },
+    {
+      "id": 20,
+      "exam": "",
+      "question": "",
+      "image": "images/20_calendar/q_20.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/20_calendar/sol_20.png"
     },
     {
       "id": 21,

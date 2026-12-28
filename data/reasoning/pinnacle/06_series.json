@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Series",
-  "total_questions": 223,
+  "total_questions": 226,
   "questions": [
     {
       "id": 1,
@@ -304,6 +304,21 @@
       "answer": "c",
       "explanation": "",
       "solution_image": "images/06_series/sol_21.png"
+    },
+    {
+      "id": 22,
+      "exam": "",
+      "question": "",
+      "image": "images/06_series/q_22.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/06_series/sol_22.png"
     },
     {
       "id": 23,
@@ -1746,6 +1761,21 @@
       "solution_image": "images/06_series/sol_123.png"
     },
     {
+      "id": 124,
+      "exam": "",
+      "question": "",
+      "image": "images/06_series/q_124.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
       "id": 125,
       "exam": "",
       "question": "",
@@ -3079,6 +3109,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/06_series/sol_218.png"
+    },
+    {
+      "id": 219,
+      "exam": "",
+      "question": "",
+      "image": "images/06_series/q_219.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/06_series/sol_219.png"
     },
     {
       "id": 220,

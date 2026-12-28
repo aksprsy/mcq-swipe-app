@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Statement And Conclusion",
-  "total_questions": 61,
+  "total_questions": 62,
   "questions": [
     {
       "id": 1,
@@ -166,9 +166,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/09_statement_and_conclusion/sol_12.png"
     },
     {
       "id": 13,
@@ -181,9 +181,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/09_statement_and_conclusion/sol_13.png"
     },
     {
       "id": 14,
@@ -424,6 +424,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/09_statement_and_conclusion/sol_30.png"
+    },
+    {
+      "id": 31,
+      "exam": "",
+      "question": "",
+      "image": "images/09_statement_and_conclusion/q_31.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/09_statement_and_conclusion/sol_31.png"
     },
     {
       "id": 32,
@@ -781,9 +796,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/09_statement_and_conclusion/sol_56.png"
     },
     {
       "id": 58,

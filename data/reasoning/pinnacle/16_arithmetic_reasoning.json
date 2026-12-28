@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Arithmetic Reasoning",
-  "total_questions": 91,
+  "total_questions": 93,
   "questions": [
     {
       "id": 1,
@@ -591,6 +591,21 @@
       "solution_image": "images/16_arithmetic_reasoning/sol_42.png"
     },
     {
+      "id": 43,
+      "exam": "",
+      "question": "",
+      "image": "images/16_arithmetic_reasoning/q_43.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/16_arithmetic_reasoning/sol_43.png"
+    },
+    {
       "id": 44,
       "exam": "",
       "question": "",
@@ -709,6 +724,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/16_arithmetic_reasoning/sol_51.png"
+    },
+    {
+      "id": 52,
+      "exam": "",
+      "question": "",
+      "image": "images/16_arithmetic_reasoning/q_52.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/16_arithmetic_reasoning/sol_52.png"
     },
     {
       "id": 54,
@@ -1216,9 +1246,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/16_arithmetic_reasoning/sol_89.png"
     },
     {
       "id": 90,

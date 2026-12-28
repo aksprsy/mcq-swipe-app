@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Direction",
-  "total_questions": 81,
+  "total_questions": 83,
   "questions": [
     {
       "id": 1,
@@ -336,6 +336,21 @@
       "solution_image": "images/15_direction/sol_23.png"
     },
     {
+      "id": 24,
+      "exam": "",
+      "question": "",
+      "image": "images/15_direction/q_24.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/15_direction/sol_24.png"
+    },
+    {
       "id": 25,
       "exam": "",
       "question": "",
@@ -664,6 +679,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/15_direction/sol_46.png"
+    },
+    {
+      "id": 47,
+      "exam": "",
+      "question": "",
+      "image": "images/15_direction/q_47.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/15_direction/sol_47.png"
     },
     {
       "id": 48,

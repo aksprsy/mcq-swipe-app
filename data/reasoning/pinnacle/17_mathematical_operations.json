@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Mathematical Operations",
-  "total_questions": 433,
+  "total_questions": 441,
   "questions": [
     {
       "id": 1,
@@ -1296,6 +1296,21 @@
       "solution_image": "images/17_mathematical_operations/sol_91.png"
     },
     {
+      "id": 92,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_92.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/17_mathematical_operations/sol_92.png"
+    },
+    {
       "id": 93,
       "exam": "",
       "question": "",
@@ -2556,6 +2571,21 @@
       "solution_image": "images/17_mathematical_operations/sol_179.png"
     },
     {
+      "id": 180,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_180.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/17_mathematical_operations/sol_180.png"
+    },
+    {
       "id": 181,
       "exam": "",
       "question": "",
@@ -2824,6 +2854,21 @@
       "answer": "d",
       "explanation": "",
       "solution_image": "images/17_mathematical_operations/sol_198.png"
+    },
+    {
+      "id": 199,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_199.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/17_mathematical_operations/sol_199.png"
     },
     {
       "id": 200,
@@ -3246,6 +3291,21 @@
       "solution_image": "images/17_mathematical_operations/sol_227.png"
     },
     {
+      "id": 228,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_228.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
       "id": 229,
       "exam": "",
       "question": "",
@@ -3379,6 +3439,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/17_mathematical_operations/sol_237.png"
+    },
+    {
+      "id": 238,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_238.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
     },
     {
       "id": 239,
@@ -3906,6 +3981,21 @@
       "solution_image": "images/17_mathematical_operations/sol_275.png"
     },
     {
+      "id": 276,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_276.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/17_mathematical_operations/sol_276.png"
+    },
+    {
       "id": 277,
       "exam": "",
       "question": "",
@@ -4431,6 +4521,21 @@
       "solution_image": "images/17_mathematical_operations/sol_312.png"
     },
     {
+      "id": 313,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_313.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/17_mathematical_operations/sol_313.png"
+    },
+    {
       "id": 314,
       "exam": "",
       "question": "",
@@ -4786,9 +4891,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/17_mathematical_operations/sol_338.png"
     },
     {
       "id": 339,
@@ -4906,9 +5011,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/17_mathematical_operations/sol_347.png"
     },
     {
       "id": 348,
@@ -5571,6 +5676,21 @@
       "solution_image": "images/17_mathematical_operations/sol_394.png"
     },
     {
+      "id": 395,
+      "exam": "",
+      "question": "",
+      "image": "images/17_mathematical_operations/q_395.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/17_mathematical_operations/sol_395.png"
+    },
+    {
       "id": 396,
       "exam": "",
       "question": "",
@@ -6001,9 +6121,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/17_mathematical_operations/sol_425.png"
     },
     {
       "id": 426,

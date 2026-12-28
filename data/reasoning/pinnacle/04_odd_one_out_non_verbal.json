@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Odd One Out Non Verbal",
-  "total_questions": 33,
+  "total_questions": 37,
   "questions": [
     {
       "id": 1,
@@ -171,6 +171,36 @@
       "solution_image": "images/04_odd_one_out_non_verbal/sol_11.png"
     },
     {
+      "id": 12,
+      "exam": "",
+      "question": "",
+      "image": "images/04_odd_one_out_non_verbal/q_12.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/04_odd_one_out_non_verbal/sol_12.png"
+    },
+    {
+      "id": 13,
+      "exam": "",
+      "question": "",
+      "image": "images/04_odd_one_out_non_verbal/q_13.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/04_odd_one_out_non_verbal/sol_13.png"
+    },
+    {
       "id": 14,
       "exam": "",
       "question": "",
@@ -246,6 +276,21 @@
       "solution_image": "images/04_odd_one_out_non_verbal/sol_18.png"
     },
     {
+      "id": 19,
+      "exam": "",
+      "question": "",
+      "image": "images/04_odd_one_out_non_verbal/q_19.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/04_odd_one_out_non_verbal/sol_19.png"
+    },
+    {
       "id": 20,
       "exam": "",
       "question": "",
@@ -304,6 +349,21 @@
       "answer": "c",
       "explanation": "",
       "solution_image": "images/04_odd_one_out_non_verbal/sol_23.png"
+    },
+    {
+      "id": 24,
+      "exam": "",
+      "question": "",
+      "image": "images/04_odd_one_out_non_verbal/q_24.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/04_odd_one_out_non_verbal/sol_24.png"
     },
     {
       "id": 25,

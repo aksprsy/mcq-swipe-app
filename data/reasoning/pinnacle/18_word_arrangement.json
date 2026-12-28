@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Word Arrangement",
-  "total_questions": 112,
+  "total_questions": 114,
   "questions": [
     {
       "id": 1,
@@ -214,6 +214,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/18_word_arrangement/sol_15.png"
+    },
+    {
+      "id": 16,
+      "exam": "",
+      "question": "",
+      "image": "images/18_word_arrangement/q_16.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/18_word_arrangement/sol_16.png"
     },
     {
       "id": 17,
@@ -871,9 +886,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/18_word_arrangement/sol_64.png"
     },
     {
       "id": 65,
@@ -1551,6 +1566,21 @@
       "solution_image": "images/18_word_arrangement/sol_112.png"
     },
     {
+      "id": 113,
+      "exam": "",
+      "question": "",
+      "image": "images/18_word_arrangement/q_113.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/18_word_arrangement/sol_113.png"
+    },
+    {
       "id": 114,
       "exam": "",
       "question": "",
@@ -1606,9 +1636,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/18_word_arrangement/sol_117.png"
     },
     {
       "id": 118,

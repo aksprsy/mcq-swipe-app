@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Counting of Figures",
-  "total_questions": 118,
+  "total_questions": 123,
   "questions": [
     {
       "id": 1,
@@ -19,6 +19,21 @@
       "answer": "d",
       "explanation": "",
       "solution_image": "images/22_counting_of_figures/sol_1.png"
+    },
+    {
+      "id": 2,
+      "exam": "",
+      "question": "",
+      "image": "images/22_counting_of_figures/q_2.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
     },
     {
       "id": 3,
@@ -561,6 +576,21 @@
       "solution_image": "images/22_counting_of_figures/sol_39.png"
     },
     {
+      "id": 40,
+      "exam": "",
+      "question": "",
+      "image": "images/22_counting_of_figures/q_40.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
       "id": 41,
       "exam": "",
       "question": "",
@@ -631,9 +661,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/22_counting_of_figures/sol_46.png"
     },
     {
       "id": 47,
@@ -891,6 +921,21 @@
       "solution_image": ""
     },
     {
+      "id": 64,
+      "exam": "",
+      "question": "",
+      "image": "images/22_counting_of_figures/q_64.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/22_counting_of_figures/sol_64.png"
+    },
+    {
       "id": 65,
       "exam": "",
       "question": "",
@@ -1099,6 +1144,21 @@
       "answer": "c",
       "explanation": "",
       "solution_image": "images/22_counting_of_figures/sol_78.png"
+    },
+    {
+      "id": 79,
+      "exam": "",
+      "question": "",
+      "image": "images/22_counting_of_figures/q_79.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/22_counting_of_figures/sol_79.png"
     },
     {
       "id": 81,
@@ -1534,6 +1594,21 @@
       "answer": "",
       "explanation": "",
       "solution_image": ""
+    },
+    {
+      "id": 112,
+      "exam": "",
+      "question": "",
+      "image": "images/22_counting_of_figures/q_112.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/22_counting_of_figures/sol_112.png"
     },
     {
       "id": 113,

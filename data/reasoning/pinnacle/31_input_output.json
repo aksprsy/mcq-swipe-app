@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Input Output",
-  "total_questions": 20,
+  "total_questions": 21,
   "questions": [
     {
       "id": 1,
@@ -139,6 +139,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/31_input_output/sol_10.png"
+    },
+    {
+      "id": 11,
+      "exam": "",
+      "question": "",
+      "image": "images/31_input_output/q_11.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/31_input_output/sol_11.png"
     },
     {
       "id": 12,

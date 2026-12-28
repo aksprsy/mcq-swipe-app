@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Series Non-Verbal",
-  "total_questions": 34,
+  "total_questions": 35,
   "questions": [
     {
       "id": 1,
@@ -196,9 +196,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/21_series_non_verbal/sol_14.png"
     },
     {
       "id": 15,
@@ -409,6 +409,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/21_series_non_verbal/sol_29.png"
+    },
+    {
+      "id": 30,
+      "exam": "",
+      "question": "",
+      "image": "images/21_series_non_verbal/q_30.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/21_series_non_verbal/sol_30.png"
     },
     {
       "id": 31,

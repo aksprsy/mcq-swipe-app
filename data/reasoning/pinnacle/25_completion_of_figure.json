@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Completion of Figure",
-  "total_questions": 83,
+  "total_questions": 87,
   "questions": [
     {
       "id": 1,
@@ -546,6 +546,21 @@
       "solution_image": "images/25_completion_of_figure/sol_39.png"
     },
     {
+      "id": 40,
+      "exam": "",
+      "question": "",
+      "image": "images/25_completion_of_figure/q_40.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
       "id": 41,
       "exam": "",
       "question": "",
@@ -741,6 +756,21 @@
       "solution_image": "images/25_completion_of_figure/sol_53.png"
     },
     {
+      "id": 54,
+      "exam": "",
+      "question": "",
+      "image": "images/25_completion_of_figure/q_54.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/25_completion_of_figure/sol_54.png"
+    },
+    {
       "id": 55,
       "exam": "",
       "question": "",
@@ -921,6 +951,21 @@
       "solution_image": "images/25_completion_of_figure/sol_68.png"
     },
     {
+      "id": 69,
+      "exam": "",
+      "question": "",
+      "image": "images/25_completion_of_figure/q_69.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/25_completion_of_figure/sol_69.png"
+    },
+    {
       "id": 70,
       "exam": "",
       "question": "",
@@ -979,6 +1024,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/25_completion_of_figure/sol_73.png"
+    },
+    {
+      "id": 74,
+      "exam": "",
+      "question": "",
+      "image": "images/25_completion_of_figure/q_74.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/25_completion_of_figure/sol_74.png"
     },
     {
       "id": 75,

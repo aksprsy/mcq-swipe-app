@@ -46,9 +46,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/13_cube_and_dice/sol_3.png"
     },
     {
       "id": 4,

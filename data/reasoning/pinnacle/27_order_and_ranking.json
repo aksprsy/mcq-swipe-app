@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Order and Ranking",
-  "total_questions": 226,
+  "total_questions": 229,
   "questions": [
     {
       "id": 1,
@@ -436,9 +436,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/27_order_and_ranking/sol_30.png"
     },
     {
       "id": 31,
@@ -921,6 +921,21 @@
       "solution_image": "images/27_order_and_ranking/sol_65.png"
     },
     {
+      "id": 66,
+      "exam": "",
+      "question": "",
+      "image": "images/27_order_and_ranking/q_66.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/27_order_and_ranking/sol_66.png"
+    },
+    {
       "id": 67,
       "exam": "",
       "question": "",
@@ -1039,6 +1054,21 @@
       "answer": "c",
       "explanation": "",
       "solution_image": "images/27_order_and_ranking/sol_74.png"
+    },
+    {
+      "id": 75,
+      "exam": "",
+      "question": "",
+      "image": "images/27_order_and_ranking/q_75.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/27_order_and_ranking/sol_75.png"
     },
     {
       "id": 76,
@@ -1234,6 +1264,21 @@
       "answer": "d",
       "explanation": "",
       "solution_image": "images/27_order_and_ranking/sol_88.png"
+    },
+    {
+      "id": 89,
+      "exam": "",
+      "question": "",
+      "image": "images/27_order_and_ranking/q_89.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/27_order_and_ranking/sol_89.png"
     },
     {
       "id": 91,
@@ -1546,9 +1591,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/27_order_and_ranking/sol_111.png"
     },
     {
       "id": 112,
@@ -3316,9 +3361,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/27_order_and_ranking/sol_235.png"
     },
     {
       "id": 236,

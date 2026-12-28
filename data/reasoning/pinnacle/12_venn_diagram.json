@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Venn Diagram",
-  "total_questions": 202,
+  "total_questions": 207,
   "questions": [
     {
       "id": 1,
@@ -31,9 +31,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/12_venn_diagram/sol_2.png"
     },
     {
       "id": 3,
@@ -289,6 +289,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/12_venn_diagram/sol_21.png"
+    },
+    {
+      "id": 22,
+      "exam": "",
+      "question": "",
+      "image": "images/12_venn_diagram/q_22.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/12_venn_diagram/sol_22.png"
     },
     {
       "id": 23,
@@ -1491,6 +1506,21 @@
       "solution_image": ""
     },
     {
+      "id": 109,
+      "exam": "",
+      "question": "",
+      "image": "images/12_venn_diagram/q_109.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/12_venn_diagram/sol_109.png"
+    },
+    {
       "id": 110,
       "exam": "",
       "question": "",
@@ -1786,9 +1816,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/12_venn_diagram/sol_131.png"
     },
     {
       "id": 132,
@@ -1804,6 +1834,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/12_venn_diagram/sol_132.png"
+    },
+    {
+      "id": 133,
+      "exam": "",
+      "question": "",
+      "image": "images/12_venn_diagram/q_133.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/12_venn_diagram/sol_133.png"
     },
     {
       "id": 134,
@@ -2121,6 +2166,21 @@
       "solution_image": "images/12_venn_diagram/sol_156.png"
     },
     {
+      "id": 157,
+      "exam": "",
+      "question": "",
+      "image": "images/12_venn_diagram/q_157.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/12_venn_diagram/sol_157.png"
+    },
+    {
       "id": 158,
       "exam": "",
       "question": "",
@@ -2221,9 +2281,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/12_venn_diagram/sol_164.png"
     },
     {
       "id": 165,
@@ -2371,9 +2431,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/12_venn_diagram/sol_174.png"
     },
     {
       "id": 175,
@@ -2626,9 +2686,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/12_venn_diagram/sol_191.png"
     },
     {
       "id": 192,
@@ -2644,6 +2704,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/12_venn_diagram/sol_192.png"
+    },
+    {
+      "id": 193,
+      "exam": "",
+      "question": "",
+      "image": "images/12_venn_diagram/q_193.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/12_venn_diagram/sol_193.png"
     },
     {
       "id": 194,

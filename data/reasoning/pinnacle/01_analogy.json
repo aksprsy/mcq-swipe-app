@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Analogy",
-  "total_questions": 141,
+  "total_questions": 142,
   "questions": [
     {
       "id": 1,
@@ -801,6 +801,21 @@
       "solution_image": "images/01_analogy/sol_55.png"
     },
     {
+      "id": 56,
+      "exam": "",
+      "question": "",
+      "image": "images/01_analogy/q_56.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/01_analogy/sol_56.png"
+    },
+    {
       "id": 57,
       "exam": "",
       "question": "",
@@ -916,9 +931,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/01_analogy/sol_64.png"
     },
     {
       "id": 66,
@@ -1651,9 +1666,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/01_analogy/sol_117.png"
     },
     {
       "id": 118,
@@ -1981,9 +1996,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/01_analogy/sol_140.png"
     },
     {
       "id": 141,

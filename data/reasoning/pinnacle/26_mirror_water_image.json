@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Mirror/Water Image",
-  "total_questions": 51,
+  "total_questions": 52,
   "questions": [
     {
       "id": 1,
@@ -679,6 +679,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/26_mirror_water_image/sol_48.png"
+    },
+    {
+      "id": 49,
+      "exam": "",
+      "question": "",
+      "image": "images/26_mirror_water_image/q_49.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/26_mirror_water_image/sol_49.png"
     },
     {
       "id": 50,

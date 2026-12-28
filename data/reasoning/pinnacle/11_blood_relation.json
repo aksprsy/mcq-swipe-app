@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Blood Relation",
-  "total_questions": 84,
+  "total_questions": 86,
   "questions": [
     {
       "id": 1,
@@ -61,9 +61,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/11_blood_relation/sol_4.png"
     },
     {
       "id": 5,
@@ -169,6 +169,21 @@
       "answer": "",
       "explanation": "",
       "solution_image": ""
+    },
+    {
+      "id": 12,
+      "exam": "",
+      "question": "",
+      "image": "images/11_blood_relation/q_12.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/11_blood_relation/sol_12.png"
     },
     {
       "id": 13,
@@ -916,9 +931,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/11_blood_relation/sol_65.png"
     },
     {
       "id": 67,
@@ -1126,9 +1141,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/11_blood_relation/sol_80.png"
     },
     {
       "id": 81,
@@ -1144,6 +1159,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/11_blood_relation/sol_81.png"
+    },
+    {
+      "id": 82,
+      "exam": "",
+      "question": "",
+      "image": "images/11_blood_relation/q_82.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/11_blood_relation/sol_82.png"
     },
     {
       "id": 83,

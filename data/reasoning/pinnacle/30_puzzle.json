@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Puzzle",
-  "total_questions": 238,
+  "total_questions": 241,
   "questions": [
     {
       "id": 1,
@@ -301,9 +301,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/30_puzzle/sol_21.png"
     },
     {
       "id": 22,
@@ -436,9 +436,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/30_puzzle/sol_30.png"
     },
     {
       "id": 32,
@@ -619,6 +619,21 @@
       "answer": "c",
       "explanation": "",
       "solution_image": "images/30_puzzle/sol_43.png"
+    },
+    {
+      "id": 44,
+      "exam": "",
+      "question": "",
+      "image": "images/30_puzzle/q_44.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/30_puzzle/sol_44.png"
     },
     {
       "id": 45,
@@ -1771,9 +1786,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/30_puzzle/sol_129.png"
     },
     {
       "id": 130,
@@ -2026,9 +2041,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/30_puzzle/sol_147.png"
     },
     {
       "id": 148,
@@ -2751,6 +2766,21 @@
       "solution_image": "images/30_puzzle/sol_196.png"
     },
     {
+      "id": 197,
+      "exam": "",
+      "question": "",
+      "image": "images/30_puzzle/q_197.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/30_puzzle/sol_197.png"
+    },
+    {
       "id": 198,
       "exam": "",
       "question": "",
@@ -3076,9 +3106,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/30_puzzle/sol_219.png"
     },
     {
       "id": 220,
@@ -3424,6 +3454,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/30_puzzle/sol_244.png"
+    },
+    {
+      "id": 245,
+      "exam": "",
+      "question": "",
+      "image": "images/30_puzzle/q_245.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/30_puzzle/sol_245.png"
     },
     {
       "id": 246,

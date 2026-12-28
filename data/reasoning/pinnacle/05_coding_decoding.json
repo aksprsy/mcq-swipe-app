@@ -226,9 +226,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/05_coding_decoding/sol_16.png"
     },
     {
       "id": 17,
@@ -586,9 +586,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/05_coding_decoding/sol_41.png"
     },
     {
       "id": 42,
@@ -1066,9 +1066,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/05_coding_decoding/sol_73.png"
     },
     {
       "id": 74,

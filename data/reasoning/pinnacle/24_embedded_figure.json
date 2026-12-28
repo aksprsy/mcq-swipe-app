@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Embedded Figure",
-  "total_questions": 243,
+  "total_questions": 246,
   "questions": [
     {
       "id": 1,
@@ -19,6 +19,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/24_embedded_figure/sol_1.png"
+    },
+    {
+      "id": 2,
+      "exam": "",
+      "question": "",
+      "image": "images/24_embedded_figure/q_2.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/24_embedded_figure/sol_2.png"
     },
     {
       "id": 3,
@@ -786,6 +801,21 @@
       "solution_image": "images/24_embedded_figure/sol_57.png"
     },
     {
+      "id": 58,
+      "exam": "",
+      "question": "",
+      "image": "images/24_embedded_figure/q_58.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/24_embedded_figure/sol_58.png"
+    },
+    {
       "id": 59,
       "exam": "",
       "question": "",
@@ -811,9 +841,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/24_embedded_figure/sol_60.png"
     },
     {
       "id": 61,
@@ -2556,6 +2586,21 @@
       "solution_image": "images/24_embedded_figure/sol_184.png"
     },
     {
+      "id": 185,
+      "exam": "",
+      "question": "",
+      "image": "images/24_embedded_figure/q_185.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/24_embedded_figure/sol_185.png"
+    },
+    {
       "id": 186,
       "exam": "",
       "question": "",
@@ -3496,9 +3541,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/24_embedded_figure/sol_253.png"
     },
     {
       "id": 255,

@@ -106,9 +106,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/08_syllogism/sol_7.png"
     },
     {
       "id": 8,

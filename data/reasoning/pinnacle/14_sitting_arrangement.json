@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Sitting Arrangement",
-  "total_questions": 328,
+  "total_questions": 338,
   "questions": [
     {
       "id": 1,
@@ -139,6 +139,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/14_sitting_arrangement/sol_10.png"
+    },
+    {
+      "id": 11,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_11.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_11.png"
     },
     {
       "id": 12,
@@ -409,6 +424,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/14_sitting_arrangement/sol_30.png"
+    },
+    {
+      "id": 31,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_31.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_31.png"
     },
     {
       "id": 32,
@@ -796,9 +826,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "b",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/14_sitting_arrangement/sol_58.png"
     },
     {
       "id": 59,
@@ -906,6 +936,21 @@
       "solution_image": "images/14_sitting_arrangement/sol_65.png"
     },
     {
+      "id": 66,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_66.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_66.png"
+    },
+    {
       "id": 67,
       "exam": "",
       "question": "",
@@ -916,9 +961,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/14_sitting_arrangement/sol_67.png"
     },
     {
       "id": 68,
@@ -1771,9 +1816,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "d",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/14_sitting_arrangement/sol_127.png"
     },
     {
       "id": 128,
@@ -1819,6 +1864,21 @@
       "answer": "b",
       "explanation": "",
       "solution_image": "images/14_sitting_arrangement/sol_130.png"
+    },
+    {
+      "id": 131,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_131.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_131.png"
     },
     {
       "id": 132,
@@ -2211,6 +2271,21 @@
       "solution_image": "images/14_sitting_arrangement/sol_158.png"
     },
     {
+      "id": 159,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_159.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
       "id": 160,
       "exam": "",
       "question": "",
@@ -2511,6 +2586,21 @@
       "solution_image": "images/14_sitting_arrangement/sol_180.png"
     },
     {
+      "id": 181,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_181.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
       "id": 182,
       "exam": "",
       "question": "",
@@ -2796,6 +2886,21 @@
       "solution_image": "images/14_sitting_arrangement/sol_201.png"
     },
     {
+      "id": 202,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_202.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_202.png"
+    },
+    {
       "id": 203,
       "exam": "",
       "question": "",
@@ -3021,6 +3126,21 @@
       "solution_image": "images/14_sitting_arrangement/sol_219.png"
     },
     {
+      "id": 220,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_220.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_220.png"
+    },
+    {
       "id": 222,
       "exam": "",
       "question": "",
@@ -3154,6 +3274,21 @@
       "answer": "c",
       "explanation": "",
       "solution_image": "images/14_sitting_arrangement/sol_230.png"
+    },
+    {
+      "id": 231,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_231.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
     },
     {
       "id": 232,
@@ -3451,9 +3586,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "c",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/14_sitting_arrangement/sol_252.png"
     },
     {
       "id": 253,
@@ -3889,6 +4024,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/14_sitting_arrangement/sol_283.png"
+    },
+    {
+      "id": 284,
+      "exam": "",
+      "question": "",
+      "image": "images/14_sitting_arrangement/q_284.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/14_sitting_arrangement/sol_284.png"
     },
     {
       "id": 285,
@@ -4876,9 +5026,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/14_sitting_arrangement/sol_354.png"
     },
     {
       "id": 355,

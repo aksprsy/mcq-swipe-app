@@ -3,7 +3,7 @@
   "subject": "Reasoning",
   "source": "Pinnacle",
   "chapter": "Word Formation",
-  "total_questions": 24,
+  "total_questions": 25,
   "questions": [
     {
       "id": 1,
@@ -31,9 +31,9 @@
         "c": "Option C",
         "d": "Option D"
       },
-      "answer": "",
+      "answer": "a",
       "explanation": "",
-      "solution_image": ""
+      "solution_image": "images/29_word_formation/sol_2.png"
     },
     {
       "id": 3,
@@ -244,6 +244,21 @@
       "answer": "a",
       "explanation": "",
       "solution_image": "images/29_word_formation/sol_16.png"
+    },
+    {
+      "id": 17,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_17.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_17.png"
     },
     {
       "id": 18,
