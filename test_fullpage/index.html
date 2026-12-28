@@ -202,7 +202,7 @@
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--accent);
       color: #fff; font-size: 12px; font-weight: 700;
-      padding: 6px 13px; border-radius: 999px;
+      padding: 6px 14px; border-radius: 999px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       display: flex; align-items: center; gap: 8px;
       cursor: pointer; user-select: none;
@@ -225,43 +225,69 @@
       box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
     }
 
-    /* Crystal-Clear Top-Arc (A B C D) + Bottom-Arc (★ / ⇄ Move Q) Wheel */
+    /* ===== Tactical Emote Wheel v2 (Zero Blur + Rotating Radar Beam) ===== */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 6, 23, 0.14); /* Zero blur so questions stay crisp */
+      background: rgba(2, 6, 23, 0.12);
       pointer-events: none;
       opacity: 0; visibility: hidden;
-      transition: opacity 0.14s ease, visibility 0.14s ease;
+      transition: opacity 0.13s ease, visibility 0.13s ease;
     }
     .wheel-overlay.show { opacity: 1; visibility: visible; }
 
     .wheel {
-      position: fixed; width: 256px; height: 256px;
-      transform: translate(-50%, -50%) scale(0.75);
+      position: fixed; width: 268px; height: 268px;
+      transform: translate(-50%, -50%) scale(0.72);
       pointer-events: none;
-      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1);
+      transition: transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
     }
     .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(1); }
 
-    .wheel-ring {
-      position: absolute; inset: 14px;
+    /* Outer dashed tactical ring */
+    .wheel-ticks {
+      position: absolute; inset: 4px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 23, 42, 0.20) 30%, rgba(15, 23, 42, 0.62) 100%);
-      border: 1.5px solid rgba(148, 163, 184, 0.45);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.12);
+      border: 1.5px dashed rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    /* Glass base ring */
+    .wheel-ring {
+      position: absolute; inset: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.16) 34%, rgba(15, 23, 42, 0.68) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(56, 189, 248, 0.16);
       overflow: hidden;
     }
-    /* Horizontal divider separating Top (A/B/C/D) from Bottom (★ / ⇄ Move Q) */
+    /* Divider separating Top (A/B/C/D) from Bottom (★ / ⇄ Move Q) */
     .wheel-ring::before {
       content: "";
       position: absolute; left: 0; right: 0; top: 50%;
       height: 1.5px;
-      background: rgba(148, 163, 184, 0.35);
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
       transform: translateY(-50%);
     }
 
+    /* Rotating directional beam / wedge arc */
+    .wheel-beam {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.1s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      background: conic-gradient(from -22.5deg, rgba(56, 189, 248, 0.55) 0deg 45deg, transparent 45deg 360deg);
+    }
+    .wheel-beam.wide {
+      background: conic-gradient(from -45deg, rgba(245, 158, 11, 0.45) 0deg 90deg, transparent 90deg 360deg);
+    }
+    .wheel-beam.wide-blue {
+      background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.45) 0deg 90deg, transparent 90deg 360deg);
+    }
+    .wheel-beam.show { opacity: 1; }
+
+    /* Answer shockwave ring */
     .wheel-burst {
-      position: absolute; inset: 14px;
+      position: absolute; inset: 16px;
       border-radius: 50%;
       border: 5px solid transparent;
       pointer-events: none;
@@ -293,59 +319,79 @@
       position: absolute;
       width: 48px; height: 48px;
       border-radius: 50%;
-      background: rgba(30, 41, 59, 0.93);
+      background: rgba(15, 23, 42, 0.92);
       border: 2px solid rgba(148, 163, 184, 0.55);
       color: #f8fafc;
       font-size: 17px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
       transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
     }
     .w-opt.lit {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border-color: #e0f2fe;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
-      transform: translate(-50%, -50%) scale(1.22);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.95);
+      transform: translate(-50%, -50%) scale(1.24);
     }
     .w-opt.action {
-      width: auto; min-width: 70px; height: 38px;
-      padding: 0 11px;
+      width: auto; min-width: 74px; height: 38px;
+      padding: 0 12px;
       border-radius: 999px;
       font-size: 12px; font-weight: 800;
     }
     .w-opt.action.lit-star {
       background: linear-gradient(135deg, #d97706, #f59e0b);
       border-color: #fef3c7;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.9);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.95);
       transform: translate(-50%, -50%) scale(1.16);
     }
     .w-opt.action.lit-move {
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       border-color: #e0f2fe;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.95);
       transform: translate(-50%, -50%) scale(1.16);
     }
 
-    /* Top arc: A B C D left-to-right (radius ~94px around center 128,128) */
-    .w-a { left: 41px;  top: 92px; }   /* ~157.5° */
-    .w-b { left: 92px;  top: 41px; }   /* ~112.5° */
-    .w-c { left: 164px; top: 41px; }   /* ~67.5°  */
-    .w-d { left: 215px; top: 92px; }   /* ~22.5°  */
+    /* Top arc: A B C D left-to-right (radius ~98px around center 134,134) */
+    .w-a { left: 43px;  top: 96px; }
+    .w-b { left: 96px;  top: 43px; }
+    .w-c { left: 172px; top: 43px; }
+    .w-d { left: 225px; top: 96px; }
 
     /* Bottom arc: ★ Star (left) and ⇄ Move Q (right) */
-    .w-star { left: 74px;  top: 196px; }
-    .w-move { left: 182px; top: 196px; }
+    .w-star { left: 78px;  top: 204px; }
+    .w-move { left: 190px; top: 204px; }
 
+    /* Live HUD center core */
     .w-center {
-      position: absolute; left: 128px; top: 128px; width: 54px; height: 54px;
+      position: absolute; left: 134px; top: 134px; width: 58px; height: 58px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1.5px solid rgba(148, 163, 184, 0.55);
-      color: var(--text); font-size: 12px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      color: var(--text); font-size: 12.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(56, 189, 248, 0.16);
+      transition: border-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
+    }
+    .w-center.preview-ans {
+      border-color: #e0f2fe;
+      color: #38bdf8;
+      font-size: 19px;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .w-center.preview-star {
+      border-color: #fef3c7;
+      color: #fbbf24;
+      font-size: 19px;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .w-center.preview-move {
+      border-color: #e0f2fe;
+      color: #38bdf8;
+      font-size: 16px;
+      transform: translate(-50%, -50%) scale(1.08);
     }
 
     /* Backup / Restore Modal */
@@ -406,20 +452,21 @@
 
   <div id="pagesWrap" class="pages-wrap"></div>
 
-  <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1 • Hold anywhere to answer</div>
+  <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1 • p.13</div>
 
   <div id="edgeFlash" class="edge-flash"></div>
 
   <div id="wheelOverlay" class="wheel-overlay">
     <div id="wheel" class="wheel">
-      <div class="wheel-ring"></div>
+      <div class="wheel-ticks"></div>
+      <div class="wheel-ring">
+        <div id="wheelBeam" class="wheel-beam"></div>
+      </div>
       <div id="wheelBurst" class="wheel-burst"></div>
-      <!-- Top half: A, B, C, D left to right -->
       <div id="w-a" class="w-opt w-a">A</div>
       <div id="w-b" class="w-opt w-b">B</div>
       <div id="w-c" class="w-opt w-c">C</div>
       <div id="w-d" class="w-opt w-d">D</div>
-      <!-- Bottom half: ★ Star & ⇄ Move Q -->
       <div id="w-star" class="w-opt action w-star">★ Star</div>
       <div id="w-move" class="w-opt action w-move">⇄ Move Q</div>
       <div id="w-center" class="w-center">Q.1</div>
@@ -450,7 +497,8 @@
       sound: true,
       elapsedSec: 0,
       timerRunning: false,
-      timerId: null
+      timerId: null,
+      lastPinchEnd: 0
     };
 
     const STORE_KEY = "ns_fullpage_proto_v1";
@@ -460,6 +508,7 @@
         STATE.picked = s.picked || {};
         STATE.starred = s.starred || {};
         if (typeof s.sound === "boolean") STATE.sound = s.sound;
+        if (typeof s.lastPageIdx === "number") STATE.activePageIdx = s.lastPageIdx;
       } catch {}
       document.getElementById("soundBtn").textContent = STATE.sound ? "🔊" : "🔇";
     }
@@ -467,7 +516,8 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         picked: STATE.picked,
         starred: STATE.starred,
-        sound: STATE.sound
+        sound: STATE.sound,
+        lastPageIdx: STATE.activePageIdx
       }));
     }
 
@@ -580,6 +630,7 @@
         chapter: STATE.data.chapter,
         picked: STATE.picked,
         starred: STATE.starred,
+        lastPageIdx: STATE.activePageIdx,
         savedAt: new Date().toISOString()
       }, null, 2);
       document.getElementById("backupText").value = payload;
@@ -611,16 +662,34 @@
       }
     }
 
+    // Pick first unanswered Q on a page, or fallback to first Q on that page
+    function firstUnansweredOrFirst(pageIdx) {
+      const qs = STATE.data.pages[pageIdx]?.questions || [];
+      if (!qs.length) return STATE.activeQ;
+      return qs.find(q => !STATE.picked[q]) ?? qs[0];
+    }
+
     async function init() {
       loadStore();
       setupTimerButton();
       const res = await fetch("./number_system_pages.json");
       STATE.data = await res.json();
-      if (STATE.data.pages[0]?.questions[0]) {
-        STATE.activeQ = STATE.data.pages[0].questions[0];
+
+      if (STATE.activePageIdx < 0 || STATE.activePageIdx >= STATE.data.pages.length) {
+        STATE.activePageIdx = 0;
       }
+      STATE.activeQ = firstUnansweredOrFirst(STATE.activePageIdx);
+
       renderPages();
       renderBar();
+
+      // Restore last viewed page position on load
+      if (STATE.activePageIdx > 0) {
+        requestAnimationFrame(() => {
+          document.getElementById(`page-${STATE.activePageIdx}`)?.scrollIntoView({ behavior: "auto", block: "start" });
+        });
+      }
+
       setupCenterLineTracker();
       setupFreezePaneSwipe();
       setupRadialWheel();
@@ -726,18 +795,32 @@
       else scrollDebounce = setTimeout(run, 180);
     }
 
+    // Jump to next unanswered Q on the current page first, then across chapter
     function jumpNextUnanswered() {
+      const pageQs = STATE.data.pages[STATE.activePageIdx]?.questions || [];
+      const nextOnPage = pageQs.find(q => !STATE.picked[q]);
+      if (nextOnPage) {
+        STATE.activeQ = nextOnPage;
+        updateActiveHighlight();
+        return;
+      }
       const all = allChapterQs();
       const next = all.find(q => !STATE.picked[q]);
       if (next) {
         STATE.activeQ = next;
         const idx = STATE.data.pages.findIndex(p => p.questions.includes(next));
-        if (idx >= 0) document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (idx >= 0) {
+          STATE.activePageIdx = idx;
+          saveStore();
+          document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         renderBar();
+      } else {
+        showToast("ok", "Chapter complete!");
       }
     }
 
-    // Shared 2D row step helper used by both Freeze-Pane swipe and Wheel "Move Q" handoff
+    // Shared 2D row step helper
     function stepRow(direction) {
       const els = Array.from(document.querySelectorAll("#bubbleStrip .bubble"));
       if (!els.length) return false;
@@ -892,6 +975,7 @@
       });
     }
 
+    // Center-line tracker: auto-snaps to first unanswered Q on scroll & saves lastPageIdx
     function setupCenterLineTracker() {
       let ticking = false;
       window.addEventListener("scroll", () => {
@@ -910,8 +994,14 @@
           }
           if (bestIdx !== STATE.activePageIdx) {
             STATE.activePageIdx = bestIdx;
-            if (STATE.filter === "all") renderBar();
-            else {
+            saveStore();
+            if (STATE.filter === "all") {
+              const newPageQs = STATE.data.pages[bestIdx].questions;
+              if (newPageQs.length && !newPageQs.includes(STATE.activeQ)) {
+                STATE.activeQ = firstUnansweredOrFirst(bestIdx);
+              }
+              renderBar();
+            } else {
               document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[bestIdx].page}`;
               updateStats();
             }
@@ -942,12 +1032,13 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Top-arc (A/B/C/D) + Bottom-arc (★ Star / ⇄ Move Q handoff) + Left/Right double-tap Prev/Next
+    // Tactical Emote Wheel v2 + Pinch-Zoom Guard + Left/Right double-tap Prev/Next
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const topBar = document.getElementById("topBar");
       const overlay = document.getElementById("wheelOverlay");
       const wheel = document.getElementById("wheel");
+      const beam = document.getElementById("wheelBeam");
       const burst = document.getElementById("wheelBurst");
       const wCenter = document.getElementById("w-center");
       const scrubHud = document.getElementById("scrubHud");
@@ -962,12 +1053,21 @@
       let currentChoice = null;
       let movedDuringTouch = false;
 
-      // Double-tap left/right edges to step Prev/Next Q
       let lastEdgeTapTime = 0;
       let lastEdgeSide = null;
 
       const STEP_X = 16;
       const STEP_Y = 26;
+
+      // Beam rotation angles (CSS 0deg = 12 o'clock / top)
+      const BEAM_DEG = {
+        a: -67.5,
+        b: -22.5,
+        c: 22.5,
+        d: 67.5,
+        star: -135,
+        move: 135
+      };
 
       function setLit(choice) {
         currentChoice = choice;
@@ -976,11 +1076,42 @@
         });
         document.getElementById("w-star").classList.toggle("lit-star", choice === "star");
         document.getElementById("w-move").classList.toggle("lit-move", choice === "move");
+
+        // Update live rotating radar beam & center preview
+        beam.className = "wheel-beam";
+        wCenter.className = "w-center";
+        if (!choice) {
+          wCenter.textContent = `Q.${STATE.activeQ}`;
+          return;
+        }
+        if (choice === "star") {
+          beam.classList.add("wide", "show");
+          beam.style.transform = `rotate(${BEAM_DEG.star}deg)`;
+          wCenter.classList.add("preview-star");
+          wCenter.textContent = "★";
+        } else if (choice === "move") {
+          beam.classList.add("wide-blue", "show");
+          beam.style.transform = `rotate(${BEAM_DEG.move}deg)`;
+          wCenter.classList.add("preview-move");
+          wCenter.textContent = "⇄";
+        } else {
+          beam.classList.add("show");
+          beam.style.transform = `rotate(${BEAM_DEG[choice]}deg)`;
+          wCenter.classList.add("preview-ans");
+          wCenter.textContent = choice.toUpperCase();
+        }
       }
 
       wrap.addEventListener("touchstart", (e) => {
         if (locking) return;
-        if (e.touches.length > 1) { clearTimeout(timer); return; }
+        if (e.touches.length > 1) {
+          STATE.lastPinchEnd = Date.now();
+          clearTimeout(timer);
+          return;
+        }
+        // Ignore single-finger hold right after finishing a pinch zoom
+        if (Date.now() - STATE.lastPinchEnd < 220) return;
+
         const t = e.touches[0];
         startX = lastX = t.clientX;
         startY = lastY = t.clientY;
@@ -990,15 +1121,13 @@
         accumY = 0;
 
         timer = setTimeout(() => {
-          if (movedDuringTouch) return;
+          if (movedDuringTouch || Date.now() - STATE.lastPinchEnd < 220) return;
           wheelOpen = true;
           wheel.classList.remove("shake");
-          // Clamp Y so the top arc doesn't hide under the freeze pane
-          const minY = topBar.getBoundingClientRect().bottom + 110;
-          const clampedY = Math.max(minY, Math.min(window.innerHeight - 105, startY));
-          wheel.style.left = `${Math.max(120, Math.min(window.innerWidth - 120, startX))}px`;
+          const minY = topBar.getBoundingClientRect().bottom + 118;
+          const clampedY = Math.max(minY, Math.min(window.innerHeight - 115, startY));
+          wheel.style.left = `${Math.max(128, Math.min(window.innerWidth - 128, startX))}px`;
           wheel.style.top = `${clampedY}px`;
-          wCenter.textContent = `Q.${STATE.activeQ}`;
           burst.className = "wheel-burst";
           setLit(null);
           overlay.classList.add("show");
@@ -1009,6 +1138,7 @@
       wrap.addEventListener("touchmove", (e) => {
         if (locking) return;
         if (e.touches.length > 1) {
+          STATE.lastPinchEnd = Date.now();
           clearTimeout(timer);
           wheelOpen = false;
           handoffScrub = false;
@@ -1020,7 +1150,6 @@
 
         const t = e.touches[0];
 
-        // If handed off from "⇄ Move Q", glide smoothly in 2D across questions
         if (handoffScrub) {
           e.preventDefault();
           const dx = t.clientX - lastX;
@@ -1087,21 +1216,17 @@
         }
 
         if (dy < 0) {
-          // Top half: A, B, C, D left to right
-          // atan2 gives -PI (left) .. -PI/2 (up) .. 0 (right)
           const ang = Math.atan2(dy, dx);
           if (ang < -Math.PI * 0.75) setLit("a");
           else if (ang < -Math.PI * 0.5) setLit("b");
           else if (ang < -Math.PI * 0.25) setLit("c");
           else setLit("d");
         } else {
-          // Bottom half: left = ★ Star, right = ⇄ Move Q
           if (dx < 0) {
             setLit("star");
           } else {
             setLit("move");
-            // Seamless handoff into 2D Move-Q scrub mode while keeping finger pressed
-            if (dist > 58) {
+            if (dist > 62) {
               wheelOpen = false;
               overlay.classList.remove("show");
               handoffScrub = true;
@@ -1120,10 +1245,12 @@
         }
       }, { passive: false });
 
-      wrap.addEventListener("touchend", () => {
+      wrap.addEventListener("touchend", (e) => {
+        if (e.touches.length >= 1) {
+          STATE.lastPinchEnd = Date.now();
+        }
         clearTimeout(timer);
 
-        // End of ⇄ Move Q handoff scrub
         if (handoffScrub) {
           handoffScrub = false;
           scrubHud.classList.remove("show");
@@ -1131,7 +1258,6 @@
           return;
         }
 
-        // If wheel wasn't open, check for Left/Right edge double-tap (Prev / Next Q)
         if (!wheelOpen) {
           if (!movedDuringTouch) {
             const w = window.innerWidth;
@@ -1169,7 +1295,6 @@
           return;
         }
 
-        // ★ Star toggle
         if (currentChoice === "star") {
           const qNum = STATE.activeQ;
           const isNowStarred = !STATE.starred[qNum];
@@ -1179,13 +1304,11 @@
           return;
         }
 
-        // If user released early on ⇄ Move Q before crossing threshold
         if (currentChoice === "move") {
           overlay.classList.remove("show");
           return;
         }
 
-        // Answer selected (A / B / C / D)
         if (!STATE.timerRunning && STATE.elapsedSec === 0) startTimer();
 
         const qNum = STATE.activeQ;
