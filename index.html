@@ -249,6 +249,24 @@
       text-decoration-color: var(--accent);
       text-underline-offset: 3px;
     }
+    .q-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .sol-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
     .opts {
       display: flex;
       flex-direction: column;
@@ -369,8 +387,18 @@
             basePath: "data/english/pinnacle/"
           }
         ]
+      },
+      {
+        subject: "Reasoning",
+        books: [
+          {
+            name: "Pinnacle (8th Edition)",
+            manifestPath: "data/reasoning/pinnacle/manifest.json",
+            basePath: "data/reasoning/pinnacle/"
+          }
+        ]
       }
-      // Later, add General Awareness or Teacher B right here!
+      // Later, add General Awareness or Maths right here!
     ];
     // =================================================
 
@@ -476,6 +504,10 @@
     function chapterStorageKey() {
       const b = LIBRARY[STATE.subjectIdx].books[STATE.bookIdx];
       return `${b.basePath}${STATE.chapterMeta.file}`;
+    }
+
+    function currentBasePath() {
+      return LIBRARY[STATE.subjectIdx].books[STATE.bookIdx].basePath;
     }
 
     function goBack() {
@@ -590,6 +622,7 @@
 
       else if (STATE.screen === "mistakes") {
         const cKey = chapterStorageKey();
+        const basePath = currentBasePath();
         const isMistake = STATE.setLabel === "Mistakes";
         const ids = (isMistake ? STATE.mistakes[cKey] : STATE.doubts[cKey]) || [];
         const qs = STATE.chapterData.questions.filter(q => ids.includes(q.id));
@@ -604,9 +637,15 @@
           <div class="list">` + qs.map(q => `
             <div class="card">
               <div class="item-sub" style="margin-bottom:4px">Q.${q.id} • Ans: <strong style="color:var(--green)">${(q.answer || "?").toUpperCase()}</strong></div>
-              <div class="q-text">${q.question}</div>
-              ${q.answer && q.options?.[q.answer] ? `<div class="item-sub">Correct: (${q.answer}) ${q.options[q.answer]}</div>` : ""}
-              ${q.explanation ? `<div class="exp-box">${q.explanation}</div>` : ""}
+              ${q.question ? `<div class="q-text">${q.question}</div>` : ""}
+              ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" loading="lazy" />` : ""}
+              ${!q.image && q.answer && q.options?.[q.answer] ? `<div class="item-sub">Correct: (${q.answer}) ${q.options[q.answer]}</div>` : ""}
+              ${q.explanation || q.solution_image ? `
+                <div class="exp-box">
+                  ${q.explanation ? `<div>${q.explanation}</div>` : ""}
+                  ${q.solution_image ? `<img class="sol-img" src="${basePath + q.solution_image}" alt="Sol.${q.id}" loading="lazy" />` : ""}
+                </div>
+              ` : ""}
             </div>
           `).join("") + `</div>`;
       }
@@ -618,6 +657,7 @@
           return;
         }
         const cKey = chapterStorageKey();
+        const basePath = currentBasePath();
         const isDoubt = (STATE.doubts[cKey] || []).includes(q.id);
         const savedPick = (STATE.answers[STATE.setKey] || {})[q.id];
         const picked = STATE.selected ?? savedPick ?? null;
@@ -650,12 +690,14 @@
             </div>
 
             <div id="qCard" class="q-card">
-              <div class="q-text"><strong>Q.${q.id}.</strong> ${q.question}</div>
+              ${q.question ? `<div class="q-text"><strong>Q.${q.id}.</strong> ${q.question}</div>` : `<div class="q-text"><strong>Q.${q.id}.</strong></div>`}
+              ${q.image ? `<img class="q-img" src="${basePath + q.image}" alt="Q.${q.id}" />` : ""}
               <div class="opts">${optsHtml}</div>
               ${showAnswer ? `
                 <div class="exp-box">
                   <strong>Answer: (${(q.answer || "?").toUpperCase()})</strong>
                   ${q.explanation ? `<div style="margin-top:4px">${q.explanation}</div>` : ""}
+                  ${q.solution_image ? `<img class="sol-img" src="${basePath + q.solution_image}" alt="Sol.${q.id}" />` : ""}
                 </div>
               ` : ""}
             </div>

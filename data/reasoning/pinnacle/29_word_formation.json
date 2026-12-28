@@ -1,0 +1,369 @@
+{
+  "order": 29,
+  "subject": "Reasoning",
+  "source": "Pinnacle",
+  "chapter": "Word Formation",
+  "total_questions": 24,
+  "questions": [
+    {
+      "id": 1,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_1.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_1.png"
+    },
+    {
+      "id": 2,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_2.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 3,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_3.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_3.png"
+    },
+    {
+      "id": 4,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_4.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_4.png"
+    },
+    {
+      "id": 5,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_5.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_5.png"
+    },
+    {
+      "id": 6,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_6.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_6.png"
+    },
+    {
+      "id": 7,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_7.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_7.png"
+    },
+    {
+      "id": 8,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_8.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_8.png"
+    },
+    {
+      "id": 9,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_9.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_9.png"
+    },
+    {
+      "id": 10,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_10.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 11,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_11.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_11.png"
+    },
+    {
+      "id": 12,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_12.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_12.png"
+    },
+    {
+      "id": 13,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_13.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_13.png"
+    },
+    {
+      "id": 14,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_14.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_14.png"
+    },
+    {
+      "id": 15,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_15.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_15.png"
+    },
+    {
+      "id": 16,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_16.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_16.png"
+    },
+    {
+      "id": 18,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_18.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_18.png"
+    },
+    {
+      "id": 19,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_19.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_19.png"
+    },
+    {
+      "id": 20,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_20.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_20.png"
+    },
+    {
+      "id": 21,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_21.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_21.png"
+    },
+    {
+      "id": 22,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_22.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_22.png"
+    },
+    {
+      "id": 23,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_23.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_23.png"
+    },
+    {
+      "id": 24,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_24.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_24.png"
+    },
+    {
+      "id": 25,
+      "exam": "",
+      "question": "",
+      "image": "images/29_word_formation/q_25.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": "images/29_word_formation/sol_25.png"
+    }
+  ]
+}

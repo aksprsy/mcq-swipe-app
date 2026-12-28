@@ -1,0 +1,198 @@
+{
+  "subject": "Reasoning",
+  "source": "Pinnacle",
+  "chapters": [
+    {
+      "order": 1,
+      "chapter": "Analogy",
+      "file": "01_analogy.json",
+      "total_questions": 141
+    },
+    {
+      "order": 2,
+      "chapter": "Analogy Non-Verbal",
+      "file": "02_analogy_non_verbal.json",
+      "total_questions": 27
+    },
+    {
+      "order": 3,
+      "chapter": "Odd One Out",
+      "file": "03_odd_one_out.json",
+      "total_questions": 96
+    },
+    {
+      "order": 4,
+      "chapter": "Odd One Out Non Verbal",
+      "file": "04_odd_one_out_non_verbal.json",
+      "total_questions": 33
+    },
+    {
+      "order": 5,
+      "chapter": "Coding-Decoding",
+      "file": "05_coding_decoding.json",
+      "total_questions": 107
+    },
+    {
+      "order": 6,
+      "chapter": "Series",
+      "file": "06_series.json",
+      "total_questions": 223
+    },
+    {
+      "order": 7,
+      "chapter": "Missing Number",
+      "file": "07_missing_number.json",
+      "total_questions": 1
+    },
+    {
+      "order": 8,
+      "chapter": "Syllogism",
+      "file": "08_syllogism.json",
+      "total_questions": 46
+    },
+    {
+      "order": 9,
+      "chapter": "Statement And Conclusion",
+      "file": "09_statement_and_conclusion.json",
+      "total_questions": 61
+    },
+    {
+      "order": 10,
+      "chapter": "Data Sufficiency",
+      "file": "10_data_sufficiency.json",
+      "total_questions": 10
+    },
+    {
+      "order": 11,
+      "chapter": "Blood Relation",
+      "file": "11_blood_relation.json",
+      "total_questions": 84
+    },
+    {
+      "order": 12,
+      "chapter": "Venn Diagram",
+      "file": "12_venn_diagram.json",
+      "total_questions": 202
+    },
+    {
+      "order": 13,
+      "chapter": "Cube And Dice",
+      "file": "13_cube_and_dice.json",
+      "total_questions": 23
+    },
+    {
+      "order": 14,
+      "chapter": "Sitting Arrangement",
+      "file": "14_sitting_arrangement.json",
+      "total_questions": 328
+    },
+    {
+      "order": 15,
+      "chapter": "Direction",
+      "file": "15_direction.json",
+      "total_questions": 81
+    },
+    {
+      "order": 16,
+      "chapter": "Arithmetic Reasoning",
+      "file": "16_arithmetic_reasoning.json",
+      "total_questions": 91
+    },
+    {
+      "order": 17,
+      "chapter": "Mathematical Operations",
+      "file": "17_mathematical_operations.json",
+      "total_questions": 433
+    },
+    {
+      "order": 18,
+      "chapter": "Word Arrangement",
+      "file": "18_word_arrangement.json",
+      "total_questions": 112
+    },
+    {
+      "order": 19,
+      "chapter": "Age",
+      "file": "19_age.json",
+      "total_questions": 43
+    },
+    {
+      "order": 20,
+      "chapter": "Calendar",
+      "file": "20_calendar.json",
+      "total_questions": 60
+    },
+    {
+      "order": 21,
+      "chapter": "Series Non-Verbal",
+      "file": "21_series_non_verbal.json",
+      "total_questions": 34
+    },
+    {
+      "order": 22,
+      "chapter": "Counting of Figures",
+      "file": "22_counting_of_figures.json",
+      "total_questions": 118
+    },
+    {
+      "order": 23,
+      "chapter": "Paper Cut/Fold",
+      "file": "23_paper_cut_fold.json",
+      "total_questions": 7
+    },
+    {
+      "order": 24,
+      "chapter": "Embedded Figure",
+      "file": "24_embedded_figure.json",
+      "total_questions": 243
+    },
+    {
+      "order": 25,
+      "chapter": "Completion of Figure",
+      "file": "25_completion_of_figure.json",
+      "total_questions": 83
+    },
+    {
+      "order": 26,
+      "chapter": "Mirror/Water Image",
+      "file": "26_mirror_water_image.json",
+      "total_questions": 51
+    },
+    {
+      "order": 27,
+      "chapter": "Order and Ranking",
+      "file": "27_order_and_ranking.json",
+      "total_questions": 226
+    },
+    {
+      "order": 28,
+      "chapter": "Inequality",
+      "file": "28_inequality.json",
+      "total_questions": 104
+    },
+    {
+      "order": 29,
+      "chapter": "Word Formation",
+      "file": "29_word_formation.json",
+      "total_questions": 24
+    },
+    {
+      "order": 30,
+      "chapter": "Puzzle",
+      "file": "30_puzzle.json",
+      "total_questions": 238
+    },
+    {
+      "order": 31,
+      "chapter": "Input Output",
+      "file": "31_input_output.json",
+      "total_questions": 20
+    },
+    {
+      "order": 32,
+      "chapter": "Decision Making",
+      "file": "32_decision_making.json",
+      "total_questions": 14
+    }
+  ]
+}
