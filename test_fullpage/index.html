@@ -23,7 +23,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Sticky Top OMR Bar (now directly swipeable left/right to move Q) */
+    /* Sticky Top OMR Bar (directly swipeable left/right to move Q) */
     .top-bar {
       position: sticky; top: 0; z-index: 100;
       background: rgba(15, 23, 42, 0.96);
@@ -70,7 +70,7 @@
     .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 9.5px; }
     .bubble.starred::after { content: "★"; color: var(--gold); font-size: 9px; margin-left: 1px; }
 
-    /* Upgraded bold, glowing active question indicator */
+    /* Bold glowing active question indicator */
     .bubble.active {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border-color: #e0f2fe;
@@ -124,41 +124,153 @@
       cursor: pointer; user-select: none;
     }
 
-    /* Wider Radial Wheel Overlay */
+    /* Full-screen subtle edge flash on correct / wrong answer */
+    .edge-flash {
+      position: fixed; inset: 0; z-index: 950;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.25s ease-out;
+    }
+    .edge-flash.ok {
+      opacity: 1;
+      box-shadow: inset 0 0 65px rgba(34, 197, 94, 0.65);
+    }
+    .edge-flash.bad {
+      opacity: 1;
+      box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.65);
+    }
+
+    /* ===== Advanced Emote-Style Radial Wheel ===== */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(2, 6, 23, 0.42);
+      backdrop-filter: blur(2px);
       pointer-events: none;
-      display: none;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
     }
-    .wheel-overlay.show { display: block; }
+    .wheel-overlay.show {
+      opacity: 1; visibility: visible;
+    }
+
     .wheel {
-      position: fixed; width: 228px; height: 228px;
-      transform: translate(-50%, -50%);
+      position: fixed; width: 244px; height: 244px;
+      transform: translate(-50%, -50%) scale(0.75);
       pointer-events: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1);
     }
+    .wheel-overlay.show .wheel {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Frosted circular base ring with directional quadrant dividers */
+    .wheel-ring {
+      position: absolute; inset: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.42) 32%, rgba(15, 23, 42, 0.88) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(56, 189, 248, 0.14);
+      overflow: hidden;
+    }
+    /* Diagonal quadrant cross lines */
+    .wheel-ring::before, .wheel-ring::after {
+      content: "";
+      position: absolute; left: 50%; top: 50%;
+      width: 100%; height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      transform-origin: center;
+    }
+    .wheel-ring::before { transform: translate(-50%, -50%) rotate(45deg); }
+    .wheel-ring::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+    /* Highlighted wedge arc that follows your thumb */
+    .wheel-arc {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.1s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.42) 0deg 90deg, transparent 90deg 360deg);
+    }
+    .wheel-arc.active { opacity: 1; }
+    .wheel-arc.dir-b { transform: rotate(0deg); }    /* Up */
+    .wheel-arc.dir-c { transform: rotate(90deg); }   /* Right */
+    .wheel-arc.dir-d { transform: rotate(180deg); }  /* Down */
+    .wheel-arc.dir-a { transform: rotate(270deg); }  /* Left */
+
+    /* Expanding shockwave pulse on answer */
+    .wheel-burst {
+      position: absolute; inset: 12px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    .wheel-burst.pop-ok {
+      border-color: var(--green);
+      animation: burstOut 0.42s ease-out forwards;
+    }
+    .wheel-burst.pop-bad {
+      border-color: var(--red);
+      animation: burstOut 0.42s ease-out forwards;
+    }
+    @keyframes burstOut {
+      0%   { opacity: 0.95; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+
+    @keyframes wheelShake {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      25% { transform: translate(-50%, -50%) translateX(-7px); }
+      75% { transform: translate(-50%, -50%) translateX(7px); }
+    }
+    .wheel.shake { animation: wheelShake 0.24s ease; }
+
+    /* Option pills positioned clear of thumb */
     .w-opt {
-      position: absolute; width: 50px; height: 50px;
+      position: absolute; width: 52px; height: 52px;
       border-radius: 50%;
-      background: #1e293b; border: 2px solid var(--border);
-      color: #fff; font-size: 17px; font-weight: 800;
+      background: rgba(30, 41, 59, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      color: #f8fafc; font-size: 18px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-      transition: transform 0.08s, background 0.08s, border-color 0.08s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
     }
-    .w-opt.lit { background: var(--accent); border-color: #fff; transform: translate(-50%, -50%) scale(1.18); }
-    .w-a { left: 22px;  top: 114px; }
-    .w-b { left: 114px; top: 22px;  }
-    .w-c { left: 206px; top: 114px; }
-    .w-d { left: 114px; top: 206px; }
+    .w-opt.lit {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: #e0f2fe;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+    .w-a { left: 26px;  top: 122px; }  /* Left */
+    .w-b { left: 122px; top: 26px;  }  /* Up */
+    .w-c { left: 218px; top: 122px; }  /* Right */
+    .w-d { left: 122px; top: 218px; }  /* Down */
+
+    /* Center hub */
     .w-center {
-      position: absolute; left: 114px; top: 114px; width: 42px; height: 42px;
+      position: absolute; left: 122px; top: 122px; width: 56px; height: 56px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.9); border: 1.5px dashed var(--muted);
-      color: var(--muted); font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      color: var(--text); font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .w-center.ok {
+      background: rgba(34, 197, 94, 0.95);
+      border-color: #dcfce7;
+      color: #fff; font-size: 20px;
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.9);
+    }
+    .w-center.bad {
+      background: rgba(239, 68, 68, 0.95);
+      border-color: #fee2e2;
+      color: #fff; font-size: 12px;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.9);
     }
   </style>
 </head>
@@ -179,8 +291,14 @@
 
   <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1 • Hold anywhere to answer</div>
 
+  <div id="edgeFlash" class="edge-flash"></div>
+
   <div id="wheelOverlay" class="wheel-overlay">
     <div id="wheel" class="wheel">
+      <div class="wheel-ring">
+        <div id="wheelArc" class="wheel-arc"></div>
+      </div>
+      <div id="wheelBurst" class="wheel-burst"></div>
       <div id="w-a" class="w-opt w-a">A</div>
       <div id="w-b" class="w-opt w-b">B</div>
       <div id="w-c" class="w-opt w-c">C</div>
@@ -415,15 +533,27 @@
       }, { passive: true });
     }
 
-    // Long-press radial A/B/C/D wheel
+    // Subtle edge flash helper
+    function triggerEdgeFlash(isCorrect) {
+      const el = document.getElementById("edgeFlash");
+      el.classList.remove("ok", "bad");
+      void el.offsetWidth;
+      el.classList.add(isCorrect ? "ok" : "bad");
+      setTimeout(() => el.classList.remove("ok", "bad"), 380);
+    }
+
+    // Advanced Emote-Style Radial Wheel
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const overlay = document.getElementById("wheelOverlay");
       const wheel = document.getElementById("wheel");
+      const arc = document.getElementById("wheelArc");
+      const burst = document.getElementById("wheelBurst");
       const wCenter = document.getElementById("w-center");
 
       let timer = null;
       let wheelOpen = false;
+      let locking = false;
       let startX = 0, startY = 0;
       let currentChoice = null;
 
@@ -432,26 +562,38 @@
         ["a", "b", "c", "d"].forEach(k => {
           document.getElementById(`w-${k}`).classList.toggle("lit", k === choice);
         });
+        arc.className = "wheel-arc";
+        if (choice) arc.classList.add("active", `dir-${choice}`);
       }
 
       wrap.addEventListener("touchstart", (e) => {
+        if (locking) return;
         if (e.touches.length > 1) { clearTimeout(timer); return; }
         const t = e.touches[0];
         startX = t.clientX;
         startY = t.clientY;
         timer = setTimeout(() => {
           wheelOpen = true;
+          wheel.classList.remove("shake");
           wheel.style.left = `${startX}px`;
           wheel.style.top = `${startY}px`;
+          wCenter.className = "w-center";
           wCenter.textContent = `Q.${STATE.activeQ}`;
+          burst.className = "wheel-burst";
           setLit(null);
           overlay.classList.add("show");
-          if (navigator.vibrate) navigator.vibrate(25);
-        }, 280);
+          if (navigator.vibrate) navigator.vibrate(20);
+        }, 260);
       }, { passive: true });
 
       wrap.addEventListener("touchmove", (e) => {
-        if (e.touches.length > 1) { clearTimeout(timer); wheelOpen = false; overlay.classList.remove("show"); return; }
+        if (locking) return;
+        if (e.touches.length > 1) {
+          clearTimeout(timer);
+          wheelOpen = false;
+          overlay.classList.remove("show");
+          return;
+        }
         const t = e.touches[0];
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
@@ -467,17 +609,47 @@
 
       wrap.addEventListener("touchend", () => {
         clearTimeout(timer);
-        if (!wheelOpen) return;
+        if (!wheelOpen || locking) return;
         wheelOpen = false;
-        overlay.classList.remove("show");
-        if (currentChoice) {
-          STATE.picked[STATE.activeQ] = currentChoice;
-          saveStore();
-          const all = allChapterQs();
-          const curIdx = all.indexOf(STATE.activeQ);
-          if (curIdx >= 0 && curIdx < all.length - 1) STATE.activeQ = all[curIdx + 1];
-          renderBar();
+
+        if (!currentChoice) {
+          overlay.classList.remove("show");
+          return;
         }
+
+        const qNum = STATE.activeQ;
+        const ans = STATE.data.answers[qNum];
+        const isCorrect = currentChoice === ans;
+        STATE.picked[qNum] = currentChoice;
+        saveStore();
+
+        // Trigger fancy burst + center status + edge flash
+        locking = true;
+        triggerEdgeFlash(isCorrect);
+        burst.className = "wheel-burst";
+        void burst.offsetWidth;
+        burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
+
+        if (isCorrect) {
+          wCenter.className = "w-center ok";
+          wCenter.textContent = "✓";
+          if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
+        } else {
+          wCenter.className = "w-center bad";
+          wCenter.textContent = `${currentChoice.toUpperCase()}→${(ans || "?").toUpperCase()}`;
+          wheel.classList.add("shake");
+          if (navigator.vibrate) navigator.vibrate(65);
+        }
+
+        const all = allChapterQs();
+        const curIdx = all.indexOf(qNum);
+        if (curIdx >= 0 && curIdx < all.length - 1) STATE.activeQ = all[curIdx + 1];
+        renderBar();
+
+        setTimeout(() => {
+          overlay.classList.remove("show");
+          locking = false;
+        }, 380);
       });
     }
 
