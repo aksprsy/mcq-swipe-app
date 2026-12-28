@@ -22,7 +22,27 @@
       --green-bg: rgba(34, 197, 94, 0.16);
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
-      --violet: #a855f7;
+      --exp-bg: rgba(56, 189, 248, 0.08);
+      --exp-border: rgba(56, 189, 248, 0.28);
+      --exp-text: #e2e8f0;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-bg: rgba(2, 132, 199, 0.12);
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.1);
+      --exp-bg: rgba(2, 132, 199, 0.07);
+      --exp-border: rgba(2, 132, 199, 0.28);
+      --exp-text: #1e293b;
     }
 
     * {
@@ -36,14 +56,14 @@
       width: 100%;
       height: 100%;
       overflow-x: hidden;
-      /* Stops Chrome pull-to-refresh when swiping down for D */
       overscroll-behavior: none;
       overscroll-behavior-y: contain;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 13px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.45;
+      transition: background 0.15s, color 0.15s;
     }
 
     .app {
@@ -61,7 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -69,7 +89,7 @@
     }
     .topbar-title {
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 13.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -80,8 +100,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 7px;
-      padding: 4px 7px;
-      font-size: 11px;
+      padding: 4px 8px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -95,12 +115,12 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 11px;
     }
     .list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .item {
       display: flex;
@@ -110,15 +130,15 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 9px 10px;
+      padding: 10px 11px;
       cursor: pointer;
     }
     .item:active { transform: scale(0.99); }
-    .item-title { font-weight: 600; font-size: 12.5px; }
-    .item-sub { font-size: 10.5px; color: var(--muted); }
+    .item-title { font-weight: 600; font-size: 13.5px; }
+    .item-sub { font-size: 11.5px; color: var(--muted); }
     .badge {
-      font-size: 10.5px;
-      padding: 2px 7px;
+      font-size: 11px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -146,39 +166,39 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 6px;
       cursor: pointer;
     }
     .seg button.active {
       background: var(--accent);
-      color: #0f172a;
+      color: #ffffff;
     }
     .set-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 7px;
     }
     .set-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 8px 6px;
+      padding: 9px 6px;
       text-align: center;
       cursor: pointer;
     }
     .set-card.done { border-color: var(--green); background: var(--green-bg); }
     .set-card.prog { border-color: var(--accent); }
-    .set-card .s-name { font-weight: 700; font-size: 11.5px; }
-    .set-card .s-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .set-card .s-name { font-weight: 700; font-size: 12.5px; }
+    .set-card .s-meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
     /* Quiz Swipe Zone */
     .quiz-zone {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       min-height: calc(100vh - 68px);
       user-select: none;
       touch-action: none;
@@ -188,17 +208,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--muted);
     }
     .exam-pill {
-      font-size: 9.5px;
+      font-size: 10.5px;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 1px 6px;
+      background: var(--accent-bg);
+      border: 1px solid var(--exp-border);
+      padding: 2px 8px;
       border-radius: 999px;
-      max-width: 65%;
+      max-width: 68%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -206,8 +226,8 @@
     .q-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 11px;
+      padding: 13px;
       transition: box-shadow 0.2s, border-color 0.2s;
     }
     .q-card.flash-green {
@@ -219,42 +239,42 @@
       box-shadow: 0 0 18px rgba(239, 68, 68, 0.4);
     }
     .q-text {
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 500;
-      margin-bottom: 8px;
+      margin-bottom: 11px;
+      line-height: 1.5;
       word-wrap: break-word;
     }
     .q-text u {
       text-decoration-color: var(--accent);
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
     }
     .opts {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .opt {
       display: flex;
       align-items: flex-start;
-      gap: 7px;
-      padding: 7px 9px;
+      gap: 8px;
+      padding: 9px 10px;
       border-radius: 8px;
       border: 1.5px solid var(--border);
       background: var(--card-2);
-      font-size: 11.5px;
+      font-size: 13.5px;
       cursor: pointer;
       transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.12s;
     }
     .opt .key {
       font-weight: 700;
       color: var(--accent);
-      min-width: 14px;
+      min-width: 16px;
     }
-    /* Live highlight while swiping */
     .opt.preview {
       border-color: var(--accent);
       background: var(--accent-bg);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
       transform: scale(1.015);
     }
     .opt.correct {
@@ -266,24 +286,25 @@
       background: var(--red-bg);
     }
     .study-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--green);
       display: inline-block;
       margin-left: auto;
-      margin-top: 4px;
+      margin-top: 6px;
       flex-shrink: 0;
     }
 
     .exp-box {
-      margin-top: 8px;
-      padding: 7px 8px;
-      border-radius: 7px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      font-size: 11px;
-      color: #e2e8f0;
+      margin-top: 11px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--exp-bg);
+      border: 1px solid var(--exp-border);
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--exp-text);
     }
     .exp-box strong { color: var(--green); }
 
@@ -292,7 +313,7 @@
       display: flex;
       width: 100%;
       justify-content: space-between;
-      gap: 6px;
+      gap: 7px;
       padding-top: 6px;
     }
     .btn {
@@ -301,18 +322,18 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 11.5px;
+      padding: 9px 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
     .btn.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #0f172a;
+      color: #ffffff;
     }
     .hint {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--muted);
       text-align: center;
     }
@@ -325,6 +346,7 @@
       <button id="backBtn" class="icon-btn hidden" onclick="goBack()">← Back</button>
       <div id="topTitle" class="topbar-title">MCQ Swipe Wheel</div>
       <button id="modeBtn" class="icon-btn hidden" onclick="toggleMode()">Quiz</button>
+      <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️</button>
       <button id="soundBtn" class="icon-btn" onclick="toggleSound()">🔊</button>
     </div>
 
@@ -366,6 +388,7 @@
       qIndex: 0,
       mode: "quiz",
       sound: true,
+      theme: "dark",
       answers: {},
       mistakes: {},
       doubts: {},
@@ -381,7 +404,9 @@
         STATE.doubts = s.doubts || {};
         STATE.batchSize = s.batchSize || 50;
         if (typeof s.sound === "boolean") STATE.sound = s.sound;
+        if (s.theme === "light" || s.theme === "dark") STATE.theme = s.theme;
       } catch {}
+      applyTheme();
     }
     function saveStore() {
       localStorage.setItem(STORE_KEY, JSON.stringify({
@@ -389,8 +414,23 @@
         mistakes: STATE.mistakes,
         doubts: STATE.doubts,
         batchSize: STATE.batchSize,
-        sound: STATE.sound
+        sound: STATE.sound,
+        theme: STATE.theme
       }));
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("light", STATE.theme === "light");
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = STATE.theme === "light" ? "🌙" : "☀️";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", STATE.theme === "light" ? "#f1f5f9" : "#0f172a");
+    }
+
+    function toggleTheme() {
+      STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveStore();
     }
 
     let audioCtx = null;
@@ -615,7 +655,7 @@
               ${showAnswer ? `
                 <div class="exp-box">
                   <strong>Answer: (${(q.answer || "?").toUpperCase()})</strong>
-                  ${q.explanation ? `<div style="margin-top:3px">${q.explanation}</div>` : ""}
+                  ${q.explanation ? `<div style="margin-top:4px">${q.explanation}</div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -781,7 +821,6 @@
 
       function onMove(e) {
         if (!active) return;
-        // Prevents Chrome pull-to-refresh while swiping down for D
         if (e.cancelable) e.preventDefault();
         const pt = e.touches ? e.touches[0] : e;
         const dx = pt.clientX - startX;
