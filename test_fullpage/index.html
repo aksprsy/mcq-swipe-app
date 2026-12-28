@@ -1,4 +1,458 @@
-// Unified freeze-pane handler: tap bubble, long-press to star, or drag 2D (left/right/up/down/diagonal) with higher sensitivity
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Number System — Full-Page OMR Prototype</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bar: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Sticky Top OMR Bar (entire freeze pane + bubbles are drag-friendly) */
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 6px 7px;
+      display: flex; flex-direction: column; gap: 6px;
+      touch-action: none;
+      user-select: none; -webkit-touch-callout: none;
+    }
+    .bar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .page-badge {
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .filters { display: flex; gap: 4px; }
+    .f-btn {
+      font-size: 10.5px; font-weight: 600; color: var(--muted);
+      background: var(--bar); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 7px; cursor: pointer;
+    }
+    .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+    /* Compact multi-row bubble strip */
+    .bubble-strip {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      align-items: center;
+      touch-action: none; user-select: none; -webkit-touch-callout: none;
+    }
+    .bubble {
+      flex-shrink: 0;
+      min-width: 28px; height: 24px; padding: 0 5px;
+      border-radius: 999px;
+      background: var(--bar); border: 1.5px solid var(--border);
+      color: var(--text); font-size: 10.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 1px;
+      cursor: pointer; user-select: none; -webkit-touch-callout: none;
+      touch-action: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 10px; }
+    .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 9.5px; }
+    .bubble.starred::after { content: "★"; color: var(--gold); font-size: 9px; margin-left: 1px; }
+
+    /* Bold glowing active question indicator */
+    .bubble.active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: #e0f2fe;
+      color: #ffffff;
+      transform: scale(1.13);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+    .bubble.active.correct {
+      background: linear-gradient(135deg, #22c55e, #059669);
+      border-color: #dcfce7;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .bubble.active.wrong {
+      background: linear-gradient(135deg, #ef4444, #be123c);
+      border-color: #fee2e2;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Result toast centered right below the freeze pane */
+    .result-toast {
+      position: fixed;
+      left: 50%;
+      top: 90px;
+      transform: translateX(-50%) translateY(-8px) scale(0.92);
+      z-index: 150;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .result-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .result-toast.ok {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border: 1.5px solid #dcfce7;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .result-toast.bad {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      border: 1.5px solid #fee2e2;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Continuous Vertical Page Stack */
+    .pages-wrap {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 8px 4px 90px;
+      user-select: none; -webkit-touch-callout: none;
+    }
+    .page-card {
+      position: relative;
+      background: #fff; border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .page-card img {
+      width: 100%; height: auto; display: block;
+      pointer-events: none; user-select: none; -webkit-touch-callout: none;
+    }
+    .page-label {
+      position: absolute; top: 4px; right: 6px;
+      background: rgba(15, 23, 42, 0.72); color: #fff;
+      font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    }
+
+    /* Floating Bottom Active-Q Pill */
+    .active-pill {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--accent);
+      color: #fff; font-size: 12px; font-weight: 700;
+      padding: 6px 13px; border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer; user-select: none;
+    }
+
+    /* Stronger full-screen boundary flash on correct / wrong answer */
+    .edge-flash {
+      position: fixed; inset: 0; z-index: 950;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+    .edge-flash.ok {
+      opacity: 1;
+      border: 5px solid rgba(34, 197, 94, 0.95);
+      box-shadow: inset 0 0 110px 18px rgba(34, 197, 94, 0.85);
+    }
+    .edge-flash.bad {
+      opacity: 1;
+      border: 5px solid rgba(239, 68, 68, 0.95);
+      box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
+    }
+
+    /* Crystal-Clear Emote-Style Radial Wheel (NO blur) */
+    .wheel-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(2, 6, 23, 0.14);
+      pointer-events: none;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }
+    .wheel-overlay.show { opacity: 1; visibility: visible; }
+
+    .wheel {
+      position: fixed; width: 244px; height: 244px;
+      transform: translate(-50%, -50%) scale(0.75);
+      pointer-events: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(1); }
+
+    .wheel-ring {
+      position: absolute; inset: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.22) 32%, rgba(15, 23, 42, 0.62) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.12);
+      overflow: hidden;
+    }
+    .wheel-ring::before, .wheel-ring::after {
+      content: "";
+      position: absolute; left: 50%; top: 50%;
+      width: 100%; height: 1px;
+      background: rgba(148, 163, 184, 0.26);
+      transform-origin: center;
+    }
+    .wheel-ring::before { transform: translate(-50%, -50%) rotate(45deg); }
+    .wheel-ring::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+    .wheel-arc {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.1s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.46) 0deg 90deg, transparent 90deg 360deg);
+    }
+    .wheel-arc.active { opacity: 1; }
+    .wheel-arc.dir-b { transform: rotate(0deg); }
+    .wheel-arc.dir-c { transform: rotate(90deg); }
+    .wheel-arc.dir-d { transform: rotate(180deg); }
+    .wheel-arc.dir-a { transform: rotate(270deg); }
+
+    .wheel-burst {
+      position: absolute; inset: 12px;
+      border-radius: 50%;
+      border: 5px solid transparent;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    .wheel-burst.pop-ok {
+      border-color: var(--green);
+      animation: burstOut 0.42s ease-out forwards;
+    }
+    .wheel-burst.pop-bad {
+      border-color: var(--red);
+      animation: burstOut 0.42s ease-out forwards;
+    }
+    @keyframes burstOut {
+      0%   { opacity: 0.95; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+
+    @keyframes wheelShake {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      25% { transform: translate(-50%, -50%) translateX(-7px); }
+      75% { transform: translate(-50%, -50%) translateX(7px); }
+    }
+    .wheel.shake { animation: wheelShake 0.24s ease; }
+
+    .w-opt {
+      position: absolute; width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.55);
+      color: #f8fafc; font-size: 18px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+    }
+    .w-opt.lit {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: #e0f2fe;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+    .w-a { left: 26px;  top: 122px; }
+    .w-b { left: 122px; top: 26px;  }
+    .w-c { left: 218px; top: 122px; }
+    .w-d { left: 122px; top: 218px; }
+
+    .w-center {
+      position: absolute; left: 122px; top: 122px; width: 56px; height: 56px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      color: var(--text); font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar" id="topBar">
+    <div class="bar-row">
+      <div id="pageBadge" class="page-badge">p.13</div>
+      <div class="filters">
+        <button class="f-btn active" data-f="all" onclick="setFilter('all')">All</button>
+        <button class="f-btn" data-f="wrong" onclick="setFilter('wrong')">Wrong</button>
+        <button class="f-btn" data-f="starred" onclick="setFilter('starred')">★</button>
+      </div>
+    </div>
+    <div id="bubbleStrip" class="bubble-strip"></div>
+  </div>
+
+  <div id="resultToast" class="result-toast"></div>
+
+  <div id="pagesWrap" class="pages-wrap"></div>
+
+  <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1 • Hold anywhere to answer</div>
+
+  <div id="edgeFlash" class="edge-flash"></div>
+
+  <div id="wheelOverlay" class="wheel-overlay">
+    <div id="wheel" class="wheel">
+      <div class="wheel-ring">
+        <div id="wheelArc" class="wheel-arc"></div>
+      </div>
+      <div id="wheelBurst" class="wheel-burst"></div>
+      <div id="w-a" class="w-opt w-a">A</div>
+      <div id="w-b" class="w-opt w-b">B</div>
+      <div id="w-c" class="w-opt w-c">C</div>
+      <div id="w-d" class="w-opt w-d">D</div>
+      <div id="w-center" class="w-center">Q.1</div>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      data: null,
+      activePageIdx: 0,
+      activeQ: 1,
+      filter: "all",
+      picked: {},
+      starred: {}
+    };
+
+    const STORE_KEY = "ns_fullpage_proto_v1";
+    function loadStore() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+        STATE.picked = s.picked || {};
+        STATE.starred = s.starred || {};
+      } catch {}
+    }
+    function saveStore() {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ picked: STATE.picked, starred: STATE.starred }));
+    }
+
+    async function init() {
+      loadStore();
+      const res = await fetch("./number_system_pages.json");
+      STATE.data = await res.json();
+      if (STATE.data.pages[0]?.questions[0]) {
+        STATE.activeQ = STATE.data.pages[0].questions[0];
+      }
+      renderPages();
+      renderBar();
+      setupCenterLineTracker();
+      setupFreezePaneSwipe();
+      setupRadialWheel();
+    }
+
+    function renderPages() {
+      const wrap = document.getElementById("pagesWrap");
+      wrap.innerHTML = STATE.data.pages.map((p, idx) => `
+        <div class="page-card" id="page-${idx}" data-idx="${idx}">
+          <span class="page-label">p.${p.page}</span>
+          <img src="./${p.image}" alt="Page ${p.page}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+        </div>
+      `).join("");
+    }
+
+    function setFilter(f) {
+      STATE.filter = f;
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f));
+      renderBar();
+    }
+
+    function allChapterQs() {
+      return STATE.data.pages.flatMap(p => p.questions);
+    }
+
+    function visibleQs() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      if (STATE.filter === "wrong") {
+        return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== STATE.data.answers[q]);
+      } else if (STATE.filter === "starred") {
+        return allChapterQs().filter(q => STATE.starred[q]);
+      }
+      return pageObj.questions;
+    }
+
+    function updateActiveHighlight() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      document.querySelectorAll("#bubbleStrip .bubble").forEach(el => {
+        const qNum = parseInt(el.dataset.q, 10);
+        el.classList.toggle("active", qNum === STATE.activeQ);
+      });
+      document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • p.${pageObj.page}`;
+    }
+
+    function renderBar() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      document.getElementById("pageBadge").textContent = `p.${pageObj.page}`;
+
+      const qs = visibleQs();
+      const strip = document.getElementById("bubbleStrip");
+      strip.innerHTML = qs.length ? qs.map(q => {
+        const pick = STATE.picked[q];
+        const ans = STATE.data.answers[q];
+        let cls = "bubble";
+        let label = `${q}`;
+        if (q === STATE.activeQ) cls += " active";
+        if (STATE.starred[q]) cls += " starred";
+        if (pick) {
+          if (pick === ans) {
+            cls += " correct";
+            label = `${q}:${pick.toUpperCase()}`;
+          } else {
+            cls += " wrong";
+            label = `${q}:${pick.toUpperCase()}→${(ans || '?').toUpperCase()}`;
+          }
+        }
+        return `<div class="${cls}" data-q="${q}">${label}</div>`;
+      }).join("") : `<span style="font-size:11px;color:var(--muted);padding:4px">No items in this filter</span>`;
+
+      document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • p.${pageObj.page}`;
+    }
+
+    function toggleStar(qNum) {
+      if (STATE.starred[qNum]) delete STATE.starred[qNum];
+      else STATE.starred[qNum] = true;
+      if (navigator.vibrate) navigator.vibrate(25);
+      saveStore();
+      renderBar();
+    }
+
+    function scrollToQuestionPage(qNum) {
+      if (STATE.filter === "all") return;
+      const idx = STATE.data.pages.findIndex(p => p.questions.includes(qNum));
+      if (idx >= 0) {
+        document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function jumpNextUnanswered() {
+      const all = allChapterQs();
+      const next = all.find(q => !STATE.picked[q]);
+      if (next) {
+        STATE.activeQ = next;
+        const idx = STATE.data.pages.findIndex(p => p.questions.includes(next));
+        if (idx >= 0) document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        renderBar();
+      }
+    }
+
+    // Unified freeze-pane handler: tap bubble, long-press to star, or drag 2D (left/right/up/down/diagonal) with higher sensitivity
     function setupFreezePaneSwipe() {
       const topBar = document.getElementById("topBar");
       let active = false;
@@ -9,11 +463,10 @@
       let startX = 0, startY = 0;
       let lastX = 0, lastY = 0;
       let accumX = 0, accumY = 0;
-      const STEP_X = 16; // Higher sensitivity: shorter drag to cross a whole row
-      const STEP_Y = 26; // Vertical step to jump up/down between wrapped rows
+      const STEP_X = 16;
+      const STEP_Y = 26;
 
       function stepRow(direction) {
-        // Measure which bubbles sit on which visual row based on their offsetTop
         const els = Array.from(document.querySelectorAll("#bubbleStrip .bubble"));
         if (!els.length) return false;
         const rows = [];
@@ -91,7 +544,6 @@
 
         let changed = false;
 
-        // Horizontal (Left / Right)
         while (accumX >= STEP_X) {
           accumX -= STEP_X;
           if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
@@ -101,7 +553,6 @@
           if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; }
         }
 
-        // Vertical (Up / Down between rows)
         while (accumY >= STEP_Y) {
           accumY -= STEP_Y;
           if (stepRow(1)) changed = true;
@@ -137,3 +588,161 @@
         touchedBubbleQ = null;
       });
     }
+
+    function setupCenterLineTracker() {
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const midY = window.innerHeight / 2;
+          const cards = document.querySelectorAll(".page-card");
+          let bestIdx = STATE.activePageIdx;
+          for (const card of cards) {
+            const r = card.getBoundingClientRect();
+            if (r.top <= midY && r.bottom >= midY) {
+              bestIdx = parseInt(card.dataset.idx, 10);
+              break;
+            }
+          }
+          if (bestIdx !== STATE.activePageIdx) {
+            STATE.activePageIdx = bestIdx;
+            if (STATE.filter === "all") renderBar();
+            else document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[bestIdx].page}`;
+          }
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    let toastTimer = null;
+    function showResultToast(isCorrect, text) {
+      const toast = document.getElementById("resultToast");
+      const topBar = document.getElementById("topBar");
+      toast.style.top = `${topBar.getBoundingClientRect().bottom + 10}px`;
+      toast.textContent = text;
+      toast.className = "result-toast " + (isCorrect ? "ok" : "bad");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1150);
+    }
+
+    function triggerEdgeFlash(isCorrect) {
+      const el = document.getElementById("edgeFlash");
+      el.classList.remove("ok", "bad");
+      void el.offsetWidth;
+      el.classList.add(isCorrect ? "ok" : "bad");
+      setTimeout(() => el.classList.remove("ok", "bad"), 460);
+    }
+
+    function setupRadialWheel() {
+      const wrap = document.getElementById("pagesWrap");
+      const overlay = document.getElementById("wheelOverlay");
+      const wheel = document.getElementById("wheel");
+      const arc = document.getElementById("wheelArc");
+      const burst = document.getElementById("wheelBurst");
+      const wCenter = document.getElementById("w-center");
+
+      let timer = null;
+      let wheelOpen = false;
+      let locking = false;
+      let startX = 0, startY = 0;
+      let currentChoice = null;
+
+      function setLit(choice) {
+        currentChoice = choice;
+        ["a", "b", "c", "d"].forEach(k => {
+          document.getElementById(`w-${k}`).classList.toggle("lit", k === choice);
+        });
+        arc.className = "wheel-arc";
+        if (choice) arc.classList.add("active", `dir-${choice}`);
+      }
+
+      wrap.addEventListener("touchstart", (e) => {
+        if (locking) return;
+        if (e.touches.length > 1) { clearTimeout(timer); return; }
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        timer = setTimeout(() => {
+          wheelOpen = true;
+          wheel.classList.remove("shake");
+          wheel.style.left = `${startX}px`;
+          wheel.style.top = `${startY}px`;
+          wCenter.textContent = `Q.${STATE.activeQ}`;
+          burst.className = "wheel-burst";
+          setLit(null);
+          overlay.classList.add("show");
+          if (navigator.vibrate) navigator.vibrate(20);
+        }, 260);
+      }, { passive: true });
+
+      wrap.addEventListener("touchmove", (e) => {
+        if (locking) return;
+        if (e.touches.length > 1) {
+          clearTimeout(timer);
+          wheelOpen = false;
+          overlay.classList.remove("show");
+          return;
+        }
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (!wheelOpen) {
+          if (Math.hypot(dx, dy) > 10) clearTimeout(timer);
+          return;
+        }
+        e.preventDefault();
+        if (Math.hypot(dx, dy) < 28) setLit(null);
+        else if (Math.abs(dx) > Math.abs(dy)) setLit(dx < 0 ? "a" : "c");
+        else setLit(dy < 0 ? "b" : "d");
+      }, { passive: false });
+
+      wrap.addEventListener("touchend", () => {
+        clearTimeout(timer);
+        if (!wheelOpen || locking) return;
+        wheelOpen = false;
+
+        if (!currentChoice) {
+          overlay.classList.remove("show");
+          return;
+        }
+
+        const qNum = STATE.activeQ;
+        const ans = STATE.data.answers[qNum];
+        const isCorrect = currentChoice === ans;
+        STATE.picked[qNum] = currentChoice;
+        saveStore();
+
+        locking = true;
+        triggerEdgeFlash(isCorrect);
+        burst.className = "wheel-burst";
+        void burst.offsetWidth;
+        burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
+
+        if (isCorrect) {
+          showResultToast(true, `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`);
+          if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
+        } else {
+          showResultToast(false, `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`);
+          wheel.classList.add("shake");
+          if (navigator.vibrate) navigator.vibrate(65);
+        }
+
+        const all = allChapterQs();
+        const curIdx = all.indexOf(qNum);
+        if (curIdx >= 0 && curIdx < all.length - 1) STATE.activeQ = all[curIdx + 1];
+        renderBar();
+
+        setTimeout(() => {
+          overlay.classList.remove("show");
+          locking = false;
+        }, 320);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
