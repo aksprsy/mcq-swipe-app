@@ -1,0 +1,594 @@
+{
+  "order": 22,
+  "subject": "Maths",
+  "source": "Pinnacle",
+  "chapter": "Installment",
+  "total_questions": 39,
+  "questions": [
+    {
+      "id": 1,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_1.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 2,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_2.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 3,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_3.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 4,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_4.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 5,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_5.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 6,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_6.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 7,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_7.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 8,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_8.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 9,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_9.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 10,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_10.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 11,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_11.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 12,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_12.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 13,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_13.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 14,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_14.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 15,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_15.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 16,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_16.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 17,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_17.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 18,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_18.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 19,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_19.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 20,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_20.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 22,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_22.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 23,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_23.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 24,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_24.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 25,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_25.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 26,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_26.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 27,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_27.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 28,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_28.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 29,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_29.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 30,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_30.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 31,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_31.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 32,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_32.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 33,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_33.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 34,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_34.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 35,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_35.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 36,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_36.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 37,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_37.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 38,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_38.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 39,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_39.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 40,
+      "exam": "",
+      "question": "",
+      "image": "images/22_installment/q_40.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    }
+  ]
+}

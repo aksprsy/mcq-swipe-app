@@ -1,0 +1,1284 @@
+{
+  "order": 26,
+  "subject": "Maths",
+  "source": "Pinnacle",
+  "chapter": "Coordinate Geometry",
+  "total_questions": 85,
+  "questions": [
+    {
+      "id": 1,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_1.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 2,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_2.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 3,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_3.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 5,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_5.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 6,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_6.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 7,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_7.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 8,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_8.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 9,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_9.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 10,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_10.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 11,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_11.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 12,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_12.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 13,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_13.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 14,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_14.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 15,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_15.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 16,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_16.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 17,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_17.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 18,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_18.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 19,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_19.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 20,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_20.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 21,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_21.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 22,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_22.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 23,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_23.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 24,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_24.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 25,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_25.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 26,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_26.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 27,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_27.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 28,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_28.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 29,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_29.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 30,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_30.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 31,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_31.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 32,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_32.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 33,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_33.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 34,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_34.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 35,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_35.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 36,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_36.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 37,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_37.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 38,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_38.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 39,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_39.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 40,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_40.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 41,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_41.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 42,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_42.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 43,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_43.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 44,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_44.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 46,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_46.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 47,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_47.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 48,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_48.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 49,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_49.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 50,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_50.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 51,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_51.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 52,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_52.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 53,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_53.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 54,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_54.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 56,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_56.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 57,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_57.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 58,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_58.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 59,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_59.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 60,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_60.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 61,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_61.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 62,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_62.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 63,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_63.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 64,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_64.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 66,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_66.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 67,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_67.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 68,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_68.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 69,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_69.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 70,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_70.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 71,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_71.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 72,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_72.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 73,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_73.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 74,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_74.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 75,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_75.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 76,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_76.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 77,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_77.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 78,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_78.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 79,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_79.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 80,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_80.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 81,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_81.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 82,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_82.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 83,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_83.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 84,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_84.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 85,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_85.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 86,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_86.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "d",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 88,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_88.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "b",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 89,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_89.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "c",
+      "explanation": "",
+      "solution_image": ""
+    },
+    {
+      "id": 90,
+      "exam": "",
+      "question": "",
+      "image": "images/26_coordinate_geometry/q_90.png",
+      "options": {
+        "a": "Option A",
+        "b": "Option B",
+        "c": "Option C",
+        "d": "Option D"
+      },
+      "answer": "a",
+      "explanation": "",
+      "solution_image": ""
+    }
+  ]
+}

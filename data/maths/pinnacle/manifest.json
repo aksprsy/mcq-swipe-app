@@ -1,0 +1,168 @@
+{
+  "subject": "Maths",
+  "source": "Pinnacle",
+  "chapters": [
+    {
+      "order": 1,
+      "chapter": "Number System",
+      "file": "01_number_system.json",
+      "total_questions": 277
+    },
+    {
+      "order": 2,
+      "chapter": "HCF and LCM",
+      "file": "02_hcf_and_lcm.json",
+      "total_questions": 103
+    },
+    {
+      "order": 3,
+      "chapter": "Simplification",
+      "file": "03_simplification.json",
+      "total_questions": 179
+    },
+    {
+      "order": 4,
+      "chapter": "Trigonometry",
+      "file": "04_trigonometry.json",
+      "total_questions": 524
+    },
+    {
+      "order": 5,
+      "chapter": "Height and Distance",
+      "file": "05_height_and_distance.json",
+      "total_questions": 59
+    },
+    {
+      "order": 6,
+      "chapter": "Mensuration",
+      "file": "06_mensuration.json",
+      "total_questions": 683
+    },
+    {
+      "order": 7,
+      "chapter": "Geometry",
+      "file": "07_geometry.json",
+      "total_questions": 616
+    },
+    {
+      "order": 8,
+      "chapter": "Algebra",
+      "file": "08_algebra.json",
+      "total_questions": 575
+    },
+    {
+      "order": 9,
+      "chapter": "Ratio and Proportion",
+      "file": "09_ratio_and_proportion.json",
+      "total_questions": 268
+    },
+    {
+      "order": 10,
+      "chapter": "Partnership",
+      "file": "10_partnership.json",
+      "total_questions": 79
+    },
+    {
+      "order": 11,
+      "chapter": "Mixture and Alligation",
+      "file": "11_mixture_and_alligation.json",
+      "total_questions": 86
+    },
+    {
+      "order": 12,
+      "chapter": "Work and Time",
+      "file": "12_work_and_time.json",
+      "total_questions": 287
+    },
+    {
+      "order": 13,
+      "chapter": "Pipe and Cistern",
+      "file": "13_pipe_and_cistern.json",
+      "total_questions": 66
+    },
+    {
+      "order": 14,
+      "chapter": "Time Speed and Distance",
+      "file": "14_time_speed_and_distance.json",
+      "total_questions": 345
+    },
+    {
+      "order": 15,
+      "chapter": "Linear Circular Race",
+      "file": "15_linear_circular_race.json",
+      "total_questions": 63
+    },
+    {
+      "order": 16,
+      "chapter": "Boat and Stream",
+      "file": "16_boat_and_stream.json",
+      "total_questions": 73
+    },
+    {
+      "order": 17,
+      "chapter": "Percentage",
+      "file": "17_percentage.json",
+      "total_questions": 373
+    },
+    {
+      "order": 18,
+      "chapter": "Profit and Loss",
+      "file": "18_profit_and_loss.json",
+      "total_questions": 374
+    },
+    {
+      "order": 19,
+      "chapter": "Discount",
+      "file": "19_discount.json",
+      "total_questions": 250
+    },
+    {
+      "order": 20,
+      "chapter": "Simple Interest",
+      "file": "20_simple_interest.json",
+      "total_questions": 186
+    },
+    {
+      "order": 21,
+      "chapter": "Compound Interest",
+      "file": "21_compound_interest.json",
+      "total_questions": 154
+    },
+    {
+      "order": 22,
+      "chapter": "Installment",
+      "file": "22_installment.json",
+      "total_questions": 39
+    },
+    {
+      "order": 23,
+      "chapter": "Average",
+      "file": "23_average.json",
+      "total_questions": 311
+    },
+    {
+      "order": 24,
+      "chapter": "Data Interpretation",
+      "file": "24_data_interpretation.json",
+      "total_questions": 40
+    },
+    {
+      "order": 25,
+      "chapter": "Mean Median and Mode",
+      "file": "25_mean_median_and_mode.json",
+      "total_questions": 52
+    },
+    {
+      "order": 26,
+      "chapter": "Coordinate Geometry",
+      "file": "26_coordinate_geometry.json",
+      "total_questions": 85
+    },
+    {
+      "order": 27,
+      "chapter": "Probability",
+      "file": "27_probability.json",
+      "total_questions": 61
+    }
+  ]
+}
