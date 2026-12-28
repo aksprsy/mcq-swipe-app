@@ -23,7 +23,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Sticky Top OMR Bar (directly swipeable left/right to move Q) */
+    /* Sticky Top OMR Bar (entire freeze pane + bubbles are drag-friendly) */
     .top-bar {
       position: sticky; top: 0; z-index: 100;
       background: rgba(15, 23, 42, 0.96);
@@ -31,7 +31,8 @@
       border-bottom: 1px solid var(--border);
       padding: 6px 6px 7px;
       display: flex; flex-direction: column; gap: 6px;
-      touch-action: pan-y;
+      touch-action: none;
+      user-select: none; -webkit-touch-callout: none;
     }
     .bar-row {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -64,6 +65,7 @@
       color: var(--text); font-size: 10.5px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       cursor: pointer; user-select: none; -webkit-touch-callout: none;
+      touch-action: none;
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
     .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 10px; }
@@ -88,6 +90,39 @@
       background: linear-gradient(135deg, #ef4444, #be123c);
       border-color: #fee2e2;
       box-shadow: 0 0 12px rgba(239, 68, 68, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Result toast centered right below the freeze pane */
+    .result-toast {
+      position: fixed;
+      left: 50%;
+      top: 90px; /* Updated dynamically to match exact freeze pane bottom */
+      transform: translateX(-50%) translateY(-8px) scale(0.92);
+      z-index: 150;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .result-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .result-toast.ok {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border: 1.5px solid #dcfce7;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .result-toast.bad {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      border: 1.5px solid #fee2e2;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     /* Continuous Vertical Page Stack */
@@ -124,32 +159,32 @@
       cursor: pointer; user-select: none;
     }
 
-    /* Full-screen subtle edge flash on correct / wrong answer */
+    /* Stronger full-screen boundary flash on correct / wrong answer */
     .edge-flash {
       position: fixed; inset: 0; z-index: 950;
       pointer-events: none; opacity: 0;
-      transition: opacity 0.25s ease-out;
+      transition: opacity 0.3s ease-out;
     }
     .edge-flash.ok {
       opacity: 1;
-      box-shadow: inset 0 0 65px rgba(34, 197, 94, 0.65);
+      border: 5px solid rgba(34, 197, 94, 0.95);
+      box-shadow: inset 0 0 110px 18px rgba(34, 197, 94, 0.85);
     }
     .edge-flash.bad {
       opacity: 1;
-      box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.65);
+      border: 5px solid rgba(239, 68, 68, 0.95);
+      box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
     }
 
-    /* ===== Crystal-Clear Emote-Style Radial Wheel (NO blur) ===== */
+    /* Crystal-Clear Emote-Style Radial Wheel (NO blur) */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 6, 23, 0.14); /* Very light tint, zero blur */
+      background: rgba(2, 6, 23, 0.14);
       pointer-events: none;
       opacity: 0; visibility: hidden;
       transition: opacity 0.14s ease, visibility 0.14s ease;
     }
-    .wheel-overlay.show {
-      opacity: 1; visibility: visible;
-    }
+    .wheel-overlay.show { opacity: 1; visibility: visible; }
 
     .wheel {
       position: fixed; width: 244px; height: 244px;
@@ -157,11 +192,8 @@
       pointer-events: none;
       transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1);
     }
-    .wheel-overlay.show .wheel {
-      transform: translate(-50%, -50%) scale(1);
-    }
+    .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(1); }
 
-    /* Frosted circular base ring with directional quadrant dividers */
     .wheel-ring {
       position: absolute; inset: 12px;
       border-radius: 50%;
@@ -180,7 +212,6 @@
     .wheel-ring::before { transform: translate(-50%, -50%) rotate(45deg); }
     .wheel-ring::after  { transform: translate(-50%, -50%) rotate(-45deg); }
 
-    /* Highlighted wedge arc that follows your thumb */
     .wheel-arc {
       position: absolute; inset: 0;
       border-radius: 50%;
@@ -194,11 +225,10 @@
     .wheel-arc.dir-d { transform: rotate(180deg); }
     .wheel-arc.dir-a { transform: rotate(270deg); }
 
-    /* Expanding shockwave pulse on answer */
     .wheel-burst {
       position: absolute; inset: 12px;
       border-radius: 50%;
-      border: 4px solid transparent;
+      border: 5px solid transparent;
       pointer-events: none;
       opacity: 0;
       transform: scale(0.8);
@@ -223,7 +253,6 @@
     }
     .wheel.shake { animation: wheelShake 0.24s ease; }
 
-    /* Option pills positioned clear of thumb */
     .w-opt {
       position: absolute; width: 52px; height: 52px;
       border-radius: 50%;
@@ -246,7 +275,6 @@
     .w-c { left: 218px; top: 122px; }
     .w-d { left: 122px; top: 218px; }
 
-    /* Center hub */
     .w-center {
       position: absolute; left: 122px; top: 122px; width: 56px; height: 56px;
       transform: translate(-50%, -50%);
@@ -256,19 +284,6 @@
       color: var(--text); font-size: 12px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; text-align: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-    }
-    .w-center.ok {
-      background: rgba(34, 197, 94, 0.95);
-      border-color: #dcfce7;
-      color: #fff; font-size: 20px;
-      box-shadow: 0 0 22px rgba(34, 197, 94, 0.9);
-    }
-    .w-center.bad {
-      background: rgba(239, 68, 68, 0.95);
-      border-color: #fee2e2;
-      color: #fff; font-size: 12px;
-      box-shadow: 0 0 22px rgba(239, 68, 68, 0.9);
     }
   </style>
 </head>
@@ -284,6 +299,9 @@
     </div>
     <div id="bubbleStrip" class="bubble-strip"></div>
   </div>
+
+  <!-- Result badge centered directly below freeze pane -->
+  <div id="resultToast" class="result-toast"></div>
 
   <div id="pagesWrap" class="pages-wrap"></div>
 
@@ -371,6 +389,16 @@
       return pageObj.questions;
     }
 
+    // Fast class-only update so touching a bubble never destroys it mid-drag
+    function updateActiveHighlight() {
+      const pageObj = STATE.data.pages[STATE.activePageIdx];
+      document.querySelectorAll("#bubbleStrip .bubble").forEach(el => {
+        const qNum = parseInt(el.dataset.q, 10);
+        el.classList.toggle("active", qNum === STATE.activeQ);
+      });
+      document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • p.${pageObj.page}`;
+    }
+
     function renderBar() {
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       document.getElementById("pageBadge").textContent = `p.${pageObj.page}`;
@@ -395,42 +423,6 @@
         }
         return `<div class="${cls}" data-q="${q}">${label}</div>`;
       }).join("") : `<span style="font-size:11px;color:var(--muted);padding:4px">No items in this filter</span>`;
-
-      strip.querySelectorAll(".bubble").forEach(el => {
-        const qNum = parseInt(el.dataset.q, 10);
-        let lpTimer = null;
-        let wasLP = false;
-        let moved = false;
-        let sx = 0, sy = 0;
-
-        el.addEventListener("touchstart", (e) => {
-          wasLP = false;
-          moved = false;
-          sx = e.touches[0].clientX;
-          sy = e.touches[0].clientY;
-          lpTimer = setTimeout(() => {
-            if (!moved) {
-              wasLP = true;
-              toggleStar(qNum);
-            }
-          }, 420);
-        }, { passive: true });
-
-        el.addEventListener("touchmove", (e) => {
-          if (Math.hypot(e.touches[0].clientX - sx, e.touches[0].clientY - sy) > 8) {
-            moved = true;
-            clearTimeout(lpTimer);
-          }
-        }, { passive: true });
-
-        el.addEventListener("touchend", () => clearTimeout(lpTimer));
-        el.addEventListener("click", () => {
-          if (wasLP || moved) return;
-          STATE.activeQ = qNum;
-          scrollToQuestionPage(qNum);
-          renderBar();
-        });
-      });
 
       document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • p.${pageObj.page}`;
     }
@@ -462,27 +454,59 @@
       }
     }
 
-    // Track drag globally on window so you can pull down from the freeze pane into open space and scrub left/right
+    // Unified freeze-pane handler: tap bubble, long-press bubble to star, or drag anywhere down/left/right to scrub Qs
     function setupFreezePaneSwipe() {
-      const strip = document.getElementById("bubbleStrip");
+      const topBar = document.getElementById("topBar");
+      let active = false;
       let scrubbing = false;
-      let startX = 0;
+      let lpTimer = null;
+      let wasLP = false;
+      let touchedBubbleQ = null;
+      let startX = 0, startY = 0;
+      let lastX = 0;
       let accum = 0;
       const STEP_PX = 28;
 
-      strip.addEventListener("touchstart", (e) => {
+      topBar.addEventListener("touchstart", (e) => {
+        if (e.target.closest(".f-btn")) return; // Let filter buttons click normally
         if (e.touches.length !== 1) return;
-        scrubbing = true;
-        startX = e.touches[0].clientX;
+
+        const t = e.touches[0];
+        active = true;
+        scrubbing = false;
+        wasLP = false;
+        startX = lastX = t.clientX;
+        startY = t.clientY;
         accum = 0;
+
+        const b = e.target.closest(".bubble");
+        touchedBubbleQ = b ? parseInt(b.dataset.q, 10) : null;
+
+        if (touchedBubbleQ !== null) {
+          lpTimer = setTimeout(() => {
+            if (!scrubbing) {
+              wasLP = true;
+              toggleStar(touchedBubbleQ);
+            }
+          }, 420);
+        }
       }, { passive: true });
 
       window.addEventListener("touchmove", (e) => {
-        if (!scrubbing || e.touches.length !== 1) return;
+        if (!active || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const totalDist = Math.hypot(t.clientX - startX, t.clientY - startY);
+
+        if (!scrubbing && totalDist > 8) {
+          scrubbing = true;
+          clearTimeout(lpTimer);
+        }
+        if (!scrubbing) return;
+
         e.preventDefault();
-        const x = e.touches[0].clientX;
-        accum += x - startX;
-        startX = x;
+        const dx = t.clientX - lastX;
+        lastX = t.clientX;
+        accum += dx;
 
         const qs = visibleQs();
         if (!qs.length) return;
@@ -501,12 +525,29 @@
         if (changed) {
           STATE.activeQ = qs[idx];
           if (navigator.vibrate) navigator.vibrate(10);
-          renderBar();
+          updateActiveHighlight(); // Does NOT destroy the DOM node under your finger
         }
       }, { passive: false });
 
-      window.addEventListener("touchend", () => { scrubbing = false; });
-      window.addEventListener("touchcancel", () => { scrubbing = false; });
+      window.addEventListener("touchend", () => {
+        if (!active) return;
+        clearTimeout(lpTimer);
+        if (!scrubbing && !wasLP && touchedBubbleQ !== null) {
+          STATE.activeQ = touchedBubbleQ;
+          scrollToQuestionPage(touchedBubbleQ);
+          updateActiveHighlight();
+        }
+        active = false;
+        scrubbing = false;
+        touchedBubbleQ = null;
+      });
+
+      window.addEventListener("touchcancel", () => {
+        clearTimeout(lpTimer);
+        active = false;
+        scrubbing = false;
+        touchedBubbleQ = null;
+      });
     }
 
     // Center-line active page tracker
@@ -536,16 +577,30 @@
       }, { passive: true });
     }
 
-    // Subtle edge flash helper
+    // Show result centered right below the freeze pane
+    let toastTimer = null;
+    function showResultToast(isCorrect, text) {
+      const toast = document.getElementById("resultToast");
+      const topBar = document.getElementById("topBar");
+      toast.style.top = `${topBar.getBoundingClientRect().bottom + 10}px`;
+      toast.textContent = text;
+      toast.className = "result-toast " + (isCorrect ? "ok" : "bad");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1150);
+    }
+
+    // Stronger edge flash helper
     function triggerEdgeFlash(isCorrect) {
       const el = document.getElementById("edgeFlash");
       el.classList.remove("ok", "bad");
       void el.offsetWidth;
       el.classList.add(isCorrect ? "ok" : "bad");
-      setTimeout(() => el.classList.remove("ok", "bad"), 380);
+      setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Crystal-Clear Emote-Style Radial Wheel (stays open while you browse options until you lift your finger)
+    // Crystal-Clear Emote-Style Radial Wheel
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const overlay = document.getElementById("wheelOverlay");
@@ -580,7 +635,6 @@
           wheel.classList.remove("shake");
           wheel.style.left = `${startX}px`;
           wheel.style.top = `${startY}px`;
-          wCenter.className = "w-center";
           wCenter.textContent = `Q.${STATE.activeQ}`;
           burst.className = "wheel-burst";
           setLit(null);
@@ -633,12 +687,10 @@
         burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
 
         if (isCorrect) {
-          wCenter.className = "w-center ok";
-          wCenter.textContent = "✓";
+          showResultToast(true, `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`);
           if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
         } else {
-          wCenter.className = "w-center bad";
-          wCenter.textContent = `${currentChoice.toUpperCase()}→${(ans || "?").toUpperCase()}`;
+          showResultToast(false, `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`);
           wheel.classList.add("shake");
           if (navigator.vibrate) navigator.vibrate(65);
         }
@@ -651,7 +703,7 @@
         setTimeout(() => {
           overlay.classList.remove("show");
           locking = false;
-        }, 380);
+        }, 320);
       });
     }
 
