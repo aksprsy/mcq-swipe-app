@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>MCQ Swipe Wheel</title>
   <style>
     :root {
@@ -13,6 +17,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.16);
       --green: #22c55e;
       --green-bg: rgba(34, 197, 94, 0.16);
       --red: #ef4444;
@@ -117,8 +122,6 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .badge.green { border-color: var(--green); color: var(--green); background: var(--green-bg); }
-    .badge.violet { border-color: var(--violet); color: #d8b4fe; background: rgba(168, 85, 247, 0.14); }
 
     /* Set Grid */
     .controls-row {
@@ -168,7 +171,14 @@
     .set-card .s-name { font-weight: 700; font-size: 11.5px; }
     .set-card .s-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    /* Quiz View */
+    /* Quiz Swipe Zone */
+    .quiz-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: calc(100vh - 68px);
+      user-select: none;
+    }
     .quiz-meta {
       display: flex;
       align-items: center;
@@ -225,16 +235,23 @@
       gap: 7px;
       padding: 6px 8px;
       border-radius: 7px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--card-2);
       font-size: 11.5px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.12s;
     }
     .opt .key {
       font-weight: 700;
       color: var(--accent);
       min-width: 14px;
+    }
+    /* Live highlight while swiping */
+    .opt.preview {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      transform: scale(1.015);
     }
     .opt.correct {
       border-color: var(--green);
@@ -266,62 +283,65 @@
     }
     .exp-box strong { color: var(--green); }
 
-    /* Radial Emote Wheel */
-    .wheel-wrap {
+    /* Updated Swipe Compass Strip */
+    .swipe-dock {
+      margin-top: auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 6px;
-      user-select: none;
+      gap: 7px;
+      padding-top: 4px;
     }
-    .wheel {
-      position: relative;
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #1e293b 0%, #0b1220 75%);
-      border: 1.5px solid var(--border);
+    .compass {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-rows: auto auto auto;
+      align-items: center;
+      justify-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
       touch-action: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .slice-label {
-      position: absolute;
-      font-weight: 800;
-      font-size: 13px;
+    .dir-pill {
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--muted);
-      padding: 5px 9px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       border-radius: 999px;
+      padding: 3px 10px;
       transition: all 0.1s;
     }
-    .slice-label.top    { top: 10px; left: 50%; transform: translateX(-50%); }
-    .slice-label.bottom { bottom: 10px; left: 50%; transform: translateX(-50%); }
-    .slice-label.left   { left: 10px; top: 50%; transform: translateY(-50%); }
-    .slice-label.right  { right: 10px; top: 50%; transform: translateY(-50%); }
-    .slice-label.active {
+    .dir-pill.up    { grid-column: 2; grid-row: 1; }
+    .dir-pill.left  { grid-column: 1; grid-row: 2; justify-self: end; }
+    .dir-pill.right { grid-column: 3; grid-row: 2; justify-self: start; }
+    .dir-pill.down  { grid-column: 2; grid-row: 3; }
+    .dir-pill.active {
       color: #0f172a;
       background: var(--accent);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+      transform: scale(1.06);
     }
     .knob {
+      grid-column: 2;
+      grid-row: 2;
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: var(--card);
+      background: radial-gradient(circle, #1e293b 0%, #0b1220 90%);
       border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--accent);
-      position: relative;
-      z-index: 2;
-      pointer-events: none;
+      transition: transform 0.08s ease-out;
     }
+
     .nav-bar {
       display: flex;
       width: 100%;
@@ -365,6 +385,11 @@
   </div>
 
   <script>
+    // Register Service Worker for Android "Install App"
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
     // ========= ADD NEW SUBJECTS / BOOKS HERE =========
     const LIBRARY = [
       {
@@ -382,7 +407,7 @@
     // =================================================
 
     const STATE = {
-      screen: "subjects", // subjects | books | chapters | sets | quiz | mistakes
+      screen: "subjects",
       subjectIdx: 0,
       bookIdx: 0,
       manifest: null,
@@ -393,11 +418,11 @@
       setKey: "",
       setLabel: "",
       qIndex: 0,
-      mode: "quiz", // quiz | study
+      mode: "quiz",
       sound: true,
-      answers: {}, // localStorage-backed per setKey: { [qId]: "a"|"b"|"c"|"d" }
-      mistakes: {}, // per chapterKey: [qId]
-      doubts: {},   // per chapterKey: [qId]
+      answers: {},
+      mistakes: {},
+      doubts: {},
       selected: null
     };
 
@@ -422,7 +447,6 @@
       }));
     }
 
-    // Lightweight built-in chime sound (no MP3 needed)
     let audioCtx = null;
     function playTone(isCorrect) {
       if (!STATE.sound) return;
@@ -622,7 +646,7 @@
           else if (!isStudy && picked === k && k !== q.answer) cls += " wrong";
           const dot = isStudy && k === q.answer ? `<span class="study-dot"></span>` : "";
           return `
-            <div class="${cls}" onclick="submitAnswer('${k}')">
+            <div id="opt-${k}" class="${cls}" onclick="submitAnswer('${k}')">
               <span class="key">${k.toUpperCase()})</span>
               <span>${q.options?.[k] ?? ""}</span>
               ${dot}
@@ -631,7 +655,7 @@
         }).join("");
 
         container.innerHTML = `
-          <div style="display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 70px)">
+          <div id="quizZone" class="quiz-zone">
             <div class="quiz-meta">
               <span class="exam-pill">${q.exam || STATE.chapterMeta.chapter}</span>
               <button class="icon-btn ${isDoubt ? "active" : ""}" onclick="toggleDoubt(${q.id})">
@@ -650,15 +674,15 @@
               ` : ""}
             </div>
 
-            <div class="wheel-wrap">
-              <div id="wheel" class="wheel">
-                <span id="lbl-a" class="slice-label left">A</span>
-                <span id="lbl-b" class="slice-label top">B</span>
-                <span id="lbl-c" class="slice-label right">C</span>
-                <span id="lbl-d" class="slice-label bottom">D</span>
-                <div id="knob" class="knob">SWIPE</div>
+            <div class="swipe-dock">
+              <div class="compass">
+                <span id="lbl-b" class="dir-pill up">↑ B</span>
+                <span id="lbl-a" class="dir-pill left">← A</span>
+                <div id="knob" class="knob">ANY</div>
+                <span id="lbl-c" class="dir-pill right">C →</span>
+                <span id="lbl-d" class="dir-pill down">↓ D</span>
               </div>
-              <div class="hint">← A &nbsp;•&nbsp; ↑ B &nbsp;•&nbsp; → C &nbsp;•&nbsp; ↓ D</div>
+              <div class="hint">Swipe anywhere on screen (← A • ↑ B • → C • ↓ D)</div>
               <div class="nav-bar">
                 <button class="btn" onclick="prevQ()" ${STATE.qIndex === 0 ? "disabled" : ""}>← Prev</button>
                 <button class="btn primary" onclick="nextQ()">${STATE.qIndex === STATE.activeQuestions.length - 1 ? "Finish" : "Next →"}</button>
@@ -666,7 +690,7 @@
             </div>
           </div>
         `;
-        attachWheelEvents();
+        attachFullScreenSwipe();
       }
     }
 
@@ -794,10 +818,11 @@
       }
     }
 
-    function attachWheelEvents() {
-      const wheel = document.getElementById("wheel");
+    // Swipe from ANYWHERE on the quiz screen + live option box highlight
+    function attachFullScreenSwipe() {
+      const zone = document.getElementById("quizZone");
       const knob = document.getElementById("knob");
-      if (!wheel || !knob) return;
+      if (!zone || !knob) return;
 
       let active = false;
       let startX = 0, startY = 0;
@@ -806,13 +831,17 @@
       function setHighlight(dir) {
         currentDir = dir;
         ["a", "b", "c", "d"].forEach(k => {
-          const el = document.getElementById(`lbl-${k}`);
-          if (el) el.classList.toggle("active", k === dir);
+          const lbl = document.getElementById(`lbl-${k}`);
+          const opt = document.getElementById(`opt-${k}`);
+          if (lbl) lbl.classList.toggle("active", k === dir);
+          if (opt) opt.classList.toggle("preview", k === dir);
         });
-        knob.textContent = dir ? dir.toUpperCase() : "SWIPE";
+        knob.textContent = dir ? dir.toUpperCase() : "ANY";
       }
 
       function onStart(e) {
+        // Ignore button taps so Prev/Next/Doubt always click cleanly
+        if (e.target.closest("button")) return;
         const pt = e.touches ? e.touches[0] : e;
         active = true;
         startX = pt.clientX;
@@ -827,11 +856,11 @@
         const dy = pt.clientY - startY;
         const dist = Math.hypot(dx, dy);
 
-        const clamped = Math.min(dist, 34);
+        const clamped = Math.min(dist * 0.25, 18);
         const angle = Math.atan2(dy, dx);
         knob.style.transform = `translate(${Math.cos(angle) * clamped}px, ${Math.sin(angle) * clamped}px)`;
 
-        if (dist < 22) {
+        if (dist < 28) {
           setHighlight(null);
         } else if (Math.abs(dx) > Math.abs(dy)) {
           setHighlight(dx < 0 ? "a" : "c"); // Left = A, Right = C
@@ -849,10 +878,10 @@
         if (chosen) submitAnswer(chosen);
       }
 
-      wheel.addEventListener("touchstart", onStart, { passive: true });
-      wheel.addEventListener("touchmove", onMove, { passive: true });
-      wheel.addEventListener("touchend", onEnd);
-      wheel.addEventListener("mousedown", onStart);
+      zone.addEventListener("touchstart", onStart, { passive: true });
+      zone.addEventListener("touchmove", onMove, { passive: true });
+      zone.addEventListener("touchend", onEnd);
+      zone.addEventListener("mousedown", onStart);
       window.addEventListener("mousemove", onMove);
       window.addEventListener("mouseup", onEnd);
     }
