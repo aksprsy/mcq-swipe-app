@@ -146,12 +146,13 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    /* Highlight when radial-wheel Move-Q drag hovers over Lock */
-    .lock-btn.drop-hover {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      border-color: #e0f2fe;
-      color: #fff;
-      transform: scale(1.22);
+    /* Highlight when radial-wheel Move-Q drag hovers over Lock or Filter pills */
+    .lock-btn.drop-hover,
+    .f-btn.drop-hover {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
+      border-color: #e0f2fe !important;
+      color: #fff !important;
+      transform: scale(1.18);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.95);
     }
 
@@ -189,6 +190,7 @@
       font-size: 11.5px; font-weight: 700; color: var(--muted);
       background: var(--bar); border: 1px solid var(--border);
       border-radius: 7px; padding: 3px 9px; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
     .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
     .ch-prog {
@@ -270,7 +272,7 @@
       color: #e0f2fe;
     }
 
-    /* Floating thumb HUD shown during handoff Move-Q scrubbing */
+    /* Floating thumb HUD shown during Move-Q or double-tap-hold scrubbing */
     .scrub-hud {
       position: fixed; z-index: 1050;
       transform: translate(-50%, -145%);
@@ -324,7 +326,7 @@
       cursor: pointer; user-select: none;
     }
 
-    /* Reset Zoom badge (only appears when zoomed in > 1.05x) */
+    /* Reset Zoom badge */
     .zoom-pill {
       position: fixed; bottom: 14px; right: 12px;
       z-index: 120;
@@ -353,7 +355,7 @@
       box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
     }
 
-    /* ===== Fixed-Position Tactical Emote Wheel v2 ===== */
+    /* ===== Fixed-Position Tactical Emote Wheel v2 (Smaller & Higher) ===== */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
       background: rgba(2, 6, 23, 0.14);
@@ -364,13 +366,13 @@
     .wheel-overlay.show { opacity: 1; visibility: visible; }
     .wheel {
       position: fixed;
-      left: 50%; top: 56%;
+      left: 50%; top: 46%;
       width: 268px; height: 268px;
-      transform: translate(-50%, -50%) scale(0.72);
+      transform: translate(-50%, -50%) scale(0.62);
       pointer-events: none;
       transition: transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
     }
-    .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(1); }
+    .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(0.82); }
     .wheel-ticks {
       position: absolute; inset: 4px; border-radius: 50%;
       border: 1.5px dashed rgba(56, 189, 248, 0.38);
@@ -407,9 +409,9 @@
       100% { opacity: 0; transform: scale(1.45); }
     }
     @keyframes wheelShake {
-      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
-      25% { transform: translate(-50%, -50%) translateX(-7px); }
-      75% { transform: translate(-50%, -50%) translateX(7px); }
+      0%, 100% { transform: translate(-50%, -50%) scale(0.82) translateX(0); }
+      25% { transform: translate(-50%, -50%) scale(0.82) translateX(-7px); }
+      75% { transform: translate(-50%, -50%) scale(0.82) translateX(7px); }
     }
     .wheel.shake { animation: wheelShake 0.24s ease; }
 
@@ -1327,17 +1329,33 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Helper: check if finger coordinates are over the top-right 🔒 button
-    function isOverLockBtn(x, y) {
-      const r = document.getElementById("lockBtn").getBoundingClientRect();
-      const pad = 16;
-      return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+    // Generous hitbox check for drop targets during Move-Q drag
+    function getDropTarget(x, y) {
+      const lockBtn = document.getElementById("lockBtn");
+      const lr = lockBtn.getBoundingClientRect();
+      const lPad = 24;
+      if (x >= lr.left - lPad && x <= lr.right + lPad && y >= lr.top - lPad && y <= lr.bottom + lPad) {
+        return { type: "lock", el: lockBtn };
+      }
+      const fBtns = document.querySelectorAll(".f-btn");
+      for (const btn of fBtns) {
+        const r = btn.getBoundingClientRect();
+        const pad = 10;
+        if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
+          return { type: "filter", value: btn.dataset.f, el: btn };
+        }
+      }
+      return null;
+    }
+
+    function clearDropHover() {
+      document.getElementById("lockBtn").classList.remove("drop-hover");
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("drop-hover"));
     }
 
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const topBar = document.getElementById("topBar");
-      const lockBtn = document.getElementById("lockBtn");
       const overlay = document.getElementById("wheelOverlay");
       const wheel = document.getElementById("wheel");
       const beam = document.getElementById("wheelBeam");
@@ -1348,13 +1366,20 @@
       let timer = null;
       let wheelOpen = false;
       let handoffScrub = false;
-      let hoveringLock = false;
+      let activeDropTarget = null;
       let locking = false;
       let startX = 0, startY = 0;
       let lastX = 0, lastY = 0;
       let accumX = 0, accumY = 0;
       let currentChoice = null;
       let movedDuringTouch = false;
+
+      // Double-tap & hold vertical precision scrubber (both left & right sides)
+      let dthArmed = false;
+      let dthActive = false;
+      let dthLastY = 0;
+      let dthAccumY = 0;
+      const DTH_STEP_Y = 26;
 
       // Custom pinch-zoom state (strictly on #pagesWrap)
       let pinching = false;
@@ -1412,10 +1437,12 @@
           clearTimeout(timer);
           wheelOpen = false;
           handoffScrub = false;
+          dthArmed = false;
+          dthActive = false;
           overlay.classList.remove("show");
           scrubHud.classList.remove("show");
           topBar.classList.remove("scrub-active");
-          lockBtn.classList.remove("drop-hover");
+          clearDropHover();
           pinching = true;
           STATE.lastPinchEnd = Date.now();
           const t0 = e.touches[0], t1 = e.touches[1];
@@ -1433,13 +1460,24 @@
         panActive = STATE.zoom > 1.05;
         movedDuringTouch = false;
         handoffScrub = false;
-        hoveringLock = false;
+        activeDropTarget = null;
         accumX = 0;
         accumY = 0;
 
-        // Open radial wheel at FIXED screen center so thumb never obscures it
+        // Check if this is the 2nd tap of a double-tap on left or right edge
+        const w = window.innerWidth;
+        const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
+        const now = Date.now();
+        dthArmed = Boolean(side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
+        dthActive = false;
+        dthLastY = t.clientY;
+        dthAccumY = 0;
+
+        // Don't start radial wheel timer if armed for double-tap-hold scrub
+        if (dthArmed) return;
+
         timer = setTimeout(() => {
-          if (movedDuringTouch || pinching || Date.now() - STATE.lastPinchEnd < 220) return;
+          if (movedDuringTouch || pinching || dthActive || Date.now() - STATE.lastPinchEnd < 220) return;
           wheelOpen = true;
           wheel.classList.remove("shake");
           burst.className = "wheel-burst";
@@ -1464,15 +1502,72 @@
 
         const t = e.touches[0];
 
+        // Double-tap & hold vertical precision scrub (Up = +1, Down = -1)
+        if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) {
+          dthActive = true;
+          dthLastY = t.clientY;
+          dthAccumY = 0;
+          movedDuringTouch = true;
+          clearTimeout(timer);
+          topBar.classList.add("scrub-active");
+          openDrawer(false);
+          scrubHud.textContent = `Q.${STATE.activeQ}`;
+          scrubHud.style.left = `${t.clientX}px`;
+          scrubHud.style.top = `${t.clientY}px`;
+          scrubHud.classList.add("show");
+          if (navigator.vibrate) navigator.vibrate(15);
+        }
+
+        if (dthActive) {
+          e.preventDefault();
+          const dy = t.clientY - dthLastY;
+          dthLastY = t.clientY;
+          dthAccumY += dy;
+
+          const qs = visibleQs();
+          if (qs.length) {
+            let idx = qs.indexOf(STATE.activeQ);
+            if (idx < 0) idx = 0;
+            let changed = false;
+
+            // Slide UP (negative dy) = +1, Slide DOWN (positive dy) = -1
+            while (dthAccumY <= -DTH_STEP_Y) {
+              dthAccumY += DTH_STEP_Y;
+              if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
+            }
+            while (dthAccumY >= DTH_STEP_Y) {
+              dthAccumY -= DTH_STEP_Y;
+              if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; }
+            }
+
+            if (changed) {
+              if (navigator.vibrate) navigator.vibrate(8);
+              updateActiveHighlight();
+              scrollToQuestionPage(STATE.activeQ, false);
+            }
+          }
+
+          scrubHud.textContent = `Q.${STATE.activeQ}`;
+          scrubHud.style.left = `${t.clientX}px`;
+          scrubHud.style.top = `${t.clientY}px`;
+          return;
+        }
+
         if (handoffScrub) {
           e.preventDefault();
 
-          // Check if dragging over the 🔒 Lock button
-          hoveringLock = isOverLockBtn(t.clientX, t.clientY);
-          lockBtn.classList.toggle("drop-hover", hoveringLock);
-
-          if (hoveringLock) {
-            scrubHud.textContent = STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip";
+          clearDropHover();
+          activeDropTarget = getDropTarget(t.clientX, t.clientY);
+          if (activeDropTarget) {
+            activeDropTarget.el.classList.add("drop-hover");
+            if (activeDropTarget.type === "lock") {
+              scrubHud.textContent = STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip";
+            } else {
+              const label = activeDropTarget.value === "starred"
+                ? "★ Starred"
+                : activeDropTarget.value.charAt(0).toUpperCase() + activeDropTarget.value.slice(1);
+              scrubHud.textContent = `Filter: ${label}`;
+            }
             scrubHud.style.left = `${t.clientX}px`;
             scrubHud.style.top = `${t.clientY}px`;
             return;
@@ -1585,15 +1680,35 @@
         clearTimeout(timer);
         panActive = false;
 
+        if (dthActive) {
+          dthActive = false;
+          dthArmed = false;
+          scrubHud.classList.remove("show");
+          topBar.classList.remove("scrub-active");
+          lastEdgeTapTime = 0;
+          lastEdgeSide = null;
+          if (!STATE.drawerLocked) closeDrawer();
+          return;
+        }
+        dthArmed = false;
+
         if (handoffScrub) {
           handoffScrub = false;
           scrubHud.classList.remove("show");
           topBar.classList.remove("scrub-active");
-          lockBtn.classList.remove("drop-hover");
-          if (hoveringLock) {
-            hoveringLock = false;
-            toggleLock();
-            return;
+          const dropped = activeDropTarget;
+          activeDropTarget = null;
+          clearDropHover();
+          if (dropped) {
+            if (dropped.type === "lock") {
+              toggleLock();
+              return;
+            }
+            if (dropped.type === "filter") {
+              setFilter(dropped.value);
+              openDrawer(true);
+              return;
+            }
           }
           if (!STATE.drawerLocked) closeDrawer();
           return;
