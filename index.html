@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>Pinnacle Maths 8th Ed — Chapters</title>
   <script>
     (function() {
@@ -141,6 +145,10 @@
   <div id="list" class="grid"></div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
     const ACCENTS = [
       "#38bdf8", "#a78bfa", "#34d399", "#f59e0b",
       "#fb7185", "#2dd4bf", "#60a5fa", "#f472b6"
@@ -150,6 +158,8 @@
       document.documentElement.setAttribute("data-theme", t);
       localStorage.setItem("pm8_theme", t);
       document.getElementById("themeBtn").textContent = t === "light" ? "🌙" : "☀️";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", t === "light" ? "#f1f5f9" : "#0b1120");
     }
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
