@@ -295,7 +295,12 @@
       transform: translate(-50%, -50%);
     }
     .w-opt.lit { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: #e0f2fe; transform: translate(-50%, -50%) scale(1.24); }
-    .w-opt.action { width: auto; min-width: 74px; height: 38px; padding: 0 12px; border-radius: 999px; font-size: 12px; }
+    .w-opt.action {
+      width: auto; min-width: 84px; height: 38px; padding: 0 14px;
+      border-radius: 999px; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      gap: 4px; white-space: nowrap; line-height: 1; text-align: center;
+    }
     .w-opt.action.lit-star { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fef3c7; }
     .w-opt.action.lit-move { background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: #e0f2fe; }
     .w-a { left: 43px; top: 96px; }
@@ -976,7 +981,6 @@
         if (dthArmed) {
           panActive = false;
           clearTimeout(dthTimer);
-          // Burst the big bright spark bubble as soon as you hold (no dragging required!)
           dthTimer = setTimeout(() => {
             if (dthArmed && !pinching) activateDth(startX, startY);
           }, 180);
@@ -984,12 +988,18 @@
         }
 
         panActive = STATE.zoom > 1.02;
-        if (panActive) return;
 
+        // Always start the radial wheel timer — even when zoomed in!
+        // If you drag >10px, touchmove cancels the wheel and pans smoothly instead.
+        clearTimeout(timer);
         timer = setTimeout(() => {
           if (movedDuringTouch || pinching || dthActive) return;
-          wheelOpen = true; wheel.classList.remove("shake"); burst.className = "wheel-burst";
-          setLit(null); overlay.classList.add("show");
+          panActive = false;
+          wheelOpen = true;
+          wheel.classList.remove("shake");
+          burst.className = "wheel-burst";
+          setLit(null);
+          overlay.classList.add("show");
           if (navigator.vibrate) navigator.vibrate(20);
         }, 260);
       }, { passive: true });
@@ -1034,31 +1044,32 @@
           return;
         }
 
-        if (panActive && STATE.zoom > 1.02) {
+        const dx = t.clientX - startX, dy = t.clientY - startY;
+
+        if (wheelOpen) {
           e.preventDefault();
-          const dx = t.clientX - panStartX;
-          const dy = t.clientY - panStartY;
-          if (Math.hypot(dx, dy) > 6) movedDuringTouch = true;
-          STATE.panX = panBaseX + dx;
-          STATE.panY = panBaseY + dy;
-          scheduleZoomApply();
+          if (Math.hypot(dx, dy) < 26) { setLit(null); return; }
+          if (dy < 0) {
+            const ang = Math.atan2(dy, dx);
+            if (ang < -Math.PI * 0.75) setLit("a");
+            else if (ang < -Math.PI * 0.5) setLit("b");
+            else if (ang < -Math.PI * 0.25) setLit("c");
+            else setLit("d");
+          } else setLit(dx < 0 ? "star" : "move");
           return;
         }
 
-        const dx = t.clientX - startX, dy = t.clientY - startY;
-        if (!wheelOpen) {
-          if (Math.hypot(dx, dy) > 10) { movedDuringTouch = true; clearTimeout(timer); }
-          return;
+        if (Math.hypot(dx, dy) > 10) {
+          movedDuringTouch = true;
+          clearTimeout(timer);
         }
-        e.preventDefault();
-        if (Math.hypot(dx, dy) < 26) { setLit(null); return; }
-        if (dy < 0) {
-          const ang = Math.atan2(dy, dx);
-          if (ang < -Math.PI * 0.75) setLit("a");
-          else if (ang < -Math.PI * 0.5) setLit("b");
-          else if (ang < -Math.PI * 0.25) setLit("c");
-          else setLit("d");
-        } else setLit(dx < 0 ? "star" : "move");
+
+        if (panActive && STATE.zoom > 1.02) {
+          e.preventDefault();
+          STATE.panX = panBaseX + (t.clientX - panStartX);
+          STATE.panY = panBaseY + (t.clientY - panStartY);
+          scheduleZoomApply();
+        }
       }, { passive: false });
 
       wrap.addEventListener("touchend", (e) => {
