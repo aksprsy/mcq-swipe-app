@@ -44,12 +44,12 @@
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      overscroll-behavior-x: none;
+      overscroll-behavior: none;
     }
 
-    /* Ultra-thin Sticky Top Bar (always fixed 1:1 size) */
+    /* Ultra-thin Fixed Top Bar (always pinned 1:1 size) */
     .top-bar {
-      position: sticky; top: 0; z-index: 110;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 110;
       background: var(--topbar-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -61,6 +61,11 @@
       border-bottom-color: var(--accent);
       box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
     }
+    .top-bar.scrub-active .lock-btn,
+    .top-bar.scrub-active .f-btn {
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
     .bar-row {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
     }
@@ -153,7 +158,7 @@
       border-color: #e0f2fe !important;
       color: #fff !important;
       transform: scale(1.18);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.95) !important;
     }
 
     /* Floating Expandable Drawer */
@@ -286,10 +291,12 @@
     }
     .scrub-hud.show { display: block; }
 
-    /* Zoomable Page Stack Container (only this zooms!) */
+    /* Zoomable Page Stack Container (padding-top clears the fixed top bar) */
     .zoom-viewport {
       width: 100%;
+      padding-top: 46px;
       overflow-x: hidden;
+      overscroll-behavior: none;
     }
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
@@ -1329,18 +1336,18 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Generous hitbox check for drop targets during Move-Q drag
+    // Generous hitbox check for drop targets during Move-Q drag (reliable with fixed top bar)
     function getDropTarget(x, y) {
       const lockBtn = document.getElementById("lockBtn");
       const lr = lockBtn.getBoundingClientRect();
-      const lPad = 24;
+      const lPad = 26;
       if (x >= lr.left - lPad && x <= lr.right + lPad && y >= lr.top - lPad && y <= lr.bottom + lPad) {
         return { type: "lock", el: lockBtn };
       }
       const fBtns = document.querySelectorAll(".f-btn");
       for (const btn of fBtns) {
         const r = btn.getBoundingClientRect();
-        const pad = 10;
+        const pad = 12;
         if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
           return { type: "filter", value: btn.dataset.f, el: btn };
         }
@@ -1473,7 +1480,6 @@
         dthLastY = t.clientY;
         dthAccumY = 0;
 
-        // Don't start radial wheel timer if armed for double-tap-hold scrub
         if (dthArmed) return;
 
         timer = setTimeout(() => {
@@ -1530,7 +1536,6 @@
             if (idx < 0) idx = 0;
             let changed = false;
 
-            // Slide UP (negative dy) = +1, Slide DOWN (positive dy) = -1
             while (dthAccumY <= -DTH_STEP_Y) {
               dthAccumY += DTH_STEP_Y;
               if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
