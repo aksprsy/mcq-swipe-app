@@ -51,7 +51,7 @@
   {
     "slug": "08_algebra",
     "title": "Algebra",
-    "pages": 18,
+    "pages": 19,
     "questions": 600,
     "answers": 602
   },
@@ -93,7 +93,7 @@
   {
     "slug": "14_time_speed_distance",
     "title": "Time, Speed and Distance",
-    "pages": 17,
+    "pages": 18,
     "questions": 360,
     "answers": 360
   },
@@ -128,7 +128,7 @@
   {
     "slug": "19_discount",
     "title": "Discount",
-    "pages": 8,
+    "pages": 9,
     "questions": 170,
     "answers": 261
   },
