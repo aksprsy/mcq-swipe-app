@@ -4,60 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pinnacle Maths 8th Ed — Chapters</title>
+  <script>
+    (function() {
+      const t = localStorage.getItem("pm8_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
+      --bg: #0b1120;
+      --card: #151e31;
+      --card-hover: #1c2841;
+      --border: #26334d;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --green: #22c55e;
       --gold: #f59e0b;
+      --bar-bg: rgba(15, 23, 42, 0.75);
+      --pill-bg: #1e293b;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --green: #16a34a;
+      --gold: #d97706;
+      --bar-bg: #e2e8f0;
+      --pill-bg: #e2e8f0;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 12px 10px 40px;
+      margin: 0; padding: 10px 8px 36px;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background 0.18s ease, color 0.18s ease;
     }
+
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px; padding: 4px 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding: 2px 2px 6px;
+      border-bottom: 1px solid var(--border);
     }
-    h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
-    .sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    h1 { font-size: 15.5px; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
+    .sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+    .hdr-actions {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .icon-btn {
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 15px; cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.93); border-color: var(--accent); }
+
+    /* Compact 2-column vibrant grid */
     .grid {
-      display: flex; flex-direction: column; gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
     }
     .ch-card {
-      display: flex; flex-direction: column; gap: 6px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px;
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--card-accent, var(--accent));
+      border-radius: 9px;
+      padding: 8px 9px 7px;
       text-decoration: none; color: inherit;
-      transition: border-color 0.12s ease, transform 0.1s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
     }
-    .ch-card:active { transform: scale(0.985); border-color: var(--accent); }
-    .ch-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .ch-card:active { transform: scale(0.97); background: var(--card-hover); }
+
+    .ch-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 5px;
     }
-    .ch-title { font-size: 13.5px; font-weight: 700; }
     .ch-num {
-      font-size: 11px; font-weight: 800; color: var(--accent);
-      background: rgba(56, 189, 248, 0.14); border-radius: 6px;
-      padding: 1px 6px; margin-right: 6px;
+      font-size: 9.5px; font-weight: 800;
+      color: var(--card-accent, var(--accent));
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 16%, transparent);
+      border-radius: 5px;
+      padding: 1px 5px;
+      line-height: 1.3;
+      flex-shrink: 0;
     }
     .ch-stats {
-      font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap;
+      font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap;
+      line-height: 1.3;
     }
-    .ch-stats .star { color: var(--gold); margin-left: 5px; }
+    .ch-stats .star { color: var(--gold); margin-left: 3px; }
+
+    .ch-title {
+      font-size: 12.2px; font-weight: 700; line-height: 1.25;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     .bar-bg {
-      width: 100%; height: 4px; background: rgba(15, 23, 42, 0.7);
+      width: 100%; height: 4px; background: var(--bar-bg);
       border-radius: 999px; overflow: hidden;
     }
     .bar-fill {
-      height: 100%; background: linear-gradient(90deg, var(--accent), var(--green));
+      height: 100%;
+      background: var(--card-accent, var(--accent));
       border-radius: 999px; width: 0%;
+      transition: width 0.2s ease;
     }
   </style>
 </head>
@@ -67,11 +132,43 @@
       <h1>Pinnacle Maths (8th Ed)</h1>
       <div id="overall" class="sub">Loading chapters...</div>
     </div>
+    <div class="hdr-actions">
+      <button id="soundBtn" class="icon-btn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+      <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
+    </div>
   </header>
+
   <div id="list" class="grid"></div>
 
   <script>
+    const ACCENTS = [
+      "#38bdf8", "#a78bfa", "#34d399", "#f59e0b",
+      "#fb7185", "#2dd4bf", "#60a5fa", "#f472b6"
+    ];
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("pm8_theme", t);
+      document.getElementById("themeBtn").textContent = t === "light" ? "🌙" : "☀️";
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    function applySound(isOn) {
+      localStorage.setItem("pm8_sound", isOn ? "1" : "0");
+      document.getElementById("soundBtn").textContent = isOn ? "🔊" : "🔇";
+    }
+    function toggleSound() {
+      const cur = localStorage.getItem("pm8_sound") !== "0";
+      applySound(!cur);
+    }
+
     async function init() {
+      applyTheme(localStorage.getItem("pm8_theme") || "dark");
+      applySound(localStorage.getItem("pm8_sound") !== "0");
+
       const res = await fetch("./chapters/manifest.json");
       const chapters = await res.json();
 
@@ -90,15 +187,15 @@
         totalQs += ch.questions;
         totalDone += done;
         const pct = ch.questions ? Math.min(100, Math.round((done / ch.questions) * 100)) : 0;
+        const color = pct === 100 ? "#22c55e" : ACCENTS[idx % ACCENTS.length];
 
         return `
-          <a class="ch-card" href="./viewer.html?ch=${encodeURIComponent(ch.slug)}">
-            <div class="ch-top">
-              <div class="ch-title"><span class="ch-num">${String(idx + 1).padStart(2, "0")}</span>${ch.title}</div>
-              <div class="ch-stats">
-                ${done}/${ch.questions}${stars ? `<span class="star">★${stars}</span>` : ""}
-              </div>
+          <a class="ch-card" style="--card-accent:${color}" href="./viewer.html?ch=${encodeURIComponent(ch.slug)}">
+            <div class="ch-head">
+              <span class="ch-num">${String(idx + 1).padStart(2, "0")}</span>
+              <span class="ch-stats">${done}/${ch.questions}${stars ? `<span class="star">★${stars}</span>` : ""}</span>
             </div>
+            <div class="ch-title">${ch.title}</div>
             <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
           </a>
         `;

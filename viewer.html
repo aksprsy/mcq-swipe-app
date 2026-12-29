@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Pinnacle Maths 8th Ed — Full-Page OMR</title>
+  <script>
+    (function() {
+      const t = localStorage.getItem("pm8_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <style>
     :root {
       --bg: #0f172a;
+      --topbar-bg: rgba(15, 23, 42, 0.96);
       --bar: #1e293b;
       --border: #334155;
       --text: #f1f5f9;
@@ -16,6 +23,19 @@
       --red: #ef4444;
       --gold: #f59e0b;
     }
+    [data-theme="light"] {
+      --bg: #e2e8f0;
+      --topbar-bg: rgba(255, 255, 255, 0.96);
+      --bar: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --green: #16a34a;
+      --red: #dc2626;
+      --gold: #d97706;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
@@ -26,11 +46,11 @@
     /* Sticky Top OMR Bar (entire freeze pane + bubbles are drag-friendly) */
     .top-bar {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(15, 23, 42, 0.96);
+      background: var(--topbar-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 6px 6px 7px;
-      display: flex; flex-direction: column; gap: 6px;
+      padding: 7px 7px 8px;
+      display: flex; flex-direction: column; gap: 7px;
       touch-action: none;
       user-select: none; -webkit-touch-callout: none;
       transition: box-shadow 0.15s ease, border-color 0.15s ease;
@@ -40,80 +60,87 @@
       box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
     }
     .bar-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
       flex-wrap: wrap;
     }
     .left-meta, .right-tools {
-      display: flex; align-items: center; gap: 4px;
+      display: flex; align-items: center; gap: 5px;
     }
     .page-badge {
-      font-size: 11px; font-weight: 700; color: var(--accent);
+      font-size: 12.5px; font-weight: 700; color: var(--accent);
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .stat-pill {
-      font-size: 10px; font-weight: 700; color: var(--text);
+      font-size: 11.5px; font-weight: 700; color: var(--text);
       background: var(--bar); border: 1px solid var(--border);
-      padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .timer-btn {
-      font-size: 10px; font-weight: 700; color: var(--muted);
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
       background: var(--bar); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px 7px; cursor: pointer;
+      border-radius: 999px; padding: 3px 8px; cursor: pointer;
       font-variant-numeric: tabular-nums;
     }
     .timer-btn.running {
-      color: #dcfce7; border-color: var(--green); background: rgba(34, 197, 94, 0.18);
+      color: #dcfce7; border-color: var(--green); background: rgba(34, 197, 94, 0.22);
+    }
+    [data-theme="light"] .timer-btn.running {
+      color: #14532d;
     }
 
-    .filters { display: flex; gap: 3px; }
+    .filters { display: flex; gap: 4px; }
     .f-btn, .tool-btn {
-      font-size: 10.5px; font-weight: 600; color: var(--muted);
+      font-size: 12px; font-weight: 600; color: var(--muted);
       background: var(--bar); border: 1px solid var(--border);
-      border-radius: 6px; padding: 2px 6px; cursor: pointer;
+      border-radius: 7px; padding: 3px 8px; cursor: pointer;
     }
     .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
-    .tool-btn { font-size: 11px; padding: 2px 5px; color: var(--text); text-decoration: none; }
+    .tool-btn { font-size: 13px; padding: 3px 7px; color: var(--text); text-decoration: none; }
 
-    /* Compact multi-row bubble strip */
+    /* Compact multi-row bubble strip (slightly larger text) */
     .bubble-strip {
-      display: flex; flex-wrap: wrap; gap: 5px;
+      display: flex; flex-wrap: wrap; gap: 6px;
       align-items: center;
       touch-action: none; user-select: none; -webkit-touch-callout: none;
     }
     .bubble {
       flex-shrink: 0;
-      min-width: 28px; height: 24px; padding: 0 5px;
+      min-width: 31px; height: 27px; padding: 0 6px;
       border-radius: 999px;
       background: var(--bar); border: 1.5px solid var(--border);
-      color: var(--text); font-size: 10.5px; font-weight: 700;
+      color: var(--text); font-size: 12px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       cursor: pointer; user-select: none; -webkit-touch-callout: none;
       touch-action: none;
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
-    .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 10px; }
-    .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 9.5px; }
-    .bubble.starred::after { content: "★"; color: var(--gold); font-size: 9px; margin-left: 1px; }
+    .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 11px; }
+    .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 10.5px; }
+    [data-theme="light"] .bubble.correct { color: #14532d; }
+    [data-theme="light"] .bubble.wrong { color: #7f1d1d; }
+    .bubble.starred::after { content: "★"; color: var(--gold); font-size: 10px; margin-left: 1px; }
 
     /* Bold glowing active question indicator */
     .bubble.active {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border-color: #e0f2fe;
       color: #ffffff;
-      transform: scale(1.13);
+      transform: scale(1.12);
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
       z-index: 2;
     }
     .bubble.active.correct {
       background: linear-gradient(135deg, #22c55e, #059669);
       border-color: #dcfce7;
+      color: #ffffff;
       box-shadow: 0 0 12px rgba(34, 197, 94, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .bubble.active.wrong {
       background: linear-gradient(135deg, #ef4444, #be123c);
       border-color: #fee2e2;
+      color: #ffffff;
       box-shadow: 0 0 12px rgba(239, 68, 68, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
@@ -152,7 +179,7 @@
     .result-toast.info {
       background: rgba(30, 41, 59, 0.96);
       border: 1.5px solid var(--accent);
-      color: var(--accent);
+      color: #e0f2fe;
     }
 
     /* Floating thumb HUD shown during handoff Move-Q scrubbing */
@@ -201,7 +228,7 @@
       z-index: 120;
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--accent);
-      color: #fff; font-size: 12px; font-weight: 700;
+      color: #fff; font-size: 12.5px; font-weight: 700;
       padding: 6px 14px; border-radius: 999px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       display: flex; align-items: center; gap: 8px;
@@ -243,15 +270,12 @@
     }
     .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(1); }
 
-    /* Outer dashed tactical ring */
     .wheel-ticks {
       position: absolute; inset: 4px;
       border-radius: 50%;
       border: 1.5px dashed rgba(56, 189, 248, 0.38);
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.12);
     }
-
-    /* Glass base ring */
     .wheel-ring {
       position: absolute; inset: 16px;
       border-radius: 50%;
@@ -260,7 +284,6 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(56, 189, 248, 0.16);
       overflow: hidden;
     }
-    /* Divider separating Top (A/B/C/D) from Bottom (★ / ⇄ Move Q) */
     .wheel-ring::before {
       content: "";
       position: absolute; left: 0; right: 0; top: 50%;
@@ -268,8 +291,6 @@
       background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
       transform: translateY(-50%);
     }
-
-    /* Rotating directional beam / wedge arc */
     .wheel-beam {
       position: absolute; inset: 0;
       border-radius: 50%;
@@ -285,7 +306,6 @@
     }
     .wheel-beam.show { opacity: 1; }
 
-    /* Answer shockwave ring */
     .wheel-burst {
       position: absolute; inset: 16px;
       border-radius: 50%;
@@ -306,7 +326,6 @@
       0%   { opacity: 0.95; transform: scale(0.85); }
       100% { opacity: 0; transform: scale(1.45); }
     }
-
     @keyframes wheelShake {
       0%, 100% { transform: translate(-50%, -50%) translateX(0); }
       25% { transform: translate(-50%, -50%) translateX(-7px); }
@@ -314,7 +333,6 @@
     }
     .wheel.shake { animation: wheelShake 0.24s ease; }
 
-    /* Option pills */
     .w-opt {
       position: absolute;
       width: 48px; height: 48px;
@@ -352,47 +370,27 @@
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.95);
       transform: translate(-50%, -50%) scale(1.16);
     }
-
-    /* Top arc: A B C D left-to-right (radius ~98px around center 134,134) */
     .w-a { left: 43px;  top: 96px; }
     .w-b { left: 96px;  top: 43px; }
     .w-c { left: 172px; top: 43px; }
     .w-d { left: 225px; top: 96px; }
-
-    /* Bottom arc: ★ Star (left) and ⇄ Move Q (right) */
     .w-star { left: 78px;  top: 204px; }
     .w-move { left: 190px; top: 204px; }
 
-    /* Live HUD center core */
     .w-center {
       position: absolute; left: 134px; top: 134px; width: 58px; height: 58px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: rgba(15, 23, 42, 0.95);
       border: 2px solid rgba(56, 189, 248, 0.55);
-      color: var(--text); font-size: 12.5px; font-weight: 800;
+      color: #f1f5f9; font-size: 12.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; text-align: center;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(56, 189, 248, 0.16);
       transition: border-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
     }
-    .w-center.preview-ans {
-      border-color: #e0f2fe;
-      color: #38bdf8;
-      font-size: 19px;
-      transform: translate(-50%, -50%) scale(1.08);
-    }
-    .w-center.preview-star {
-      border-color: #fef3c7;
-      color: #fbbf24;
-      font-size: 19px;
-      transform: translate(-50%, -50%) scale(1.08);
-    }
-    .w-center.preview-move {
-      border-color: #e0f2fe;
-      color: #38bdf8;
-      font-size: 16px;
-      transform: translate(-50%, -50%) scale(1.08);
-    }
+    .w-center.preview-ans { border-color: #e0f2fe; color: #38bdf8; font-size: 19px; transform: translate(-50%, -50%) scale(1.08); }
+    .w-center.preview-star { border-color: #fef3c7; color: #fbbf24; font-size: 19px; transform: translate(-50%, -50%) scale(1.08); }
+    .w-center.preview-move { border-color: #e0f2fe; color: #38bdf8; font-size: 16px; transform: translate(-50%, -50%) scale(1.08); }
 
     /* Backup / Restore Modal */
     .modal-bg {
@@ -422,7 +420,7 @@
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 7px; padding: 6px 10px; cursor: pointer;
     }
-    .m-btn.primary { background: var(--accent); border-color: var(--accent); color: #0f172a; }
+    .m-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   </style>
 </head>
 <body>
@@ -438,9 +436,7 @@
         <div class="filters">
           <button class="f-btn active" data-f="all" onclick="setFilter('all')">All</button>
           <button class="f-btn" data-f="wrong" onclick="setFilter('wrong')">Wrong</button>
-          <button class="f-btn" data-f="starred" onclick="setFilter('starred')">★</button>
         </div>
-        <button id="soundBtn" class="tool-btn" onclick="toggleSound()" title="Sound">🔊</button>
         <button class="tool-btn" onclick="resetCurrentPage()" title="Reset page">↺</button>
         <button class="tool-btn" onclick="openBackupModal()" title="Backup / Restore">💾</button>
       </div>
@@ -510,16 +506,15 @@
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
         STATE.picked = s.picked || {};
         STATE.starred = s.starred || {};
-        if (typeof s.sound === "boolean") STATE.sound = s.sound;
         if (typeof s.lastPageIdx === "number") STATE.activePageIdx = s.lastPageIdx;
       } catch {}
-      document.getElementById("soundBtn").textContent = STATE.sound ? "🔊" : "🔇";
+      // Shared global sound setting managed from index.html
+      STATE.sound = localStorage.getItem("pm8_sound") !== "0";
     }
     function saveStore() {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         picked: STATE.picked,
         starred: STATE.starred,
-        sound: STATE.sound,
         lastPageIdx: STATE.activePageIdx
       }));
     }
@@ -527,7 +522,7 @@
     // Web Audio API chimes
     let audioCtx = null;
     function playTone(isCorrect) {
-      if (!STATE.sound) return;
+      if (localStorage.getItem("pm8_sound") === "0") return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
@@ -553,13 +548,6 @@
           osc.stop(audioCtx.currentTime + 0.18);
         }
       } catch {}
-    }
-
-    function toggleSound() {
-      STATE.sound = !STATE.sound;
-      document.getElementById("soundBtn").textContent = STATE.sound ? "🔊" : "🔇";
-      saveStore();
-      showToast("info", STATE.sound ? "Sound ON" : "Sound OFF");
     }
 
     // Timer helpers
@@ -666,7 +654,6 @@
       }
     }
 
-    // Pick first unanswered Q on a page, or fallback to first Q on that page
     function firstUnansweredOrFirst(pageIdx) {
       const qs = STATE.data.pages[pageIdx]?.questions || [];
       if (!qs.length) return STATE.activeQ;
@@ -688,7 +675,6 @@
       renderPages();
       renderBar();
 
-      // Restore last viewed page position on load
       if (STATE.activePageIdx > 0) {
         requestAnimationFrame(() => {
           document.getElementById(`page-${STATE.activePageIdx}`)?.scrollIntoView({ behavior: "auto", block: "start" });
@@ -724,8 +710,6 @@
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       if (STATE.filter === "wrong") {
         return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== STATE.data.answers[q]);
-      } else if (STATE.filter === "starred") {
-        return allChapterQs().filter(q => STATE.starred[q]);
       }
       return pageObj.questions;
     }
@@ -773,7 +757,7 @@
           }
         }
         return `<div class="${cls}" data-q="${q}">${label}</div>`;
-      }).join("") : `<span style="font-size:11px;color:var(--muted);padding:4px">No items in this filter</span>`;
+      }).join("") : `<span style="font-size:11.5px;color:var(--muted);padding:4px">No items in this filter</span>`;
 
       document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • p.${pageObj.page}`;
     }
@@ -800,7 +784,6 @@
       else scrollDebounce = setTimeout(run, 180);
     }
 
-    // Jump to next unanswered Q on the current page first, then across chapter
     function jumpNextUnanswered() {
       const pageQs = STATE.data.pages[STATE.activePageIdx]?.questions || [];
       const nextOnPage = pageQs.find(q => !STATE.picked[q]);
@@ -825,7 +808,6 @@
       }
     }
 
-    // Shared 2D row step helper
     function stepRow(direction) {
       const els = Array.from(document.querySelectorAll("#bubbleStrip .bubble"));
       if (!els.length) return false;
@@ -852,7 +834,6 @@
       return true;
     }
 
-    // Unified freeze-pane handler: tap, double-tap to clear/undo, long-press to star, or drag 2D
     function setupFreezePaneSwipe() {
       const topBar = document.getElementById("topBar");
       let active = false;
@@ -980,7 +961,6 @@
       });
     }
 
-    // Center-line tracker: auto-snaps to first unanswered Q on scroll & saves lastPageIdx
     function setupCenterLineTracker() {
       let ticking = false;
       window.addEventListener("scroll", () => {
@@ -1037,7 +1017,6 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Tactical Emote Wheel v2 + Pinch-Zoom Guard + Left/Right double-tap Prev/Next
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const topBar = document.getElementById("topBar");
@@ -1064,14 +1043,8 @@
       const STEP_X = 16;
       const STEP_Y = 26;
 
-      // Beam rotation angles (CSS 0deg = 12 o'clock / top)
       const BEAM_DEG = {
-        a: -67.5,
-        b: -22.5,
-        c: 22.5,
-        d: 67.5,
-        star: -135,
-        move: 135
+        a: -67.5, b: -22.5, c: 22.5, d: 67.5, star: -135, move: 135
       };
 
       function setLit(choice) {
@@ -1082,7 +1055,6 @@
         document.getElementById("w-star").classList.toggle("lit-star", choice === "star");
         document.getElementById("w-move").classList.toggle("lit-move", choice === "move");
 
-        // Update live rotating radar beam & center preview
         beam.className = "wheel-beam";
         wCenter.className = "w-center";
         if (!choice) {
@@ -1114,7 +1086,6 @@
           clearTimeout(timer);
           return;
         }
-        // Ignore single-finger hold right after finishing a pinch zoom
         if (Date.now() - STATE.lastPinchEnd < 220) return;
 
         const t = e.touches[0];
