@@ -315,7 +315,7 @@
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
       padding: 8px 4px 90px;
-      transform-origin: center top;
+      transform-origin: 0 0;
       touch-action: pan-y;
       user-select: none; -webkit-touch-callout: none;
     }
@@ -885,7 +885,7 @@
       return pObj ? `p.${pObj.page}` : "p.—";
     }
 
-    // Centered, stable Zoom & Pan (no jumping or sideways tilt)
+    // Focal-Point Zoom & Pan (origin 0 0, clamped cleanly, no vertical jumps)
     let zoomRaf = null;
     let cachedWrapW = 0;
     function scheduleZoomApply() {
@@ -902,8 +902,8 @@
         }
         wrap.classList.add("is-zoomed");
         const w = cachedWrapW || wrap.offsetWidth;
-        const maxPanX = Math.max(0, (w * (STATE.zoom - 1)) / 2);
-        STATE.panX = Math.max(-maxPanX, Math.min(maxPanX, STATE.panX));
+        const maxPanX = Math.max(0, w * (STATE.zoom - 1));
+        STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
         wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, 0, 0) scale(${STATE.zoom.toFixed(3)})`;
         pill.textContent = `${STATE.zoom.toFixed(1)}×`;
         pill.classList.add("show");
@@ -918,7 +918,6 @@
       wrap.classList.remove("is-zoomed");
       wrap.style.transform = "none";
       pill.classList.remove("show");
-      // Anchor back to the exact page you were viewing so it never jumps to the last page
       requestAnimationFrame(() => {
         document.getElementById(`page-${keepPage}`)?.scrollIntoView({ behavior: "auto", block: "start" });
       });
@@ -1484,6 +1483,7 @@
       let pinching = false;
       let pinchStartDist = 0;
       let pinchStartZoom = 1;
+      let pinchContentX = 0;
       let panActive = false;
       let panStartX = 0;
       let panBaseX = 0;
@@ -1550,6 +1550,9 @@
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           pinchStartZoom = STATE.zoom;
+          const midX = (t0.clientX + t1.clientX) / 2;
+          // Exact horizontal content coordinate under the pinch midpoint
+          pinchContentX = (midX - STATE.panX) / STATE.zoom;
           return;
         }
         if (Date.now() - STATE.lastPinchEnd < 220) return;
@@ -1598,7 +1601,12 @@
 
           const rawRatio = dist / pinchStartDist;
           const smoothRatio = 1 + (rawRatio - 1) * 0.72;
-          STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
+          const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
+
+          // Keep the horizontal area between your fingers anchored (zoom right side -> stays on right side)
+          const newMidX = (t0.clientX + t1.clientX) / 2;
+          STATE.zoom = nextZoom;
+          STATE.panX = newMidX - pinchContentX * nextZoom;
           scheduleZoomApply();
           return;
         }
