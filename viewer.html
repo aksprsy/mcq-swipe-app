@@ -46,7 +46,7 @@
       overscroll-behavior-y: contain;
     }
 
-    /* Ultra-thin Fixed Top Bar (always pinned 1:1 size) */
+    /* Ultra-thin Fixed Top Bar */
     .top-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 110;
       background: var(--topbar-bg);
@@ -60,17 +60,10 @@
       border-bottom-color: var(--accent);
       box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
     }
-    .top-bar.scrub-active .lock-btn,
-    .top-bar.scrub-active .f-btn {
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
-    }
-
     .bar-row {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
     }
-    .left-meta, .right-tools {
-      display: flex; align-items: center; gap: 5px;
-    }
+    .left-meta, .right-tools { display: flex; align-items: center; gap: 5px; }
     .page-badge {
       font-size: 12px; font-weight: 700; color: var(--accent);
       background: rgba(56, 189, 248, 0.14);
@@ -93,225 +86,123 @@
     }
     [data-theme="light"] .timer-btn.running { color: #14532d; }
 
-    /* Center Active-Q Expand Toggle Pill */
     .q-toggle {
-      font-size: 12px; font-weight: 800;
-      color: #fff;
+      font-size: 12px; font-weight: 800; color: #fff;
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border: 1.5px solid rgba(224, 242, 254, 0.65);
-      border-radius: 999px;
-      padding: 3px 9px;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 3px;
-      white-space: nowrap;
+      border-radius: 999px; padding: 3px 9px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
       box-shadow: 0 2px 10px rgba(56, 189, 248, 0.32);
-      transition: transform 0.1s ease, background 0.15s ease;
     }
-    .q-toggle:active { transform: scale(0.95); }
-    .q-toggle.correct {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      border-color: #dcfce7;
-      box-shadow: 0 2px 10px rgba(34, 197, 94, 0.35);
-    }
-    .q-toggle.wrong {
-      background: linear-gradient(135deg, #dc2626, #ef4444);
-      border-color: #fee2e2;
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.35);
-    }
-    .q-toggle .caret {
-      font-size: 10px; opacity: 0.9;
-      transition: transform 0.18s ease;
-    }
+    .q-toggle.correct { background: linear-gradient(135deg, #16a34a, #22c55e); border-color: #dcfce7; }
+    .q-toggle.wrong { background: linear-gradient(135deg, #dc2626, #ef4444); border-color: #fee2e2; }
+    .q-toggle .caret { font-size: 10px; opacity: 0.9; transition: transform 0.18s ease; }
     .q-toggle.open .caret { transform: rotate(180deg); }
 
     .tool-btn {
       font-size: 13px; font-weight: 600; color: var(--text);
       background: var(--bar); border: 1px solid var(--border);
       border-radius: 7px; padding: 3px 7px; cursor: pointer;
-      text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
     .tool-btn.warn {
       font-size: 11px; font-weight: 700; color: #fecaca;
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(239, 68, 68, 0.45);
-      padding: 3px 7px;
+      background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.45); padding: 3px 7px;
     }
     [data-theme="light"] .tool-btn.warn { color: #991b1b; }
     .tool-btn.edit-key {
       font-size: 11px; font-weight: 700; color: var(--gold);
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.45);
-      padding: 3px 7px;
+      background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); padding: 3px 7px;
     }
-    .lock-btn.locked {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .lock-btn.drop-hover,
-    .f-btn.drop-hover {
+    .lock-btn.locked { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: var(--accent); }
+    .lock-btn.drop-hover, .f-btn.drop-hover {
       background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
-      border-color: #e0f2fe !important;
-      color: #fff !important;
-      transform: scale(1.18);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.95) !important;
+      border-color: #e0f2fe !important; color: #fff !important; transform: scale(1.18);
     }
 
-    /* Floating Expandable Drawer */
+    /* Drawer */
     .drawer {
-      position: absolute;
-      left: 0; right: 0; top: 100%;
-      background: var(--drawer-bg);
-      backdrop-filter: blur(10px);
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--drawer-bg); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       padding: 8px 8px 10px;
       display: flex; flex-direction: column; gap: 8px;
-      transform-origin: top center;
-      opacity: 0;
-      transform: translateY(-8px) scaleY(0.96);
-      pointer-events: none;
-      visibility: hidden;
+      opacity: 0; transform: translateY(-8px) scaleY(0.96);
+      pointer-events: none; visibility: hidden;
       transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
       touch-action: none;
     }
-    .drawer.open {
-      opacity: 1;
-      transform: translateY(0) scaleY(1);
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    .drawer-tools {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      flex-wrap: wrap;
-    }
+    .drawer.open { opacity: 1; transform: translateY(0) scaleY(1); pointer-events: auto; visibility: visible; }
+    .drawer-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .filters { display: flex; gap: 4px; align-items: center; }
     .f-btn {
       font-size: 11.5px; font-weight: 700; color: var(--muted);
       background: var(--bar); border: 1px solid var(--border);
       border-radius: 7px; padding: 3px 9px; cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
     .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
-    .ch-prog {
-      font-size: 10.5px; font-weight: 700; color: var(--muted);
-      padding: 0 3px; white-space: nowrap;
-    }
+    .ch-prog { font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 0 3px; white-space: nowrap; }
 
-    /* Compact multi-row bubble strip */
     .bubble-strip {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      align-items: center;
-      max-height: 44vh;
-      overflow-y: auto;
-      touch-action: none; user-select: none; -webkit-touch-callout: none;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      max-height: 44vh; overflow-y: auto; touch-action: none; user-select: none;
     }
     .bubble {
-      flex-shrink: 0;
-      min-width: 31px; height: 27px; padding: 0 6px;
-      border-radius: 999px;
-      background: var(--bar); border: 1.5px solid var(--border);
+      flex-shrink: 0; min-width: 31px; height: 27px; padding: 0 6px;
+      border-radius: 999px; background: var(--bar); border: 1.5px solid var(--border);
       color: var(--text); font-size: 12px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
-      cursor: pointer; user-select: none; -webkit-touch-callout: none;
-      touch-action: none;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      cursor: pointer; user-select: none; touch-action: none;
     }
     .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 11px; }
     .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 10.5px; }
     [data-theme="light"] .bubble.correct { color: #14532d; }
     [data-theme="light"] .bubble.wrong { color: #7f1d1d; }
     .bubble.starred::after { content: "★"; color: var(--gold); font-size: 10px; margin-left: 1px; }
-
     .bubble.active {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      border-color: #e0f2fe;
-      color: #ffffff;
-      transform: scale(1.12);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
-      z-index: 2;
-    }
-    .bubble.active.correct {
-      background: linear-gradient(135deg, #22c55e, #059669);
-      border-color: #dcfce7; color: #ffffff;
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-    .bubble.active.wrong {
-      background: linear-gradient(135deg, #ef4444, #be123c);
-      border-color: #fee2e2; color: #ffffff;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
+      border-color: #e0f2fe; color: #ffffff; transform: scale(1.12);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75); z-index: 2;
     }
 
-    /* Result toast */
+    /* Toasts & HUD */
     .result-toast {
-      position: fixed;
-      left: 50%; top: 56px;
+      position: fixed; left: 50%; top: 56px;
       transform: translateX(-50%) translateY(-8px) scale(0.92);
-      z-index: 150;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px; font-weight: 800; letter-spacing: 0.3px;
-      color: #fff; pointer-events: none; opacity: 0;
-      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 150; padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; color: #fff;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.16s ease, transform 0.18s ease;
     }
     .result-toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-    .result-toast.ok {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      border: 1.5px solid #dcfce7;
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-    .result-toast.bad {
-      background: linear-gradient(135deg, #dc2626, #ef4444);
-      border: 1.5px solid #fee2e2;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-    .result-toast.info {
-      background: rgba(30, 41, 59, 0.96);
-      border: 1.5px solid var(--accent);
-      color: #e0f2fe;
-    }
+    .result-toast.ok { background: linear-gradient(135deg, #16a34a, #22c55e); border: 1.5px solid #dcfce7; }
+    .result-toast.bad { background: linear-gradient(135deg, #dc2626, #ef4444); border: 1.5px solid #fee2e2; }
+    .result-toast.info { background: rgba(30, 41, 59, 0.96); border: 1.5px solid var(--accent); color: #e0f2fe; }
 
-    /* Floating thumb HUD */
     .scrub-hud {
-      position: fixed; z-index: 1050;
-      transform: translate(-50%, -145%);
+      position: fixed; z-index: 1050; transform: translate(-50%, -145%);
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      border: 1.5px solid #e0f2fe; color: #fff;
-      font-size: 13px; font-weight: 800;
-      padding: 5px 12px; border-radius: 999px;
-      pointer-events: none;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.8), 0 4px 14px rgba(0,0,0,0.5);
-      display: none; white-space: nowrap;
+      border: 1.5px solid #e0f2fe; color: #fff; font-size: 13px; font-weight: 800;
+      padding: 5px 12px; border-radius: 999px; pointer-events: none; display: none; white-space: nowrap;
     }
     .scrub-hud.show { display: block; }
 
-    /* Center spark signal when double-tap-and-hold engages */
     .dth-spark {
-      position: fixed; left: 50%; top: 50%;
-      width: 68px; height: 68px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(0.3);
+      position: fixed; left: 50%; top: 50%; width: 68px; height: 68px;
+      border-radius: 50%; transform: translate(-50%, -50%) scale(0.3);
       border: 4px solid var(--accent);
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.7);
       pointer-events: none; opacity: 0; z-index: 1060;
     }
-    .dth-spark.pop {
-      animation: sparkPop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-    }
+    .dth-spark.pop { animation: sparkPop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
     @keyframes sparkPop {
-      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.35); }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
     }
 
-    /* Native vertical scroll container — NO overflow-x: hidden! */
-    .zoom-viewport {
-      width: 100%;
-      padding-top: 46px;
-    }
+    /* Native scroll at 1.0x; locked GPU pan layer ONLY when zoomed */
+    .zoom-viewport { width: 100%; padding-top: 46px; }
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
       padding: 8px 4px 90px;
@@ -321,11 +212,11 @@
     }
     .pages-wrap.is-zoomed {
       will-change: transform;
+      touch-action: none;
     }
     .page-card {
-      position: relative;
-      background: #fff; border-radius: 6px; overflow: hidden;
-      border: 1px solid var(--border);
+      position: relative; background: #fff; border-radius: 6px;
+      overflow: hidden; border: 1px solid var(--border);
     }
     .page-card img {
       width: 100%; height: auto; display: block;
@@ -337,101 +228,53 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
-    /* Floating Bottom Active-Q Pill */
     .active-pill {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 120;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid var(--accent);
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--accent);
       color: #fff; font-size: 12.5px; font-weight: 700;
-      padding: 6px 14px; border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      display: flex; align-items: center; gap: 8px;
-      cursor: pointer; user-select: none;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; user-select: none;
     }
-
-    /* Reset Zoom badge */
     .zoom-pill {
-      position: fixed; bottom: 14px; right: 12px;
-      z-index: 120;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
+      position: fixed; bottom: 14px; right: 12px; z-index: 120;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
       color: var(--accent); font-size: 11px; font-weight: 800;
-      padding: 6px 10px; border-radius: 999px;
-      display: none; cursor: pointer;
+      padding: 6px 10px; border-radius: 999px; display: none; cursor: pointer;
     }
     .zoom-pill.show { display: block; }
 
-    /* Stronger full-screen boundary flash */
-    .edge-flash {
-      position: fixed; inset: 0; z-index: 950;
-      pointer-events: none; opacity: 0;
-      transition: opacity 0.3s ease-out;
-    }
-    .edge-flash.ok {
-      opacity: 1;
-      border: 5px solid rgba(34, 197, 94, 0.95);
-      box-shadow: inset 0 0 110px 18px rgba(34, 197, 94, 0.85);
-    }
-    .edge-flash.bad {
-      opacity: 1;
-      border: 5px solid rgba(239, 68, 68, 0.95);
-      box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
-    }
+    .edge-flash { position: fixed; inset: 0; z-index: 950; pointer-events: none; opacity: 0; transition: opacity 0.3s ease-out; }
+    .edge-flash.ok { opacity: 1; border: 5px solid rgba(34, 197, 94, 0.95); box-shadow: inset 0 0 110px 18px rgba(34, 197, 94, 0.85); }
+    .edge-flash.bad { opacity: 1; border: 5px solid rgba(239, 68, 68, 0.95); box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85); }
 
-    /* ===== Fixed-Position Tactical Emote Wheel v2 ===== */
+    /* Radial Wheel */
     .wheel-overlay {
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 6, 23, 0.14);
-      pointer-events: none;
-      opacity: 0; visibility: hidden;
-      transition: opacity 0.13s ease, visibility 0.13s ease;
+      position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 23, 0.14);
+      pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.13s ease, visibility 0.13s ease;
     }
     .wheel-overlay.show { opacity: 1; visibility: visible; }
     .wheel {
-      position: fixed;
-      left: 50%; top: 46%;
-      width: 268px; height: 268px;
-      transform: translate(-50%, -50%) scale(0.62);
-      pointer-events: none;
+      position: fixed; left: 50%; top: 46%; width: 268px; height: 268px;
+      transform: translate(-50%, -50%) scale(0.62); pointer-events: none;
       transition: transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
     }
     .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(0.82); }
-    .wheel-ticks {
-      position: absolute; inset: 4px; border-radius: 50%;
-      border: 1.5px dashed rgba(56, 189, 248, 0.38);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.12);
-    }
+    .wheel-ticks { position: absolute; inset: 4px; border-radius: 50%; border: 1.5px dashed rgba(56, 189, 248, 0.38); }
     .wheel-ring {
       position: absolute; inset: 16px; border-radius: 50%;
       background: radial-gradient(circle, rgba(15, 23, 42, 0.16) 34%, rgba(15, 23, 42, 0.72) 100%);
-      border: 1.5px solid rgba(148, 163, 184, 0.5);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(56, 189, 248, 0.16);
-      overflow: hidden;
-    }
-    .wheel-ring::before {
-      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
-      transform: translateY(-50%);
+      border: 1.5px solid rgba(148, 163, 184, 0.5); overflow: hidden;
     }
     .wheel-beam {
       position: absolute; inset: 0; border-radius: 50%; opacity: 0;
-      transition: opacity 0.1s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
       background: conic-gradient(from -22.5deg, rgba(56, 189, 248, 0.55) 0deg 45deg, transparent 45deg 360deg);
     }
     .wheel-beam.wide { background: conic-gradient(from -45deg, rgba(245, 158, 11, 0.45) 0deg 90deg, transparent 90deg 360deg); }
     .wheel-beam.wide-blue { background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.45) 0deg 90deg, transparent 90deg 360deg); }
     .wheel-beam.show { opacity: 1; }
-    .wheel-burst {
-      position: absolute; inset: 16px; border-radius: 50%;
-      border: 5px solid transparent; pointer-events: none; opacity: 0; transform: scale(0.8);
-    }
+    .wheel-burst { position: absolute; inset: 16px; border-radius: 50%; border: 5px solid transparent; pointer-events: none; opacity: 0; transform: scale(0.8); }
     .wheel-burst.pop-ok { border-color: var(--green); animation: burstOut 0.42s ease-out forwards; }
     .wheel-burst.pop-bad { border-color: var(--red); animation: burstOut 0.42s ease-out forwards; }
-    @keyframes burstOut {
-      0%   { opacity: 0.95; transform: scale(0.85); }
-      100% { opacity: 0; transform: scale(1.45); }
-    }
+    @keyframes burstOut { 0% { opacity: 0.95; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.45); } }
     @keyframes wheelShake {
       0%, 100% { transform: translate(-50%, -50%) scale(0.82) translateX(0); }
       25% { transform: translate(-50%, -50%) scale(0.82) translateX(-7px); }
@@ -445,87 +288,37 @@
       color: #f8fafc; font-size: 17px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
     }
-    .w-opt.lit {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: #e0f2fe;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.95);
-      transform: translate(-50%, -50%) scale(1.24);
-    }
-    .w-opt.action {
-      width: auto; min-width: 74px; height: 38px; padding: 0 12px;
-      border-radius: 999px; font-size: 12px; font-weight: 800;
-    }
-    .w-opt.action.lit-star {
-      background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fef3c7;
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.95); transform: translate(-50%, -50%) scale(1.16);
-    }
-    .w-opt.action.lit-move {
-      background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: #e0f2fe;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.95); transform: translate(-50%, -50%) scale(1.16);
-    }
+    .w-opt.lit { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: #e0f2fe; transform: translate(-50%, -50%) scale(1.24); }
+    .w-opt.action { width: auto; min-width: 74px; height: 38px; padding: 0 12px; border-radius: 999px; font-size: 12px; }
+    .w-opt.action.lit-star { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fef3c7; }
+    .w-opt.action.lit-move { background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: #e0f2fe; }
     .w-a { left: 43px; top: 96px; }
     .w-b { left: 96px; top: 43px; }
     .w-c { left: 172px; top: 43px; }
     .w-d { left: 225px; top: 96px; }
     .w-star { left: 78px; top: 204px; }
     .w-move { left: 190px; top: 204px; }
-
     .w-center {
       position: absolute; left: 134px; top: 134px; width: 58px; height: 58px;
       transform: translate(-50%, -50%); border-radius: 50%;
       background: rgba(15, 23, 42, 0.95); border: 2px solid rgba(56, 189, 248, 0.55);
       color: #f1f5f9; font-size: 12.5px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(56, 189, 248, 0.16);
-      transition: border-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
+      display: flex; align-items: center; justify-content: center;
     }
-    .w-center.preview-ans { border-color: #e0f2fe; color: #38bdf8; font-size: 19px; transform: translate(-50%, -50%) scale(1.08); }
-    .w-center.preview-star { border-color: #fef3c7; color: #fbbf24; font-size: 19px; transform: translate(-50%, -50%) scale(1.08); }
-    .w-center.preview-move { border-color: #e0f2fe; color: #38bdf8; font-size: 16px; transform: translate(-50%, -50%) scale(1.08); }
 
-    /* Modals (Backup & Answer Key Override) */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 1200;
-      background: rgba(2, 6, 23, 0.72);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
+    /* Modals */
+    .modal-bg { position: fixed; inset: 0; z-index: 1200; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.show { display: flex; }
-    .modal {
-      width: 100%; max-width: 360px;
-      background: var(--bar); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
+    .modal { width: 100%; max-width: 360px; background: var(--bar); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .modal-title { font-size: 14px; font-weight: 800; color: var(--text); }
     .modal-sub { font-size: 11.5px; color: var(--muted); }
-    .modal textarea {
-      width: 100%; height: 110px; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px; font-size: 11px; font-family: monospace; resize: none;
-    }
-    .key-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    }
-    .key-opt {
-      padding: 12px 0; border-radius: 9px;
-      background: var(--bg); border: 2px solid var(--border);
-      color: var(--text); font-size: 16px; font-weight: 800;
-      cursor: pointer; text-align: center;
-    }
-    .key-opt.current {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: var(--green);
-      color: #bbf7d0;
-    }
-    [data-theme="light"] .key-opt.current { color: #14532d; }
+    .modal textarea { width: 100%; height: 110px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 11px; font-family: monospace; resize: none; }
+    .key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .key-opt { padding: 12px 0; border-radius: 9px; background: var(--bg); border: 2px solid var(--border); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; text-align: center; }
+    .key-opt.current { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #bbf7d0; }
     .modal-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
-    .m-btn {
-      font-size: 11.5px; font-weight: 700; color: var(--text);
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 7px; padding: 6px 10px; cursor: pointer;
-    }
+    .m-btn { font-size: 11.5px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
     .m-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   </style>
 </head>
@@ -536,19 +329,15 @@
         <a href="./index.html" class="tool-btn" title="All Chapters">☰</a>
         <div id="pageBadge" class="page-badge">p.—</div>
       </div>
-
-      <button id="qToggle" class="q-toggle" onclick="toggleDrawer()" title="Tap to expand/collapse questions">
+      <button id="qToggle" class="q-toggle" onclick="toggleDrawer()">
         <span id="qToggleLabel">Q.1</span><span class="caret">▾</span>
       </button>
-
       <div class="right-tools">
         <div id="statPill" class="stat-pill">0/0</div>
-        <button id="timerBtn" class="timer-btn" title="Tap to start/pause, double-tap to reset">00:00</button>
-        <button id="lockBtn" class="tool-btn lock-btn" onclick="toggleLock()" title="Pin/Unpin bubble strip">🔓</button>
+        <button id="timerBtn" class="timer-btn">00:00</button>
+        <button id="lockBtn" class="tool-btn lock-btn" onclick="toggleLock()">🔓</button>
       </div>
     </div>
-
-    <!-- Floating expandable drawer -->
     <div id="drawer" class="drawer">
       <div class="drawer-tools">
         <div class="filters">
@@ -558,11 +347,11 @@
         </div>
         <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
           <span id="chProg" class="ch-prog">0/0</span>
-          <button id="soundModeBtn" class="tool-btn" onclick="cycleSoundMode()" title="Sound mode: Meme / Classic / Mute">🎭</button>
-          <button class="tool-btn edit-key" onclick="openKeyModal()" title="Edit master answer key">✎ Key</button>
-          <button class="tool-btn warn" onclick="resetWrongOnly()" title="Clear only wrong answers">↻ Wrong</button>
-          <button class="tool-btn" onclick="resetCurrentPage()" title="Reset page">↺</button>
-          <button class="tool-btn" onclick="openBackupModal()" title="Backup / Restore">💾</button>
+          <button id="soundModeBtn" class="tool-btn" onclick="cycleSoundMode()">🎭</button>
+          <button class="tool-btn edit-key" onclick="openKeyModal()">✎ Key</button>
+          <button class="tool-btn warn" onclick="resetWrongOnly()">↻ Wrong</button>
+          <button class="tool-btn" onclick="resetCurrentPage()">↺</button>
+          <button class="tool-btn" onclick="openBackupModal()">💾</button>
         </div>
       </div>
       <div id="bubbleStrip" class="bubble-strip"></div>
@@ -579,16 +368,12 @@
 
   <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1</div>
   <div id="zoomPill" class="zoom-pill" onclick="resetZoom()">1.0×</div>
-
   <div id="edgeFlash" class="edge-flash"></div>
 
-  <!-- Fixed-position radial wheel -->
   <div id="wheelOverlay" class="wheel-overlay">
     <div id="wheel" class="wheel">
       <div class="wheel-ticks"></div>
-      <div class="wheel-ring">
-        <div id="wheelBeam" class="wheel-beam"></div>
-      </div>
+      <div class="wheel-ring"><div id="wheelBeam" class="wheel-beam"></div></div>
       <div id="wheelBurst" class="wheel-burst"></div>
       <div id="w-a" class="w-opt w-a">A</div>
       <div id="w-b" class="w-opt w-b">B</div>
@@ -600,7 +385,6 @@
     </div>
   </div>
 
-  <!-- Edit Answer Key Modal -->
   <div id="keyModal" class="modal-bg" onclick="if(event.target===this) closeKeyModal()">
     <div class="modal">
       <div id="keyModalTitle" class="modal-title">Edit Answer Key — Q.1</div>
@@ -618,7 +402,6 @@
     </div>
   </div>
 
-  <!-- Backup / Restore Modal -->
   <div id="backupModal" class="modal-bg" onclick="if(event.target===this) closeBackupModal()">
     <div class="modal">
       <div class="modal-title">Backup / Restore Progress</div>
@@ -637,27 +420,16 @@
     const AUTO_HIDE_MS = 3500;
 
     const STATE = {
-      data: null,
-      activePageIdx: 0,
-      activeQ: 1,
-      filter: "all",
-      picked: {},
-      starred: {},
-      answerOverrides: {},
-      drawerOpen: false,
-      drawerLocked: false,
-      drawerHideTimer: null,
-      elapsedSec: 0,
-      timerRunning: false,
-      timerId: null,
+      data: null, activePageIdx: 0, activeQ: 1, filter: "all",
+      picked: {}, starred: {}, answerOverrides: {},
+      drawerOpen: false, drawerLocked: false, drawerHideTimer: null,
+      elapsedSec: 0, timerRunning: false, timerId: null,
       lastPinchEnd: 0,
-      zoom: 1,
-      panX: 0
+      zoom: 1, panX: 0, panY: 0
     };
 
-    // Custom Meme SFX + Classic Beep + Mute
     const SOUND_MANIFEST = { right: [], wrong: [] };
-    let currentAudio = null;
+    let currentAudio = null, audioCtx = null;
 
     function getSoundMode() {
       const m = localStorage.getItem("pm8_sound_mode");
@@ -667,13 +439,11 @@
     function syncSoundBtn() {
       const mode = getSoundMode();
       const btn = document.getElementById("soundModeBtn");
-      if (!btn) return;
-      btn.textContent = mode === "meme" ? "🎭" : mode === "classic" ? "🔊" : "🔇";
+      if (btn) btn.textContent = mode === "meme" ? "🎭" : mode === "classic" ? "🔊" : "🔇";
     }
     function cycleSoundMode() {
       const order = ["meme", "classic", "mute"];
-      const cur = getSoundMode();
-      const next = order[(order.indexOf(cur) + 1) % order.length];
+      const next = order[(order.indexOf(getSoundMode()) + 1) % order.length];
       localStorage.setItem("pm8_sound_mode", next);
       localStorage.setItem("pm8_sound", next === "mute" ? "0" : "1");
       syncSoundBtn();
@@ -689,49 +459,29 @@
         if (Array.isArray(m.wrong)) SOUND_MANIFEST.wrong = m.wrong;
       } catch {}
     }
-
-    let audioCtx = null;
     function playClassicBeep(isCorrect) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (isCorrect) {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(660, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.09);
-          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.22);
-        } else {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-          osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.14);
-          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.18);
-        }
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.type = isCorrect ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(isCorrect ? 660 : 220, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isCorrect ? 990 : 160, audioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.2);
       } catch {}
     }
-
     function playTone(isCorrect) {
       const mode = getSoundMode();
       if (mode === "mute") return;
-      if (currentAudio) {
-        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
-        currentAudio = null;
-      }
+      if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {} currentAudio = null; }
       if (mode === "meme") {
         const list = isCorrect ? SOUND_MANIFEST.right : SOUND_MANIFEST.wrong;
         if (list.length) {
           const file = list[Math.floor(Math.random() * list.length)];
-          const folder = isCorrect ? "right" : "wrong";
-          const audio = new Audio(`./sounds/${folder}/${encodeURIComponent(file)}`);
+          const audio = new Audio(`./sounds/${isCorrect ? "right" : "wrong"}/${encodeURIComponent(file)}`);
           currentAudio = audio;
           audio.play().catch(() => playClassicBeep(isCorrect));
           return;
@@ -740,154 +490,89 @@
       playClassicBeep(isCorrect);
     }
 
-    function getCorrectAns(qNum) {
-      return STATE.answerOverrides[String(qNum)] || STATE.data?.answers?.[qNum];
-    }
-
+    function getCorrectAns(qNum) { return STATE.answerOverrides[String(qNum)] || STATE.data?.answers?.[qNum]; }
     function loadStore() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-        STATE.picked = s.picked || {};
-        STATE.starred = s.starred || {};
-        STATE.answerOverrides = s.answerOverrides || {};
+        STATE.picked = s.picked || {}; STATE.starred = s.starred || {}; STATE.answerOverrides = s.answerOverrides || {};
         if (typeof s.lastPageIdx === "number") STATE.activePageIdx = s.lastPageIdx;
       } catch {}
       STATE.drawerLocked = localStorage.getItem("pm8_drawer_locked") === "1";
     }
     function saveStore() {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        picked: STATE.picked,
-        starred: STATE.starred,
-        answerOverrides: STATE.answerOverrides,
-        lastPageIdx: STATE.activePageIdx
+        picked: STATE.picked, starred: STATE.starred, answerOverrides: STATE.answerOverrides, lastPageIdx: STATE.activePageIdx
       }));
     }
 
-    // Drawer open / close / lock logic
     function syncLockUI() {
       const btn = document.getElementById("lockBtn");
       btn.textContent = STATE.drawerLocked ? "🔒" : "🔓";
       btn.classList.toggle("locked", STATE.drawerLocked);
     }
-    function clearHideTimer() {
-      if (STATE.drawerHideTimer) {
-        clearTimeout(STATE.drawerHideTimer);
-        STATE.drawerHideTimer = null;
-      }
-    }
+    function clearHideTimer() { if (STATE.drawerHideTimer) { clearTimeout(STATE.drawerHideTimer); STATE.drawerHideTimer = null; } }
     function scheduleAutoHide() {
       clearHideTimer();
       if (STATE.drawerLocked || !STATE.drawerOpen) return;
-      STATE.drawerHideTimer = setTimeout(() => {
-        if (!STATE.drawerLocked) closeDrawer();
-      }, AUTO_HIDE_MS);
+      STATE.drawerHideTimer = setTimeout(() => { if (!STATE.drawerLocked) closeDrawer(); }, AUTO_HIDE_MS);
     }
     function openDrawer(autoHide = true) {
       STATE.drawerOpen = true;
       document.getElementById("drawer").classList.add("open");
       document.getElementById("qToggle").classList.add("open");
-      if (autoHide) scheduleAutoHide();
-      else clearHideTimer();
+      if (autoHide) scheduleAutoHide(); else clearHideTimer();
     }
     function closeDrawer() {
       if (STATE.drawerLocked) return;
-      clearHideTimer();
-      STATE.drawerOpen = false;
+      clearHideTimer(); STATE.drawerOpen = false;
       document.getElementById("drawer").classList.remove("open");
       document.getElementById("qToggle").classList.remove("open");
     }
     function toggleDrawer() {
-      if (STATE.drawerOpen) {
-        if (STATE.drawerLocked) {
-          showToast("info", "Unlock 🔒 to auto-hide");
-          return;
-        }
-        closeDrawer();
-      } else {
-        openDrawer(true);
-      }
+      if (STATE.drawerOpen) { if (STATE.drawerLocked) { showToast("info", "Unlock 🔒 to auto-hide"); return; } closeDrawer(); }
+      else openDrawer(true);
     }
     function toggleLock() {
       STATE.drawerLocked = !STATE.drawerLocked;
       localStorage.setItem("pm8_drawer_locked", STATE.drawerLocked ? "1" : "0");
       syncLockUI();
-      if (STATE.drawerLocked) {
-        openDrawer(false);
-        showToast("info", "Strip locked open");
-      } else {
-        scheduleAutoHide();
-        showToast("info", "Strip unlocked (auto-hides)");
-      }
+      if (STATE.drawerLocked) { openDrawer(false); showToast("info", "Strip locked open"); }
+      else { scheduleAutoHide(); showToast("info", "Strip unlocked"); }
     }
 
-    // Answer Key Override Modal
     function openKeyModal() {
       clearHideTimer();
-      const q = STATE.activeQ;
-      const pdfAns = STATE.data?.answers?.[q];
-      const curAns = getCorrectAns(q);
-      const isOverridden = Boolean(STATE.answerOverrides[String(q)]);
+      const q = STATE.activeQ, curAns = getCorrectAns(q);
       document.getElementById("keyModalTitle").textContent = `Edit Answer Key — Q.${q}`;
-      document.getElementById("keyModalSub").textContent = isOverridden
-        ? `Custom key: ${(curAns || "?").toUpperCase()} (PDF key was ${(pdfAns || "?").toUpperCase()}). Tap to change:`
-        : `Current PDF key: ${(pdfAns || "?").toUpperCase()}. Tap the right option to override:`;
-      document.querySelectorAll(".key-opt").forEach(btn => {
-        btn.classList.toggle("current", btn.dataset.k === curAns);
-      });
+      document.querySelectorAll(".key-opt").forEach(btn => btn.classList.toggle("current", btn.dataset.k === curAns));
       document.getElementById("keyModal").classList.add("show");
     }
-    function closeKeyModal() {
-      document.getElementById("keyModal").classList.remove("show");
-      scheduleAutoHide();
-    }
+    function closeKeyModal() { document.getElementById("keyModal").classList.remove("show"); scheduleAutoHide(); }
     function setAnswerOverride(opt) {
-      const q = STATE.activeQ;
-      STATE.answerOverrides[String(q)] = opt;
-      saveStore();
-      renderBar();
-      closeKeyModal();
-      showToast("info", `Q.${q} key set to ${opt.toUpperCase()}`);
+      STATE.answerOverrides[String(STATE.activeQ)] = opt; saveStore(); renderBar(); closeKeyModal();
+      showToast("info", `Q.${STATE.activeQ} key set to ${opt.toUpperCase()}`);
     }
     function clearAnswerOverride() {
-      const q = STATE.activeQ;
-      delete STATE.answerOverrides[String(q)];
-      saveStore();
-      renderBar();
-      closeKeyModal();
-      showToast("info", `Q.${q} key reset to PDF`);
+      delete STATE.answerOverrides[String(STATE.activeQ)]; saveStore(); renderBar(); closeKeyModal();
+      showToast("info", `Q.${STATE.activeQ} key reset to PDF`);
     }
 
-    // Update collapsed pill
     function updateQTogglePill() {
-      const btn = document.getElementById("qToggle");
-      const lbl = document.getElementById("qToggleLabel");
-      const q = STATE.activeQ;
-      const pick = STATE.picked[q];
-      const ans = getCorrectAns(q);
-      const star = STATE.starred[q] ? "★" : "";
+      const btn = document.getElementById("qToggle"), lbl = document.getElementById("qToggleLabel");
+      const q = STATE.activeQ, pick = STATE.picked[q], ans = getCorrectAns(q), star = STATE.starred[q] ? "★" : "";
       btn.classList.remove("correct", "wrong");
       if (pick) {
-        if (pick === ans) {
-          btn.classList.add("correct");
-          lbl.textContent = `${star}${q}:${pick.toUpperCase()}`;
-        } else {
-          btn.classList.add("wrong");
-          lbl.textContent = `${star}${q}:${pick.toUpperCase()}→${(ans || "?").toUpperCase()}`;
-        }
-      } else {
-        lbl.textContent = `${star}Q.${q}`;
-      }
+        if (pick === ans) { btn.classList.add("correct"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}`; }
+        else { btn.classList.add("wrong"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}→${(ans || "?").toUpperCase()}`; }
+      } else lbl.textContent = `${star}Q.${q}`;
     }
-
     function getPageLabelForQ(qNum) {
-      const pObj = STATE.data?.pages?.find(p => p.questions.includes(qNum))
-        || STATE.data?.pages?.[STATE.activePageIdx];
+      const pObj = STATE.data?.pages?.find(p => p.questions.includes(qNum)) || STATE.data?.pages?.[STATE.activePageIdx];
       return pObj ? `p.${pObj.page}` : "p.—";
     }
 
-    // Focal-Point Zoom & Pan (origin 0 0, clamped cleanly, no vertical jumps)
+    // Photos-App Style 2D Transform (panX + panY + zoom, zero native scroll fight)
     let zoomRaf = null;
-    let cachedWrapW = 0;
     function scheduleZoomApply() {
       if (zoomRaf) return;
       zoomRaf = requestAnimationFrame(() => {
@@ -901,10 +586,9 @@
           return;
         }
         wrap.classList.add("is-zoomed");
-        const w = cachedWrapW || wrap.offsetWidth;
-        const maxPanX = Math.max(0, w * (STATE.zoom - 1));
+        const maxPanX = Math.max(0, wrap.offsetWidth * (STATE.zoom - 1));
         STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
-        wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, 0, 0) scale(${STATE.zoom.toFixed(3)})`;
+        wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, ${STATE.panY.toFixed(1)}px, 0) scale(${STATE.zoom.toFixed(3)})`;
         pill.textContent = `${STATE.zoom.toFixed(1)}×`;
         pill.classList.add("show");
       });
@@ -913,22 +597,19 @@
       const keepPage = STATE.activePageIdx;
       STATE.zoom = 1;
       STATE.panX = 0;
+      STATE.panY = 0;
       const wrap = document.getElementById("pagesWrap");
-      const pill = document.getElementById("zoomPill");
       wrap.classList.remove("is-zoomed");
       wrap.style.transform = "none";
-      pill.classList.remove("show");
+      document.getElementById("zoomPill").classList.remove("show");
       requestAnimationFrame(() => {
         document.getElementById(`page-${keepPage}`)?.scrollIntoView({ behavior: "auto", block: "start" });
       });
       if (navigator.vibrate) navigator.vibrate(12);
     }
 
-    // Timer helpers
     function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
     }
     function renderTimer() {
       const btn = document.getElementById("timerBtn");
@@ -938,283 +619,157 @@
     function startTimer() {
       if (STATE.timerRunning) return;
       STATE.timerRunning = true;
-      STATE.timerId = setInterval(() => {
-        STATE.elapsedSec++;
-        renderTimer();
-      }, 1000);
+      STATE.timerId = setInterval(() => { STATE.elapsedSec++; renderTimer(); }, 1000);
       renderTimer();
     }
-    function pauseTimer() {
-      STATE.timerRunning = false;
-      clearInterval(STATE.timerId);
-      STATE.timerId = null;
-      renderTimer();
-    }
-    function resetTimer() {
-      pauseTimer();
-      STATE.elapsedSec = 0;
-      renderTimer();
-      showToast("info", "Timer reset");
-    }
+    function pauseTimer() { STATE.timerRunning = false; clearInterval(STATE.timerId); STATE.timerId = null; renderTimer(); }
+    function resetTimer() { pauseTimer(); STATE.elapsedSec = 0; renderTimer(); showToast("info", "Timer reset"); }
 
     let timerTap = 0;
     function setupTimerButton() {
-      const btn = document.getElementById("timerBtn");
-      btn.addEventListener("click", (e) => {
+      document.getElementById("timerBtn").addEventListener("click", (e) => {
         e.stopPropagation();
         const now = Date.now();
-        if (now - timerTap < 300) {
-          resetTimer();
-          timerTap = 0;
-          return;
-        }
+        if (now - timerTap < 300) { resetTimer(); timerTap = 0; return; }
         timerTap = now;
-        if (STATE.timerRunning) pauseTimer();
-        else startTimer();
+        if (STATE.timerRunning) pauseTimer(); else startTimer();
       });
     }
 
     function resetCurrentPage() {
       scheduleAutoHide();
       const pageObj = STATE.data.pages[STATE.activePageIdx];
-      if (!pageObj) return;
-      const hasAny = pageObj.questions.some(q => STATE.picked[q]);
-      if (!hasAny) {
-        showToast("info", `p.${pageObj.page} is already clear`);
-        return;
-      }
-      if (!confirm(`Clear all picked answers on p.${pageObj.page}?`)) return;
+      if (!pageObj || !confirm(`Clear all picked answers on p.${pageObj.page}?`)) return;
       pageObj.questions.forEach(q => delete STATE.picked[q]);
-      saveStore();
-      renderBar();
-      showToast("info", `Cleared p.${pageObj.page}`);
+      saveStore(); renderBar(); showToast("info", `Cleared p.${pageObj.page}`);
     }
-
     function resetWrongOnly() {
       scheduleAutoHide();
       const wrongQs = allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
-      if (!wrongQs.length) {
-        showToast("info", "No wrong answers to clear");
-        return;
-      }
-      if (!confirm(`Clear ${wrongQs.length} wrong answer(s) in this chapter and keep all correct ones?`)) return;
+      if (!wrongQs.length) { showToast("info", "No wrong answers to clear"); return; }
+      if (!confirm(`Clear ${wrongQs.length} wrong answer(s)?`)) return;
       wrongQs.forEach(q => delete STATE.picked[q]);
-      saveStore();
-      renderBar();
-      showToast("info", `Cleared ${wrongQs.length} wrong`);
+      saveStore(); renderBar(); showToast("info", `Cleared ${wrongQs.length} wrong`);
     }
 
-    // Backup / Restore (includes answerOverrides)
     function openBackupModal() {
       clearHideTimer();
-      const payload = JSON.stringify({
-        slug: CH_SLUG,
-        chapter: STATE.data.chapter,
-        picked: STATE.picked,
-        starred: STATE.starred,
-        answerOverrides: STATE.answerOverrides,
-        lastPageIdx: STATE.activePageIdx,
-        savedAt: new Date().toISOString()
+      document.getElementById("backupText").value = JSON.stringify({
+        slug: CH_SLUG, chapter: STATE.data.chapter, picked: STATE.picked,
+        starred: STATE.starred, answerOverrides: STATE.answerOverrides, lastPageIdx: STATE.activePageIdx
       }, null, 2);
-      document.getElementById("backupText").value = payload;
       document.getElementById("backupModal").classList.add("show");
     }
-    function closeBackupModal() {
-      document.getElementById("backupModal").classList.remove("show");
-      scheduleAutoHide();
-    }
+    function closeBackupModal() { document.getElementById("backupModal").classList.remove("show"); scheduleAutoHide(); }
     function downloadBackup() {
-      const text = document.getElementById("backupText").value;
-      const blob = new Blob([text], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${CH_SLUG}_backup.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
+      a.href = URL.createObjectURL(new Blob([document.getElementById("backupText").value], { type: "application/json" }));
+      a.download = `${CH_SLUG}_backup.json`; a.click();
     }
     function importBackup() {
       try {
         const obj = JSON.parse(document.getElementById("backupText").value);
-        if (obj.picked && typeof obj.picked === "object") STATE.picked = obj.picked;
-        if (obj.starred && typeof obj.starred === "object") STATE.starred = obj.starred;
-        if (obj.answerOverrides && typeof obj.answerOverrides === "object") STATE.answerOverrides = obj.answerOverrides;
-        saveStore();
-        renderBar();
-        closeBackupModal();
-        showToast("info", "Progress restored");
-      } catch {
-        alert("Invalid JSON backup.");
-      }
+        if (obj.picked) STATE.picked = obj.picked;
+        if (obj.starred) STATE.starred = obj.starred;
+        if (obj.answerOverrides) STATE.answerOverrides = obj.answerOverrides;
+        saveStore(); renderBar(); closeBackupModal(); showToast("info", "Progress restored");
+      } catch { alert("Invalid JSON backup."); }
     }
 
     function firstUnansweredOrFirst(pageIdx) {
       const qs = STATE.data.pages[pageIdx]?.questions || [];
-      if (!qs.length) return STATE.activeQ;
-      return qs.find(q => !STATE.picked[q]) ?? qs[0];
+      return qs.length ? (qs.find(q => !STATE.picked[q]) ?? qs[0]) : STATE.activeQ;
     }
 
     async function init() {
-      loadStore();
-      syncLockUI();
-      syncSoundBtn();
-      setupTimerButton();
-      loadSoundManifest();
-      const res = await fetch(`./chapters/${CH_SLUG}/data.json`);
-      STATE.data = await res.json();
+      loadStore(); syncLockUI(); syncSoundBtn(); setupTimerButton(); loadSoundManifest();
+      STATE.data = await (await fetch(`./chapters/${CH_SLUG}/data.json`)).json();
       document.title = `${STATE.data.chapter} — OMR`;
-
-      if (STATE.activePageIdx < 0 || STATE.activePageIdx >= STATE.data.pages.length) {
-        STATE.activePageIdx = 0;
-      }
+      if (STATE.activePageIdx < 0 || STATE.activePageIdx >= STATE.data.pages.length) STATE.activePageIdx = 0;
       STATE.activeQ = firstUnansweredOrFirst(STATE.activePageIdx);
-
-      renderPages();
-      renderBar();
-
+      renderPages(); renderBar();
       if (STATE.drawerLocked) openDrawer(false);
-
       if (STATE.activePageIdx > 0) {
-        requestAnimationFrame(() => {
-          document.getElementById(`page-${STATE.activePageIdx}`)?.scrollIntoView({ behavior: "auto", block: "start" });
-        });
+        requestAnimationFrame(() => document.getElementById(`page-${STATE.activePageIdx}`)?.scrollIntoView({ behavior: "auto", block: "start" }));
       }
-
-      setupCenterLineTracker();
-      setupFreezePaneSwipe();
-      setupRadialWheel();
+      setupCenterLineTracker(); setupFreezePaneSwipe(); setupRadialWheel();
     }
 
     function renderPages() {
-      const wrap = document.getElementById("pagesWrap");
-      wrap.innerHTML = STATE.data.pages.map((p, idx) => `
+      document.getElementById("pagesWrap").innerHTML = STATE.data.pages.map((p, idx) => `
         <div class="page-card" id="page-${idx}" data-idx="${idx}">
           <span class="page-label">p.${p.page}</span>
           <img src="./chapters/${CH_SLUG}/${p.image}" alt="Page ${p.page}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
         </div>
       `).join("");
     }
-
     function setFilter(f) {
       STATE.filter = f;
       document.querySelectorAll(".f-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f));
-      renderBar();
-      scheduleAutoHide();
+      renderBar(); scheduleAutoHide();
     }
-
-    function allChapterQs() {
-      return STATE.data.pages.flatMap(p => p.questions);
-    }
-
+    function allChapterQs() { return STATE.data.pages.flatMap(p => p.questions); }
     function visibleQs() {
-      const pageObj = STATE.data.pages[STATE.activePageIdx];
-      if (STATE.filter === "wrong") {
-        return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
-      }
-      if (STATE.filter === "starred") {
-        return allChapterQs().filter(q => STATE.starred[q]);
-      }
-      return pageObj.questions;
+      if (STATE.filter === "wrong") return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
+      if (STATE.filter === "starred") return allChapterQs().filter(q => STATE.starred[q]);
+      return STATE.data.pages[STATE.activePageIdx].questions;
     }
-
     function updateStats() {
-      const pageObj = STATE.data.pages[STATE.activePageIdx];
-      const pQs = pageObj.questions;
+      const pQs = STATE.data.pages[STATE.activePageIdx].questions;
       const done = pQs.filter(q => STATE.picked[q]).length;
       const right = pQs.filter(q => STATE.picked[q] && STATE.picked[q] === getCorrectAns(q)).length;
-      const pill = document.getElementById("statPill");
-      if (done === 0) pill.textContent = `0/${pQs.length}`;
-      else pill.textContent = `${done}/${pQs.length} • ${Math.round((right / done) * 100)}%`;
-
+      document.getElementById("statPill").textContent = done ? `${done}/${pQs.length} • ${Math.round((right / done) * 100)}%` : `0/${pQs.length}`;
       const allQs = allChapterQs();
-      const chDone = allQs.filter(q => STATE.picked[q]).length;
-      document.getElementById("chProg").textContent = `${chDone}/${allQs.length}`;
+      document.getElementById("chProg").textContent = `${allQs.filter(q => STATE.picked[q]).length}/${allQs.length}`;
     }
-
     function updateActiveHighlight() {
-      document.querySelectorAll("#bubbleStrip .bubble").forEach(el => {
-        const qNum = parseInt(el.dataset.q, 10);
-        el.classList.toggle("active", qNum === STATE.activeQ);
-      });
+      document.querySelectorAll("#bubbleStrip .bubble").forEach(el => el.classList.toggle("active", parseInt(el.dataset.q, 10) === STATE.activeQ));
       document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • ${getPageLabelForQ(STATE.activeQ)}`;
       updateQTogglePill();
     }
-
     function renderBar() {
-      const pageObj = STATE.data.pages[STATE.activePageIdx];
-      document.getElementById("pageBadge").textContent = `p.${pageObj.page}`;
-      updateStats();
-      updateQTogglePill();
-
+      document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[STATE.activePageIdx].page}`;
+      updateStats(); updateQTogglePill();
       const qs = visibleQs();
-      const strip = document.getElementById("bubbleStrip");
-      strip.innerHTML = qs.length ? qs.map(q => {
-        const pick = STATE.picked[q];
-        const ans = getCorrectAns(q);
-        let cls = "bubble";
-        let label = `${q}`;
+      document.getElementById("bubbleStrip").innerHTML = qs.length ? qs.map(q => {
+        const pick = STATE.picked[q], ans = getCorrectAns(q);
+        let cls = "bubble", label = `${q}`;
         if (q === STATE.activeQ) cls += " active";
         if (STATE.starred[q]) cls += " starred";
         if (pick) {
-          if (pick === ans) {
-            cls += " correct";
-            label = `${q}:${pick.toUpperCase()}`;
-          } else {
-            cls += " wrong";
-            label = `${q}:${pick.toUpperCase()}→${(ans || '?').toUpperCase()}`;
-          }
+          if (pick === ans) { cls += " correct"; label = `${q}:${pick.toUpperCase()}`; }
+          else { cls += " wrong"; label = `${q}:${pick.toUpperCase()}→${(ans || '?').toUpperCase()}`; }
         }
         return `<div class="${cls}" data-q="${q}">${label}</div>`;
       }).join("") : `<span style="font-size:11.5px;color:var(--muted);padding:4px">No items in this filter</span>`;
-
       document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • ${getPageLabelForQ(STATE.activeQ)}`;
     }
-
     function toggleStar(qNum) {
-      if (STATE.starred[qNum]) delete STATE.starred[qNum];
-      else STATE.starred[qNum] = true;
+      if (STATE.starred[qNum]) delete STATE.starred[qNum]; else STATE.starred[qNum] = true;
       if (navigator.vibrate) navigator.vibrate(25);
-      saveStore();
-      renderBar();
+      saveStore(); renderBar();
     }
-
     let scrollDebounce = null;
     function scrollToQuestionPage(qNum, immediate = false) {
       if (STATE.filter === "all") return;
+      clearTimeout(scrollDebounce);
       const run = () => {
         const idx = STATE.data.pages.findIndex(p => p.questions.includes(qNum));
-        if (idx >= 0) {
-          document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (idx >= 0) document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
       };
-      clearTimeout(scrollDebounce);
-      if (immediate) run();
-      else scrollDebounce = setTimeout(run, 180);
+      if (immediate) run(); else scrollDebounce = setTimeout(run, 180);
     }
-
     function jumpNextUnanswered() {
-      const pageQs = STATE.data.pages[STATE.activePageIdx]?.questions || [];
-      const nextOnPage = pageQs.find(q => !STATE.picked[q]);
-      if (nextOnPage) {
-        STATE.activeQ = nextOnPage;
-        updateActiveHighlight();
-        return;
-      }
-      const all = allChapterQs();
-      const next = all.find(q => !STATE.picked[q]);
+      const nextOnPage = (STATE.data.pages[STATE.activePageIdx]?.questions || []).find(q => !STATE.picked[q]);
+      if (nextOnPage) { STATE.activeQ = nextOnPage; updateActiveHighlight(); return; }
+      const next = allChapterQs().find(q => !STATE.picked[q]);
       if (next) {
         STATE.activeQ = next;
         const idx = STATE.data.pages.findIndex(p => p.questions.includes(next));
-        if (idx >= 0) {
-          STATE.activePageIdx = idx;
-          saveStore();
-          document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (idx >= 0) { STATE.activePageIdx = idx; saveStore(); document.getElementById(`page-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
         renderBar();
-      } else {
-        showToast("ok", "Chapter complete!");
-      }
+      } else showToast("ok", "Chapter complete!");
     }
-
     function stepRow(direction) {
       const els = Array.from(document.querySelectorAll("#bubbleStrip .bubble"));
       if (!els.length) return false;
@@ -1226,182 +781,83 @@
         row.items.push(parseInt(el.dataset.q, 10));
       });
       rows.sort((a, b) => a.top - b.top);
-      if (rows.length < 2) return false;
-
       let rIdx = rows.findIndex(r => r.items.includes(STATE.activeQ));
-      if (rIdx < 0) return false;
-      const cIdx = rows[rIdx].items.indexOf(STATE.activeQ);
-
-      const nextR = rIdx + direction;
-      if (nextR < 0 || nextR >= rows.length) return false;
-
-      const targetRow = rows[nextR].items;
-      const clampedC = Math.min(cIdx, targetRow.length - 1);
-      STATE.activeQ = targetRow[clampedC];
+      if (rIdx < 0 || rIdx + direction < 0 || rIdx + direction >= rows.length) return false;
+      const targetRow = rows[rIdx + direction].items;
+      STATE.activeQ = targetRow[Math.min(rows[rIdx].items.indexOf(STATE.activeQ), targetRow.length - 1)];
       return true;
     }
 
     function setupFreezePaneSwipe() {
-      const drawer = document.getElementById("drawer");
-      const topBar = document.getElementById("topBar");
-      let active = false;
-      let scrubbing = false;
-      let lpTimer = null;
-      let wasLP = false;
-      let touchedBubbleQ = null;
-      let lastTapQ = null;
-      let lastTapTime = 0;
-      let startX = 0, startY = 0;
-      let lastX = 0, lastY = 0;
-      let accumX = 0, accumY = 0;
-      const STEP_X = 16;
-      const STEP_Y = 26;
+      const drawer = document.getElementById("drawer"), topBar = document.getElementById("topBar");
+      let active = false, scrubbing = false, lpTimer = null, wasLP = false, touchedBubbleQ = null;
+      let startX = 0, startY = 0, lastX = 0, lastY = 0, accumX = 0, accumY = 0;
 
       drawer.addEventListener("touchstart", (e) => {
         clearHideTimer();
-        if (e.target.closest("button") || e.target.closest("a")) return;
-        if (e.touches.length !== 1) return;
-
+        if (e.target.closest("button") || e.target.closest("a") || e.touches.length !== 1) return;
         const t = e.touches[0];
-        active = true;
-        scrubbing = false;
-        wasLP = false;
-        startX = lastX = t.clientX;
-        startY = lastY = t.clientY;
-        accumX = 0;
-        accumY = 0;
-
+        active = true; scrubbing = false; wasLP = false;
+        startX = lastX = t.clientX; startY = lastY = t.clientY; accumX = 0; accumY = 0;
         const b = e.target.closest(".bubble");
         touchedBubbleQ = b ? parseInt(b.dataset.q, 10) : null;
-
-        if (touchedBubbleQ !== null) {
-          lpTimer = setTimeout(() => {
-            if (!scrubbing) {
-              wasLP = true;
-              toggleStar(touchedBubbleQ);
-            }
-          }, 420);
-        }
+        if (touchedBubbleQ !== null) lpTimer = setTimeout(() => { if (!scrubbing) { wasLP = true; toggleStar(touchedBubbleQ); } }, 420);
       }, { passive: true });
 
       window.addEventListener("touchmove", (e) => {
         if (!active || e.touches.length !== 1) return;
-        clearHideTimer();
         const t = e.touches[0];
-        const totalDist = Math.hypot(t.clientX - startX, t.clientY - startY);
-
-        if (!scrubbing && totalDist > 8) {
-          scrubbing = true;
-          clearTimeout(lpTimer);
-          topBar.classList.add("scrub-active");
+        if (!scrubbing && Math.hypot(t.clientX - startX, t.clientY - startY) > 8) {
+          scrubbing = true; clearTimeout(lpTimer); topBar.classList.add("scrub-active");
         }
         if (!scrubbing) return;
-
         e.preventDefault();
-        const dx = t.clientX - lastX;
-        const dy = t.clientY - lastY;
-        lastX = t.clientX;
-        lastY = t.clientY;
-        accumX += dx;
-        accumY += dy;
-
-        const qs = visibleQs();
-        if (!qs.length) return;
-        let idx = qs.indexOf(STATE.activeQ);
-        if (idx < 0) idx = 0;
-
-        let changed = false;
-        while (accumX >= STEP_X) {
-          accumX -= STEP_X;
-          if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
-        }
-        while (accumX <= -STEP_X) {
-          accumX += STEP_X;
-          if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; }
-        }
-        while (accumY >= STEP_Y) {
-          accumY -= STEP_Y;
-          if (stepRow(1)) changed = true;
-        }
-        while (accumY <= -STEP_Y) {
-          accumY += STEP_Y;
-          if (stepRow(-1)) changed = true;
-        }
-
-        if (changed) {
-          if (navigator.vibrate) navigator.vibrate(8);
-          updateActiveHighlight();
-          scrollToQuestionPage(STATE.activeQ, false);
-        }
+        accumX += t.clientX - lastX; accumY += t.clientY - lastY;
+        lastX = t.clientX; lastY = t.clientY;
+        const qs = visibleQs(); if (!qs.length) return;
+        let idx = Math.max(0, qs.indexOf(STATE.activeQ)), changed = false;
+        while (accumX >= 16) { accumX -= 16; if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; } }
+        while (accumX <= -16) { accumX += 16; if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; } }
+        while (accumY >= 26) { accumY -= 26; if (stepRow(1)) changed = true; }
+        while (accumY <= -26) { accumY += 26; if (stepRow(-1)) changed = true; }
+        if (changed) { if (navigator.vibrate) navigator.vibrate(8); updateActiveHighlight(); scrollToQuestionPage(STATE.activeQ, false); }
       }, { passive: false });
 
       window.addEventListener("touchend", () => {
         if (!active) return;
-        clearTimeout(lpTimer);
-        topBar.classList.remove("scrub-active");
+        clearTimeout(lpTimer); topBar.classList.remove("scrub-active");
         if (!scrubbing && !wasLP && touchedBubbleQ !== null) {
-          const now = Date.now();
-          if (lastTapQ === touchedBubbleQ && now - lastTapTime < 300 && STATE.picked[touchedBubbleQ]) {
-            delete STATE.picked[touchedBubbleQ];
-            saveStore();
-            renderBar();
-            showToast("info", `Cleared Q.${touchedBubbleQ}`);
-            lastTapQ = null;
-          } else {
-            STATE.activeQ = touchedBubbleQ;
-            scrollToQuestionPage(touchedBubbleQ, true);
-            updateActiveHighlight();
-            lastTapQ = touchedBubbleQ;
-            lastTapTime = now;
-          }
+          STATE.activeQ = touchedBubbleQ; scrollToQuestionPage(touchedBubbleQ, true); updateActiveHighlight();
         }
-        active = false;
-        scrubbing = false;
-        touchedBubbleQ = null;
-        scheduleAutoHide();
-      });
-
-      window.addEventListener("touchcancel", () => {
-        clearTimeout(lpTimer);
-        topBar.classList.remove("scrub-active");
-        active = false;
-        scrubbing = false;
-        touchedBubbleQ = null;
-        scheduleAutoHide();
+        active = false; scrubbing = false; touchedBubbleQ = null; scheduleAutoHide();
       });
     }
 
     function setupCenterLineTracker() {
       let ticking = false;
       window.addEventListener("scroll", () => {
-        if (STATE.drawerOpen && !STATE.drawerLocked) {
-          closeDrawer();
-        }
+        if (STATE.zoom > 1.02) return;
+        if (STATE.drawerOpen && !STATE.drawerLocked) closeDrawer();
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
           const midY = window.innerHeight / 2;
-          const cards = document.querySelectorAll(".page-card");
-          let bestIdx = STATE.activePageIdx;
-          for (const card of cards) {
+          for (const card of document.querySelectorAll(".page-card")) {
             const r = card.getBoundingClientRect();
             if (r.top <= midY && r.bottom >= midY) {
-              bestIdx = parseInt(card.dataset.idx, 10);
-              break;
-            }
-          }
-          if (bestIdx !== STATE.activePageIdx) {
-            STATE.activePageIdx = bestIdx;
-            saveStore();
-            if (STATE.filter === "all") {
-              const newPageQs = STATE.data.pages[bestIdx].questions;
-              if (newPageQs.length && !newPageQs.includes(STATE.activeQ)) {
-                STATE.activeQ = firstUnansweredOrFirst(bestIdx);
+              const bestIdx = parseInt(card.dataset.idx, 10);
+              if (bestIdx !== STATE.activePageIdx) {
+                STATE.activePageIdx = bestIdx; saveStore();
+                if (STATE.filter === "all") {
+                  const nq = STATE.data.pages[bestIdx].questions;
+                  if (nq.length && !nq.includes(STATE.activeQ)) STATE.activeQ = firstUnansweredOrFirst(bestIdx);
+                  renderBar();
+                } else {
+                  document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[bestIdx].page}`;
+                  updateStats();
+                }
               }
-              renderBar();
-            } else {
-              document.getElementById("pageBadge").textContent = `p.${STATE.data.pages[bestIdx].page}`;
-              updateStats();
+              break;
             }
           }
           ticking = false;
@@ -1412,45 +868,16 @@
     let toastTimer = null;
     function showToast(type, text) {
       const toast = document.getElementById("resultToast");
-      const topBar = document.getElementById("topBar");
-      toast.style.top = `${topBar.getBoundingClientRect().bottom + 10}px`;
-      toast.textContent = text;
-      toast.className = "result-toast " + type;
-      void toast.offsetWidth;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 1150);
+      toast.style.top = `${document.getElementById("topBar").getBoundingClientRect().bottom + 10}px`;
+      toast.textContent = text; toast.className = "result-toast " + type;
+      void toast.offsetWidth; toast.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 1150);
     }
-
     function triggerEdgeFlash(isCorrect) {
       const el = document.getElementById("edgeFlash");
-      el.classList.remove("ok", "bad");
-      void el.offsetWidth;
+      el.classList.remove("ok", "bad"); void el.offsetWidth;
       el.classList.add(isCorrect ? "ok" : "bad");
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
-    }
-
-    function getDropTarget(x, y) {
-      const lockBtn = document.getElementById("lockBtn");
-      const lr = lockBtn.getBoundingClientRect();
-      const lPad = 26;
-      if (x >= lr.left - lPad && x <= lr.right + lPad && y >= lr.top - lPad && y <= lr.bottom + lPad) {
-        return { type: "lock", el: lockBtn };
-      }
-      const fBtns = document.querySelectorAll(".f-btn");
-      for (const btn of fBtns) {
-        const r = btn.getBoundingClientRect();
-        const pad = 12;
-        if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
-          return { type: "filter", value: btn.dataset.f, el: btn };
-        }
-      }
-      return null;
-    }
-
-    function clearDropHover() {
-      document.getElementById("lockBtn").classList.remove("drop-hover");
-      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("drop-hover"));
     }
 
     function setupRadialWheel() {
@@ -1463,130 +890,68 @@
       const wCenter = document.getElementById("w-center");
       const scrubHud = document.getElementById("scrubHud");
 
-      let timer = null;
-      let wheelOpen = false;
-      let handoffScrub = false;
-      let activeDropTarget = null;
-      let locking = false;
-      let startX = 0, startY = 0;
-      let lastX = 0, lastY = 0;
-      let accumX = 0, accumY = 0;
-      let currentChoice = null;
-      let movedDuringTouch = false;
+      let timer = null, wheelOpen = false, locking = false;
+      let startX = 0, startY = 0, currentChoice = null, movedDuringTouch = false;
+      let dthArmed = false, dthActive = false, dthLastY = 0, dthAccumY = 0;
 
-      let dthArmed = false;
-      let dthActive = false;
-      let dthLastY = 0;
-      let dthAccumY = 0;
-      const DTH_STEP_Y = 26;
+      // True Photos-App 2D pinch + pan
+      let pinching = false, pinchStartDist = 0, pinchStartZoom = 1;
+      let pinchMidX = 0, pinchMidY = 0, pinchOriginX = 0, pinchOriginY = 0;
+      let panActive = false, panStartX = 0, panStartY = 0, panBaseX = 0, panBaseY = 0;
+      let lastEdgeTapTime = 0, lastEdgeSide = null, lastZoomTapTime = 0;
 
-      let pinching = false;
-      let pinchStartDist = 0;
-      let pinchStartZoom = 1;
-      let pinchContentX = 0;
-      let panActive = false;
-      let panStartX = 0;
-      let panBaseX = 0;
-
-      let lastEdgeTapTime = 0;
-      let lastEdgeSide = null;
-      let lastZoomTapTime = 0;
-
-      const STEP_X = 16;
-      const STEP_Y = 26;
-
-      const BEAM_DEG = {
-        a: -67.5, b: -22.5, c: 22.5, d: 67.5, star: -135, move: 135
-      };
-
+      const BEAM_DEG = { a: -67.5, b: -22.5, c: 22.5, d: 67.5, star: -135, move: 135 };
       function setLit(choice) {
         currentChoice = choice;
-        ["a", "b", "c", "d"].forEach(k => {
-          document.getElementById(`w-${k}`).classList.toggle("lit", k === choice);
-        });
+        ["a", "b", "c", "d"].forEach(k => document.getElementById(`w-${k}`).classList.toggle("lit", k === choice));
         document.getElementById("w-star").classList.toggle("lit-star", choice === "star");
         document.getElementById("w-move").classList.toggle("lit-move", choice === "move");
-
-        beam.className = "wheel-beam";
-        wCenter.className = "w-center";
-        if (!choice) {
-          wCenter.textContent = `Q.${STATE.activeQ}`;
-          return;
-        }
-        if (choice === "star") {
-          beam.classList.add("wide", "show");
-          beam.style.transform = `rotate(${BEAM_DEG.star}deg)`;
-          wCenter.classList.add("preview-star");
-          wCenter.textContent = "★";
-        } else if (choice === "move") {
-          beam.classList.add("wide-blue", "show");
-          beam.style.transform = `rotate(${BEAM_DEG.move}deg)`;
-          wCenter.classList.add("preview-move");
-          wCenter.textContent = "⇄";
-        } else {
-          beam.classList.add("show");
-          beam.style.transform = `rotate(${BEAM_DEG[choice]}deg)`;
-          wCenter.classList.add("preview-ans");
-          wCenter.textContent = choice.toUpperCase();
-        }
+        beam.className = "wheel-beam"; wCenter.className = "w-center";
+        if (!choice) { wCenter.textContent = `Q.${STATE.activeQ}`; return; }
+        if (choice === "star") { beam.classList.add("wide", "show"); beam.style.transform = `rotate(${BEAM_DEG.star}deg)`; wCenter.textContent = "★"; }
+        else if (choice === "move") { beam.classList.add("wide-blue", "show"); beam.style.transform = `rotate(${BEAM_DEG.move}deg)`; wCenter.textContent = "⇄"; }
+        else { beam.classList.add("show"); beam.style.transform = `rotate(${BEAM_DEG[choice]}deg)`; wCenter.textContent = choice.toUpperCase(); }
       }
 
       wrap.addEventListener("touchstart", (e) => {
         if (locking) return;
         if (e.touches.length === 2) {
-          clearTimeout(timer);
-          wheelOpen = false;
-          handoffScrub = false;
-          dthArmed = false;
-          dthActive = false;
-          overlay.classList.remove("show");
-          scrubHud.classList.remove("show");
-          topBar.classList.remove("scrub-active");
-          clearDropHover();
-          pinching = true;
-          STATE.lastPinchEnd = Date.now();
-          cachedWrapW = wrap.offsetWidth;
+          clearTimeout(timer); wheelOpen = false; dthArmed = false; dthActive = false;
+          overlay.classList.remove("show"); scrubHud.classList.remove("show");
+          pinching = true; panActive = false; STATE.lastPinchEnd = Date.now();
 
+          const rect = wrap.getBoundingClientRect();
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           pinchStartZoom = STATE.zoom;
-          const midX = (t0.clientX + t1.clientX) / 2;
-          // Exact horizontal content coordinate under the pinch midpoint
-          pinchContentX = (midX - STATE.panX) / STATE.zoom;
+          pinchMidX = (t0.clientX + t1.clientX) / 2;
+          pinchMidY = (t0.clientY + t1.clientY) / 2;
+          // Exact coordinate on the scaled element directly beneath your two fingers
+          pinchOriginX = (pinchMidX - rect.left) / STATE.zoom;
+          pinchOriginY = (pinchMidY - rect.top) / STATE.zoom;
           return;
         }
-        if (Date.now() - STATE.lastPinchEnd < 220) return;
+        if (Date.now() - STATE.lastPinchEnd < 200) return;
 
         const t = e.touches[0];
-        startX = lastX = t.clientX;
-        startY = lastY = t.clientY;
-        panStartX = t.clientX;
-        panBaseX = STATE.panX;
-        cachedWrapW = wrap.offsetWidth;
-        panActive = STATE.zoom > 1.05;
+        startX = t.clientX; startY = t.clientY;
+        panStartX = t.clientX; panStartY = t.clientY;
+        panBaseX = STATE.panX; panBaseY = STATE.panY;
+        panActive = STATE.zoom > 1.02;
         movedDuringTouch = false;
-        handoffScrub = false;
-        activeDropTarget = null;
-        accumX = 0;
-        accumY = 0;
 
         const w = window.innerWidth;
         const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
         const now = Date.now();
-        dthArmed = Boolean(STATE.zoom <= 1.05 && side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
-        dthActive = false;
-        dthLastY = t.clientY;
-        dthAccumY = 0;
+        dthArmed = Boolean(STATE.zoom <= 1.02 && side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
+        dthActive = false; dthLastY = t.clientY; dthAccumY = 0;
 
-        if (dthArmed) return;
+        if (dthArmed || panActive) return;
 
         timer = setTimeout(() => {
-          if (movedDuringTouch || pinching || dthActive || Date.now() - STATE.lastPinchEnd < 220) return;
-          wheelOpen = true;
-          wheel.classList.remove("shake");
-          burst.className = "wheel-burst";
-          setLit(null);
-          overlay.classList.add("show");
+          if (movedDuringTouch || pinching || dthActive) return;
+          wheelOpen = true; wheel.classList.remove("shake"); burst.className = "wheel-burst";
+          setLit(null); overlay.classList.add("show");
           if (navigator.vibrate) navigator.vibrate(20);
         }, 260);
       }, { passive: true });
@@ -1597,270 +962,114 @@
           e.preventDefault();
           const t0 = e.touches[0], t1 = e.touches[1];
           const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-          if (pinchStartDist < 40 || Math.abs(dist - pinchStartDist) < 10) return;
-
-          const rawRatio = dist / pinchStartDist;
-          const smoothRatio = 1 + (rawRatio - 1) * 0.72;
-          const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
-
-          // Keep the horizontal area between your fingers anchored (zoom right side -> stays on right side)
+          if (pinchStartDist < 30) return;
+          const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * (dist / pinchStartDist)));
           const newMidX = (t0.clientX + t1.clientX) / 2;
+          const newMidY = (t0.clientY + t1.clientY) / 2;
+
+          // Keep the exact point under your two fingers locked in place in both X and Y
+          const dZoom = nextZoom - STATE.zoom;
+          STATE.panX += (newMidX - pinchMidX) - pinchOriginX * dZoom;
+          STATE.panY += (newMidY - pinchMidY) - pinchOriginY * dZoom;
           STATE.zoom = nextZoom;
-          STATE.panX = newMidX - pinchContentX * nextZoom;
+          pinchMidX = newMidX; pinchMidY = newMidY;
           scheduleZoomApply();
           return;
         }
 
         const t = e.touches[0];
 
+        // Smooth 2D panning when zoomed in (like Photos app!)
+        if (panActive && STATE.zoom > 1.02) {
+          e.preventDefault();
+          const dx = t.clientX - panStartX;
+          const dy = t.clientY - panStartY;
+          if (Math.hypot(dx, dy) > 6) movedDuringTouch = true;
+          STATE.panX = panBaseX + dx;
+          STATE.panY = panBaseY + dy;
+          scheduleZoomApply();
+          return;
+        }
+
         if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) {
-          dthActive = true;
-          dthLastY = t.clientY;
-          dthAccumY = 0;
-          movedDuringTouch = true;
-          clearTimeout(timer);
-          topBar.classList.add("scrub-active");
-          openDrawer(false);
+          dthActive = true; dthLastY = t.clientY; dthAccumY = 0; movedDuringTouch = true;
+          clearTimeout(timer); topBar.classList.add("scrub-active"); openDrawer(false);
           const sp = document.getElementById("dthSpark");
-          sp.classList.remove("pop");
-          void sp.offsetWidth;
-          sp.classList.add("pop");
+          sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop");
           scrubHud.textContent = `Q.${STATE.activeQ}`;
-          scrubHud.style.left = `${t.clientX}px`;
-          scrubHud.style.top = `${t.clientY}px`;
+          scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
           scrubHud.classList.add("show");
           if (navigator.vibrate) navigator.vibrate(15);
         }
-
         if (dthActive) {
           e.preventDefault();
-          const dy = t.clientY - dthLastY;
-          dthLastY = t.clientY;
-          dthAccumY += dy;
-
+          dthAccumY += t.clientY - dthLastY; dthLastY = t.clientY;
           const qs = visibleQs();
           if (qs.length) {
-            let idx = qs.indexOf(STATE.activeQ);
-            if (idx < 0) idx = 0;
-            let changed = false;
-
-            while (dthAccumY >= DTH_STEP_Y) {
-              dthAccumY -= DTH_STEP_Y;
-              if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
-            }
-            while (dthAccumY <= -DTH_STEP_Y) {
-              dthAccumY += DTH_STEP_Y;
-              if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; }
-            }
-
-            if (changed) {
-              if (navigator.vibrate) navigator.vibrate(8);
-              updateActiveHighlight();
-              scrollToQuestionPage(STATE.activeQ, false);
-            }
+            let idx = Math.max(0, qs.indexOf(STATE.activeQ)), changed = false;
+            while (dthAccumY >= 26) { dthAccumY -= 26; if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; } }
+            while (dthAccumY <= -26) { dthAccumY += 26; if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; } }
+            if (changed) { if (navigator.vibrate) navigator.vibrate(8); updateActiveHighlight(); scrollToQuestionPage(STATE.activeQ, false); }
           }
-
           scrubHud.textContent = `Q.${STATE.activeQ}`;
-          scrubHud.style.left = `${t.clientX}px`;
-          scrubHud.style.top = `${t.clientY}px`;
+          scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
           return;
         }
 
-        if (handoffScrub) {
-          e.preventDefault();
-
-          clearDropHover();
-          activeDropTarget = getDropTarget(t.clientX, t.clientY);
-          if (activeDropTarget) {
-            activeDropTarget.el.classList.add("drop-hover");
-            if (activeDropTarget.type === "lock") {
-              scrubHud.textContent = STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip";
-            } else {
-              const label = activeDropTarget.value === "starred"
-                ? "★ Starred"
-                : activeDropTarget.value.charAt(0).toUpperCase() + activeDropTarget.value.slice(1);
-              scrubHud.textContent = `Filter: ${label}`;
-            }
-            scrubHud.style.left = `${t.clientX}px`;
-            scrubHud.style.top = `${t.clientY}px`;
-            return;
-          }
-
-          const dx = t.clientX - lastX;
-          const dy = t.clientY - lastY;
-          lastX = t.clientX;
-          lastY = t.clientY;
-          accumX += dx;
-          accumY += dy;
-
-          const qs = visibleQs();
-          if (qs.length) {
-            let idx = qs.indexOf(STATE.activeQ);
-            if (idx < 0) idx = 0;
-            let changed = false;
-
-            while (accumX >= STEP_X) {
-              accumX -= STEP_X;
-              if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
-            }
-            while (accumX <= -STEP_X) {
-              accumX += STEP_X;
-              if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; }
-            }
-            while (accumY >= STEP_Y) {
-              accumY -= STEP_Y;
-              if (stepRow(1)) changed = true;
-            }
-            while (accumY <= -STEP_Y) {
-              accumY += STEP_Y;
-              if (stepRow(-1)) changed = true;
-            }
-
-            if (changed) {
-              if (navigator.vibrate) navigator.vibrate(8);
-              updateActiveHighlight();
-              scrollToQuestionPage(STATE.activeQ, false);
-            }
-          }
-
-          scrubHud.textContent = `Q.${STATE.activeQ}`;
-          scrubHud.style.left = `${t.clientX}px`;
-          scrubHud.style.top = `${t.clientY}px`;
-          return;
-        }
-
-        const dx = t.clientX - startX;
-        const dy = t.clientY - startY;
-
+        const dx = t.clientX - startX, dy = t.clientY - startY;
         if (!wheelOpen) {
-          if (Math.hypot(dx, dy) > 10) {
-            movedDuringTouch = true;
-            clearTimeout(timer);
-          }
-          if (panActive && STATE.zoom > 1.05 && Math.abs(dx) > Math.abs(dy) * 0.85) {
-            STATE.panX = panBaseX + (t.clientX - panStartX);
-            scheduleZoomApply();
-          }
+          if (Math.hypot(dx, dy) > 10) { movedDuringTouch = true; clearTimeout(timer); }
           return;
         }
-
         e.preventDefault();
-        const dist = Math.hypot(dx, dy);
-        if (dist < 26) {
-          setLit(null);
-          return;
-        }
-
+        if (Math.hypot(dx, dy) < 26) { setLit(null); return; }
         if (dy < 0) {
           const ang = Math.atan2(dy, dx);
           if (ang < -Math.PI * 0.75) setLit("a");
           else if (ang < -Math.PI * 0.5) setLit("b");
           else if (ang < -Math.PI * 0.25) setLit("c");
           else setLit("d");
-        } else {
-          if (dx < 0) {
-            setLit("star");
-          } else {
-            setLit("move");
-            if (dist > 58) {
-              wheelOpen = false;
-              overlay.classList.remove("show");
-              handoffScrub = true;
-              lastX = t.clientX;
-              lastY = t.clientY;
-              accumX = 0;
-              accumY = 0;
-              topBar.classList.add("scrub-active");
-              openDrawer(false);
-              scrubHud.textContent = `Q.${STATE.activeQ}`;
-              scrubHud.style.left = `${t.clientX}px`;
-              scrubHud.style.top = `${t.clientY}px`;
-              scrubHud.classList.add("show");
-              if (navigator.vibrate) navigator.vibrate([15, 25]);
-            }
-          }
-        }
+        } else setLit(dx < 0 ? "star" : "move");
       }, { passive: false });
 
       wrap.addEventListener("touchend", (e) => {
         if (pinching && e.touches.length < 2) {
-          pinching = false;
-          STATE.lastPinchEnd = Date.now();
+          pinching = false; STATE.lastPinchEnd = Date.now();
           if (STATE.zoom < 1.05) resetZoom();
           return;
         }
-        clearTimeout(timer);
-        panActive = false;
-
+        clearTimeout(timer); panActive = false;
         if (dthActive) {
-          dthActive = false;
-          dthArmed = false;
-          scrubHud.classList.remove("show");
-          topBar.classList.remove("scrub-active");
-          lastEdgeTapTime = 0;
-          lastEdgeSide = null;
+          dthActive = false; dthArmed = false;
+          scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
           if (!STATE.drawerLocked) closeDrawer();
           return;
         }
         dthArmed = false;
 
-        if (handoffScrub) {
-          handoffScrub = false;
-          scrubHud.classList.remove("show");
-          topBar.classList.remove("scrub-active");
-          const dropped = activeDropTarget;
-          activeDropTarget = null;
-          clearDropHover();
-          if (dropped) {
-            if (dropped.type === "lock") {
-              toggleLock();
-              return;
-            }
-            if (dropped.type === "filter") {
-              setFilter(dropped.value);
-              openDrawer(true);
-              return;
-            }
-          }
-          if (!STATE.drawerLocked) closeDrawer();
-          return;
-        }
-
         if (!wheelOpen) {
           if (!movedDuringTouch) {
             const now = Date.now();
-            // Double-tap anywhere while zoomed in -> reset zoom & stay on current page
-            if (STATE.zoom > 1.05) {
-              if (now - lastZoomTapTime < 300) {
-                resetZoom();
-                lastZoomTapTime = 0;
-              } else {
-                lastZoomTapTime = now;
-              }
+            if (STATE.zoom > 1.02) {
+              if (now - lastZoomTapTime < 300) { resetZoom(); lastZoomTapTime = 0; }
+              else lastZoomTapTime = now;
               return;
             }
-
             const w = window.innerWidth;
             const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
             if (side) {
               if (lastEdgeSide === side && now - lastEdgeTapTime < 280) {
                 const qs = visibleQs();
                 if (qs.length) {
-                  let idx = qs.indexOf(STATE.activeQ);
-                  if (idx < 0) idx = 0;
+                  let idx = Math.max(0, qs.indexOf(STATE.activeQ));
                   if (side === "left" && idx > 0) idx--;
                   else if (side === "right" && idx < qs.length - 1) idx++;
                   STATE.activeQ = qs[idx];
                   if (navigator.vibrate) navigator.vibrate(10);
-                  updateActiveHighlight();
-                  scrollToQuestionPage(STATE.activeQ, true);
+                  updateActiveHighlight(); scrollToQuestionPage(STATE.activeQ, true);
                 }
-                lastEdgeTapTime = 0;
-                lastEdgeSide = null;
-              } else {
-                lastEdgeTapTime = now;
-                lastEdgeSide = side;
-              }
+                lastEdgeTapTime = 0; lastEdgeSide = null;
+              } else { lastEdgeTapTime = now; lastEdgeSide = side; }
             }
           }
           return;
@@ -1868,73 +1077,27 @@
 
         if (locking) return;
         wheelOpen = false;
-
-        if (!currentChoice) {
-          overlay.classList.remove("show");
-          return;
-        }
-
-        if (currentChoice === "star") {
-          const qNum = STATE.activeQ;
-          const isNowStarred = !STATE.starred[qNum];
-          toggleStar(qNum);
-          showToast("info", isNowStarred ? `Q.${qNum} ★ Starred` : `Q.${qNum} Unstarred`);
-          overlay.classList.remove("show");
-          return;
-        }
-
-        if (currentChoice === "move") {
-          overlay.classList.remove("show");
-          return;
-        }
+        if (!currentChoice) { overlay.classList.remove("show"); return; }
+        if (currentChoice === "star") { toggleStar(STATE.activeQ); showToast("info", `Q.${STATE.activeQ} updated`); overlay.classList.remove("show"); return; }
+        if (currentChoice === "move") { overlay.classList.remove("show"); return; }
 
         if (!STATE.timerRunning && STATE.elapsedSec === 0) startTimer();
-
-        const qNum = STATE.activeQ;
-        const ans = getCorrectAns(qNum);
-        const isCorrect = currentChoice === ans;
-        STATE.picked[qNum] = currentChoice;
-        saveStore();
-
-        locking = true;
-        playTone(isCorrect);
-        triggerEdgeFlash(isCorrect);
-        burst.className = "wheel-burst";
-        void burst.offsetWidth;
-        burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
-
-        if (isCorrect) {
-          showToast("ok", `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`);
-          if (navigator.vibrate) navigator.vibrate([18, 35, 18]);
-        } else {
-          showToast("bad", `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`);
-          wheel.classList.add("shake");
-          if (navigator.vibrate) navigator.vibrate(65);
-        }
-
-        const all = allChapterQs();
-        const curIdx = all.indexOf(qNum);
+        const qNum = STATE.activeQ, ans = getCorrectAns(qNum), isCorrect = currentChoice === ans;
+        STATE.picked[qNum] = currentChoice; saveStore();
+        locking = true; playTone(isCorrect); triggerEdgeFlash(isCorrect);
+        burst.className = "wheel-burst"; void burst.offsetWidth; burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
+        if (isCorrect) { showToast("ok", `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`); if (navigator.vibrate) navigator.vibrate([18, 35, 18]); }
+        else { showToast("bad", `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`); wheel.classList.add("shake"); if (navigator.vibrate) navigator.vibrate(65); }
+        const all = allChapterQs(), curIdx = all.indexOf(qNum);
         if (curIdx >= 0 && curIdx < all.length - 1) STATE.activeQ = all[curIdx + 1];
         renderBar();
-
-        setTimeout(() => {
-          overlay.classList.remove("show");
-          locking = false;
-        }, 320);
+        setTimeout(() => { overlay.classList.remove("show"); locking = false; }, 320);
       });
 
       wrap.addEventListener("touchcancel", () => {
-        clearTimeout(timer);
-        pinching = false;
-        panActive = false;
-        wheelOpen = false;
-        handoffScrub = false;
-        dthArmed = false;
-        dthActive = false;
-        overlay.classList.remove("show");
-        scrubHud.classList.remove("show");
-        topBar.classList.remove("scrub-active");
-        clearDropHover();
+        clearTimeout(timer); pinching = false; panActive = false; wheelOpen = false;
+        dthArmed = false; dthActive = false; overlay.classList.remove("show");
+        scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
         if (!STATE.drawerLocked) closeDrawer();
       });
     }
