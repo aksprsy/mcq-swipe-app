@@ -796,25 +796,32 @@
       return pObj ? `p.${pObj.page}` : "p.—";
     }
 
-    // PDF-Only Pinch Zoom & Horizontal Pan (only applies transform when zoomed!)
-    function applyZoomTransform() {
-      const wrap = document.getElementById("pagesWrap");
-      const pill = document.getElementById("zoomPill");
-      if (STATE.zoom <= 1.02) {
-        wrap.style.transform = "none";
-        pill.classList.remove("show");
-        return;
-      }
-      const maxPanX = Math.max(0, wrap.offsetWidth * (STATE.zoom - 1));
-      STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
-      wrap.style.transform = `translate3d(${STATE.panX}px, 0, 0) scale(${STATE.zoom})`;
-      pill.textContent = `${STATE.zoom.toFixed(1)}×`;
-      pill.classList.add("show");
+    // Cached + rAF-throttled PDF-Only Zoom & Pan
+    let zoomRaf = null;
+    let cachedWrapW = 0;
+    function scheduleZoomApply() {
+      if (zoomRaf) return;
+      zoomRaf = requestAnimationFrame(() => {
+        zoomRaf = null;
+        const wrap = document.getElementById("pagesWrap");
+        const pill = document.getElementById("zoomPill");
+        if (STATE.zoom <= 1.02) {
+          wrap.style.transform = "none";
+          pill.classList.remove("show");
+          return;
+        }
+        const w = cachedWrapW || wrap.offsetWidth;
+        const maxPanX = Math.max(0, w * (STATE.zoom - 1));
+        STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
+        wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, 0, 0) scale(${STATE.zoom.toFixed(3)})`;
+        pill.textContent = `${STATE.zoom.toFixed(1)}×`;
+        pill.classList.add("show");
+      });
     }
     function resetZoom() {
       STATE.zoom = 1;
       STATE.panX = 0;
-      applyZoomTransform();
+      scheduleZoomApply();
     }
 
     // Web Audio API chimes
@@ -1404,10 +1411,16 @@
       let dthAccumY = 0;
       const DTH_STEP_Y = 26;
 
-      // Custom pinch-zoom state (strictly on #pagesWrap)
+      // Focal-point pinch-zoom state (strictly on #pagesWrap)
       let pinching = false;
       let pinchStartDist = 0;
       let pinchStartZoom = 1;
+      let pinchStartPanX = 0;
+      let pinchMidX = 0;
+      let pinchMidY = 0;
+      let pinchContentX = 0;
+      let pinchContentY = 0;
+      let pinchStartScrollY = 0;
       let panActive = false;
       let panStartX = 0;
       let panBaseX = 0;
@@ -1468,9 +1481,18 @@
           clearDropHover();
           pinching = true;
           STATE.lastPinchEnd = Date.now();
+          cachedWrapW = wrap.offsetWidth;
+
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           pinchStartZoom = STATE.zoom;
+          pinchStartPanX = STATE.panX;
+          pinchStartScrollY = window.scrollY;
+          pinchMidX = (t0.clientX + t1.clientX) / 2;
+          pinchMidY = (t0.clientY + t1.clientY) / 2;
+          // Exact content coordinate under the pinch midpoint
+          pinchContentX = (pinchMidX - STATE.panX) / STATE.zoom;
+          pinchContentY = (pinchMidY + window.scrollY - 46) / STATE.zoom;
           return;
         }
         if (Date.now() - STATE.lastPinchEnd < 220) return;
@@ -1480,6 +1502,7 @@
         startY = lastY = t.clientY;
         panStartX = t.clientX;
         panBaseX = STATE.panX;
+        cachedWrapW = wrap.offsetWidth;
         panActive = STATE.zoom > 1.05;
         movedDuringTouch = false;
         handoffScrub = false;
@@ -1515,11 +1538,23 @@
           e.preventDefault();
           const t0 = e.touches[0], t1 = e.touches[1];
           const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-          if (pinchStartDist < 40 || Math.abs(dist - pinchStartDist) < 12) return;
+          if (pinchStartDist < 40 || Math.abs(dist - pinchStartDist) < 10) return;
+
           const rawRatio = dist / pinchStartDist;
-          const smoothRatio = 1 + (rawRatio - 1) * 0.65;
-          STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
-          applyZoomTransform();
+          const smoothRatio = 1 + (rawRatio - 1) * 0.75;
+          const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
+
+          // Keep the exact question between your fingers anchored in place
+          const newMidX = (t0.clientX + t1.clientX) / 2;
+          const newMidY = (t0.clientY + t1.clientY) / 2;
+          STATE.zoom = nextZoom;
+          STATE.panX = newMidX - pinchContentX * nextZoom;
+          scheduleZoomApply();
+
+          const targetScrollY = Math.max(0, pinchContentY * nextZoom + 46 - newMidY);
+          if (Math.abs(targetScrollY - window.scrollY) > 2) {
+            window.scrollTo({ top: targetScrollY, behavior: "auto" });
+          }
           return;
         }
 
@@ -1653,7 +1688,7 @@
           }
           if (panActive && STATE.zoom > 1.05 && Math.abs(dx) > Math.abs(dy)) {
             STATE.panX = panBaseX + (t.clientX - panStartX);
-            applyZoomTransform();
+            scheduleZoomApply();
           }
           return;
         }
