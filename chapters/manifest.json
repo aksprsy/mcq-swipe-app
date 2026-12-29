@@ -1,0 +1,191 @@
+[
+  {
+    "slug": "01_number_system",
+    "title": "Number System",
+    "pages": 10,
+    "questions": 286,
+    "answers": 287
+  },
+  {
+    "slug": "02_hcf_lcm",
+    "title": "HCF and LCM",
+    "pages": 4,
+    "questions": 104,
+    "answers": 104
+  },
+  {
+    "slug": "03_simplification",
+    "title": "Simplification",
+    "pages": 6,
+    "questions": 185,
+    "answers": 185
+  },
+  {
+    "slug": "04_trigonometry",
+    "title": "Trigonometry",
+    "pages": 18,
+    "questions": 558,
+    "answers": 557
+  },
+  {
+    "slug": "05_height_distance",
+    "title": "Height and Distance",
+    "pages": 4,
+    "questions": 60,
+    "answers": 60
+  },
+  {
+    "slug": "06_mensuration",
+    "title": "Mensuration",
+    "pages": 29,
+    "questions": 715,
+    "answers": 715
+  },
+  {
+    "slug": "07_geometry",
+    "title": "Geometry",
+    "pages": 24,
+    "questions": 635,
+    "answers": 635
+  },
+  {
+    "slug": "08_algebra",
+    "title": "Algebra",
+    "pages": 18,
+    "questions": 601,
+    "answers": 602
+  },
+  {
+    "slug": "09_ratio_proportion",
+    "title": "Ratio and Proportion",
+    "pages": 11,
+    "questions": 281,
+    "answers": 283
+  },
+  {
+    "slug": "10_partnership",
+    "title": "Partnership",
+    "pages": 5,
+    "questions": 80,
+    "answers": 80
+  },
+  {
+    "slug": "11_mixture_alligation",
+    "title": "Mixture and Alligation",
+    "pages": 7,
+    "questions": 138,
+    "answers": 88
+  },
+  {
+    "slug": "12_work_time",
+    "title": "Work and Time",
+    "pages": 14,
+    "questions": 300,
+    "answers": 299
+  },
+  {
+    "slug": "13_pipe_cistern",
+    "title": "Pipe and Cistern",
+    "pages": 4,
+    "questions": 69,
+    "answers": 70
+  },
+  {
+    "slug": "14_time_speed_distance",
+    "title": "Time, Speed and Distance",
+    "pages": 17,
+    "questions": 360,
+    "answers": 360
+  },
+  {
+    "slug": "15_linear_circular_race",
+    "title": "Linear/Circular Race",
+    "pages": 4,
+    "questions": 66,
+    "answers": 67
+  },
+  {
+    "slug": "16_boat_stream",
+    "title": "Boat and Stream",
+    "pages": 4,
+    "questions": 76,
+    "answers": 77
+  },
+  {
+    "slug": "17_percentage",
+    "title": "Percentage",
+    "pages": 21,
+    "questions": 460,
+    "answers": 387
+  },
+  {
+    "slug": "18_profit_loss",
+    "title": "Profit and Loss",
+    "pages": 16,
+    "questions": 353,
+    "answers": 388
+  },
+  {
+    "slug": "19_discount",
+    "title": "Discount",
+    "pages": 8,
+    "questions": 170,
+    "answers": 261
+  },
+  {
+    "slug": "20_simple_interest",
+    "title": "Simple Interest",
+    "pages": 12,
+    "questions": 226,
+    "answers": 190
+  },
+  {
+    "slug": "21_compound_interest",
+    "title": "Compound Interest",
+    "pages": 6,
+    "questions": 129,
+    "answers": 162
+  },
+  {
+    "slug": "22_installment",
+    "title": "Installment",
+    "pages": 2,
+    "questions": 37,
+    "answers": 40
+  },
+  {
+    "slug": "23_average",
+    "title": "Average",
+    "pages": 14,
+    "questions": 328,
+    "answers": 328
+  },
+  {
+    "slug": "24_data_interpretation",
+    "title": "Data Interpretation",
+    "pages": 5,
+    "questions": 43,
+    "answers": 43
+  },
+  {
+    "slug": "25_mean_median_mode",
+    "title": "Mean, Median & Mode",
+    "pages": 4,
+    "questions": 54,
+    "answers": 55
+  },
+  {
+    "slug": "26_coordinate_geometry",
+    "title": "Coordinate Geometry",
+    "pages": 4,
+    "questions": 90,
+    "answers": 91
+  },
+  {
+    "slug": "27_probability",
+    "title": "Probability",
+    "pages": 4,
+    "questions": 62,
+    "answers": 62
+  }
+]
