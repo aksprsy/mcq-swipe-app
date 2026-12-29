@@ -1,7 +1,7 @@
 {
   "slug": "12_work_time",
   "chapter": "Work and Time",
-  "totalQuestions": 300,
+  "totalQuestions": 299,
   "pages": [
     {
       "page": 347,
@@ -383,7 +383,6 @@
       "page": 360,
       "image": "page_360.webp",
       "questions": [
-        298,
         299
       ]
     }

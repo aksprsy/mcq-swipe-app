@@ -1,7 +1,7 @@
 {
   "slug": "08_algebra",
   "chapter": "Algebra",
-  "totalQuestions": 601,
+  "totalQuestions": 600,
   "pages": [
     {
       "page": 254,
@@ -674,7 +674,6 @@
       "page": 271,
       "image": "page_271.webp",
       "questions": [
-        491,
         566,
         567,
         568,

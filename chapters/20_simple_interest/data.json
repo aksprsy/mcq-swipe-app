@@ -1,7 +1,7 @@
 {
   "slug": "20_simple_interest",
   "chapter": "Simple Interest",
-  "totalQuestions": 226,
+  "totalQuestions": 190,
   "pages": [
     {
       "page": 542,
@@ -245,60 +245,6 @@
         188,
         189,
         190
-      ]
-    },
-    {
-      "page": 560,
-      "image": "page_560.webp",
-      "questions": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "page": 565,
-      "image": "page_565.webp",
-      "questions": [
-        104,
-        105,
-        106,
-        107,
-        108,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115,
-        116,
-        117,
-        118,
-        119,
-        120,
-        121,
-        122,
-        123,
-        124,
-        125,
-        126,
-        127,
-        128,
-        129,
-        130,
-        131
-      ]
-    },
-    {
-      "page": 576,
-      "image": "page_576.webp",
-      "questions": [
-        1,
-        2,
-        3
       ]
     }
   ],

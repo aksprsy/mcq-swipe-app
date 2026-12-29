@@ -23,8 +23,8 @@
   {
     "slug": "04_trigonometry",
     "title": "Trigonometry",
-    "pages": 18,
-    "questions": 558,
+    "pages": 17,
+    "questions": 556,
     "answers": 557
   },
   {
@@ -52,7 +52,7 @@
     "slug": "08_algebra",
     "title": "Algebra",
     "pages": 18,
-    "questions": 601,
+    "questions": 600,
     "answers": 602
   },
   {
@@ -72,15 +72,15 @@
   {
     "slug": "11_mixture_alligation",
     "title": "Mixture and Alligation",
-    "pages": 7,
-    "questions": 138,
+    "pages": 5,
+    "questions": 87,
     "answers": 88
   },
   {
     "slug": "12_work_time",
     "title": "Work and Time",
     "pages": 14,
-    "questions": 300,
+    "questions": 299,
     "answers": 299
   },
   {
@@ -114,15 +114,15 @@
   {
     "slug": "17_percentage",
     "title": "Percentage",
-    "pages": 21,
-    "questions": 460,
+    "pages": 17,
+    "questions": 363,
     "answers": 387
   },
   {
     "slug": "18_profit_loss",
     "title": "Profit and Loss",
-    "pages": 16,
-    "questions": 353,
+    "pages": 14,
+    "questions": 310,
     "answers": 388
   },
   {
@@ -135,8 +135,8 @@
   {
     "slug": "20_simple_interest",
     "title": "Simple Interest",
-    "pages": 12,
-    "questions": 226,
+    "pages": 9,
+    "questions": 190,
     "answers": 190
   },
   {

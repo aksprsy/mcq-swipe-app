@@ -1,7 +1,7 @@
 {
   "slug": "04_trigonometry",
   "chapter": "Trigonometry",
-  "totalQuestions": 558,
+  "totalQuestions": 556,
   "pages": [
     {
       "page": 60,
@@ -602,7 +602,6 @@
       "page": 75,
       "image": "page_075.webp",
       "questions": [
-        2,
         507,
         508,
         509,
@@ -660,13 +659,6 @@
         555,
         556,
         557
-      ]
-    },
-    {
-      "page": 104,
-      "image": "page_104.webp",
-      "questions": [
-        2
       ]
     }
   ],
