@@ -555,6 +555,7 @@
         </div>
         <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
           <span id="chProg" class="ch-prog">0/0</span>
+          <button id="soundModeBtn" class="tool-btn" onclick="cycleSoundMode()" title="Sound mode: Meme / Classic / Mute">🎭</button>
           <button class="tool-btn edit-key" onclick="openKeyModal()" title="Edit master answer key">✎ Key</button>
           <button class="tool-btn warn" onclick="resetWrongOnly()" title="Clear only wrong answers">↻ Wrong</button>
           <button class="tool-btn" onclick="resetCurrentPage()" title="Reset page">↺</button>
@@ -650,6 +651,91 @@
       zoom: 1,
       panX: 0
     };
+
+    // Custom Meme SFX + Classic Beep + Mute
+    const SOUND_MANIFEST = { right: [], wrong: [] };
+    let currentAudio = null;
+
+    function getSoundMode() {
+      const m = localStorage.getItem("pm8_sound_mode");
+      if (m === "meme" || m === "classic" || m === "mute") return m;
+      return localStorage.getItem("pm8_sound") === "0" ? "mute" : "meme";
+    }
+    function syncSoundBtn() {
+      const mode = getSoundMode();
+      const btn = document.getElementById("soundModeBtn");
+      if (!btn) return;
+      btn.textContent = mode === "meme" ? "🎭" : mode === "classic" ? "🔊" : "🔇";
+    }
+    function cycleSoundMode() {
+      const order = ["meme", "classic", "mute"];
+      const cur = getSoundMode();
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      localStorage.setItem("pm8_sound_mode", next);
+      localStorage.setItem("pm8_sound", next === "mute" ? "0" : "1");
+      syncSoundBtn();
+      showToast("info", next === "meme" ? "Sound: Meme SFX" : next === "classic" ? "Sound: Classic Beeps" : "Sound: Muted");
+      scheduleAutoHide();
+    }
+    async function loadSoundManifest() {
+      try {
+        const res = await fetch("./sounds/manifest.json");
+        if (!res.ok) return;
+        const m = await res.json();
+        if (Array.isArray(m.right)) SOUND_MANIFEST.right = m.right;
+        if (Array.isArray(m.wrong)) SOUND_MANIFEST.wrong = m.wrong;
+      } catch {}
+    }
+
+    let audioCtx = null;
+    function playClassicBeep(isCorrect) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.22);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.18);
+        }
+      } catch {}
+    }
+
+    function playTone(isCorrect) {
+      const mode = getSoundMode();
+      if (mode === "mute") return;
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
+        currentAudio = null;
+      }
+      if (mode === "meme") {
+        const list = isCorrect ? SOUND_MANIFEST.right : SOUND_MANIFEST.wrong;
+        if (list.length) {
+          const file = list[Math.floor(Math.random() * list.length)];
+          const folder = isCorrect ? "right" : "wrong";
+          const audio = new Audio(`./sounds/${folder}/${encodeURIComponent(file)}`);
+          currentAudio = audio;
+          audio.play().catch(() => playClassicBeep(isCorrect));
+          return;
+        }
+      }
+      playClassicBeep(isCorrect);
+    }
 
     function getCorrectAns(qNum) {
       return STATE.answerOverrides[String(qNum)] || STATE.data?.answers?.[qNum];
@@ -768,7 +854,7 @@
       showToast("info", `Q.${q} key reset to PDF`);
     }
 
-    // Update collapsed pill to show both picked AND correct answer when wrong
+    // Update collapsed pill
     function updateQTogglePill() {
       const btn = document.getElementById("qToggle");
       const lbl = document.getElementById("qToggleLabel");
@@ -822,37 +908,6 @@
       STATE.zoom = 1;
       STATE.panX = 0;
       scheduleZoomApply();
-    }
-
-    // Web Audio API chimes
-    let audioCtx = null;
-    function playTone(isCorrect) {
-      if (localStorage.getItem("pm8_sound") === "0") return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (isCorrect) {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(660, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.09);
-          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.22);
-        } else {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-          osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.14);
-          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.18);
-        }
-      } catch {}
     }
 
     // Timer helpers
@@ -987,7 +1042,9 @@
     async function init() {
       loadStore();
       syncLockUI();
+      syncSoundBtn();
       setupTimerButton();
+      loadSoundManifest();
       const res = await fetch(`./chapters/${CH_SLUG}/data.json`);
       STATE.data = await res.json();
       document.title = `${STATE.data.chapter} — OMR`;
@@ -1359,7 +1416,6 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Generous hitbox check for drop targets during Move-Q drag
     function getDropTarget(x, y) {
       const lockBtn = document.getElementById("lockBtn");
       const lr = lockBtn.getBoundingClientRect();
@@ -1404,23 +1460,17 @@
       let currentChoice = null;
       let movedDuringTouch = false;
 
-      // Double-tap & hold vertical precision scrubber (both left & right sides)
       let dthArmed = false;
       let dthActive = false;
       let dthLastY = 0;
       let dthAccumY = 0;
       const DTH_STEP_Y = 26;
 
-      // Focal-point pinch-zoom state (strictly on #pagesWrap)
       let pinching = false;
       let pinchStartDist = 0;
       let pinchStartZoom = 1;
-      let pinchStartPanX = 0;
-      let pinchMidX = 0;
-      let pinchMidY = 0;
       let pinchContentX = 0;
       let pinchContentY = 0;
-      let pinchStartScrollY = 0;
       let panActive = false;
       let panStartX = 0;
       let panBaseX = 0;
@@ -1486,13 +1536,10 @@
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           pinchStartZoom = STATE.zoom;
-          pinchStartPanX = STATE.panX;
-          pinchStartScrollY = window.scrollY;
-          pinchMidX = (t0.clientX + t1.clientX) / 2;
-          pinchMidY = (t0.clientY + t1.clientY) / 2;
-          // Exact content coordinate under the pinch midpoint
-          pinchContentX = (pinchMidX - STATE.panX) / STATE.zoom;
-          pinchContentY = (pinchMidY + window.scrollY - 46) / STATE.zoom;
+          const midX = (t0.clientX + t1.clientX) / 2;
+          const midY = (t0.clientY + t1.clientY) / 2;
+          pinchContentX = (midX - STATE.panX) / STATE.zoom;
+          pinchContentY = (midY + window.scrollY - 46) / STATE.zoom;
           return;
         }
         if (Date.now() - STATE.lastPinchEnd < 220) return;
@@ -1510,7 +1557,6 @@
         accumX = 0;
         accumY = 0;
 
-        // Check if this is the 2nd tap of a double-tap on left or right edge
         const w = window.innerWidth;
         const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
         const now = Date.now();
@@ -1544,7 +1590,6 @@
           const smoothRatio = 1 + (rawRatio - 1) * 0.75;
           const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
 
-          // Keep the exact question between your fingers anchored in place
           const newMidX = (t0.clientX + t1.clientX) / 2;
           const newMidY = (t0.clientY + t1.clientY) / 2;
           STATE.zoom = nextZoom;
@@ -1560,7 +1605,6 @@
 
         const t = e.touches[0];
 
-        // Double-tap & hold vertical precision scrub (Down = +1, Up = -1)
         if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) {
           dthActive = true;
           dthLastY = t.clientY;
@@ -1677,7 +1721,6 @@
           return;
         }
 
-        // Track swipe RELATIVE to initial touch point (startX, startY)
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
 
