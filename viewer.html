@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pinnacle Maths 8th Ed — Full-Page OMR</title>
   <script>
     (function() {
@@ -43,9 +43,11 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
     }
 
-    /* Ultra-thin Sticky Top Bar */
+    /* Ultra-thin Sticky Top Bar (always fixed 1:1 size) */
     .top-bar {
       position: sticky; top: 0; z-index: 110;
       background: var(--topbar-bg);
@@ -87,7 +89,7 @@
     }
     [data-theme="light"] .timer-btn.running { color: #14532d; }
 
-    /* Center Active-Q Expand Toggle Pill (compact so 27:C→A fits cleanly) */
+    /* Center Active-Q Expand Toggle Pill */
     .q-toggle {
       font-size: 12px; font-weight: 800;
       color: #fff;
@@ -124,6 +126,7 @@
       border-radius: 7px; padding: 3px 7px; cursor: pointer;
       text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
     .tool-btn.warn {
       font-size: 11px; font-weight: 700; color: #fecaca;
@@ -132,13 +135,27 @@
       padding: 3px 7px;
     }
     [data-theme="light"] .tool-btn.warn { color: #991b1b; }
+    .tool-btn.edit-key {
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      padding: 3px 7px;
+    }
     .lock-btn.locked {
       background: rgba(56, 189, 248, 0.2);
       border-color: var(--accent);
       color: var(--accent);
     }
+    /* Highlight when radial-wheel Move-Q drag hovers over Lock */
+    .lock-btn.drop-hover {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: #e0f2fe;
+      color: #fff;
+      transform: scale(1.22);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.95);
+    }
 
-    /* Floating Expandable Drawer (overlays PDF without shifting page) */
+    /* Floating Expandable Drawer */
     .drawer {
       position: absolute;
       left: 0; right: 0; top: 100%;
@@ -223,7 +240,7 @@
       box-shadow: 0 0 12px rgba(239, 68, 68, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
-    /* Result toast centered right below the top bar */
+    /* Result toast */
     .result-toast {
       position: fixed;
       left: 50%; top: 56px;
@@ -267,10 +284,16 @@
     }
     .scrub-hud.show { display: block; }
 
-    /* Continuous Vertical Page Stack */
+    /* Zoomable Page Stack Container (only this zooms!) */
+    .zoom-viewport {
+      width: 100%;
+      overflow-x: hidden;
+    }
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
       padding: 8px 4px 90px;
+      transform-origin: 0 0;
+      will-change: transform;
       user-select: none; -webkit-touch-callout: none;
     }
     .page-card {
@@ -301,7 +324,19 @@
       cursor: pointer; user-select: none;
     }
 
-    /* Stronger full-screen boundary flash on correct / wrong answer */
+    /* Reset Zoom badge (only appears when zoomed in > 1.05x) */
+    .zoom-pill {
+      position: fixed; bottom: 14px; right: 12px;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: var(--accent); font-size: 11px; font-weight: 800;
+      padding: 6px 10px; border-radius: 999px;
+      display: none; cursor: pointer;
+    }
+    .zoom-pill.show { display: block; }
+
+    /* Stronger full-screen boundary flash */
     .edge-flash {
       position: fixed; inset: 0; z-index: 950;
       pointer-events: none; opacity: 0;
@@ -318,17 +353,19 @@
       box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
     }
 
-    /* ===== Tactical Emote Wheel v2 ===== */
+    /* ===== Fixed-Position Tactical Emote Wheel v2 ===== */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 6, 23, 0.12);
+      background: rgba(2, 6, 23, 0.14);
       pointer-events: none;
       opacity: 0; visibility: hidden;
       transition: opacity 0.13s ease, visibility 0.13s ease;
     }
     .wheel-overlay.show { opacity: 1; visibility: visible; }
     .wheel {
-      position: fixed; width: 268px; height: 268px;
+      position: fixed;
+      left: 50%; top: 56%;
+      width: 268px; height: 268px;
       transform: translate(-50%, -50%) scale(0.72);
       pointer-events: none;
       transition: transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
@@ -341,7 +378,7 @@
     }
     .wheel-ring {
       position: absolute; inset: 16px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 23, 42, 0.16) 34%, rgba(15, 23, 42, 0.68) 100%);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.16) 34%, rgba(15, 23, 42, 0.72) 100%);
       border: 1.5px solid rgba(148, 163, 184, 0.5);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(56, 189, 248, 0.16);
       overflow: hidden;
@@ -422,7 +459,7 @@
     .w-center.preview-star { border-color: #fef3c7; color: #fbbf24; font-size: 19px; transform: translate(-50%, -50%) scale(1.08); }
     .w-center.preview-move { border-color: #e0f2fe; color: #38bdf8; font-size: 16px; transform: translate(-50%, -50%) scale(1.08); }
 
-    /* Backup / Restore Modal */
+    /* Modals (Backup & Answer Key Override) */
     .modal-bg {
       position: fixed; inset: 0; z-index: 1200;
       background: rgba(2, 6, 23, 0.72);
@@ -436,11 +473,27 @@
       display: flex; flex-direction: column; gap: 10px;
     }
     .modal-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .modal-sub { font-size: 11.5px; color: var(--muted); }
     .modal textarea {
       width: 100%; height: 110px; background: var(--bg); color: var(--text);
       border: 1px solid var(--border); border-radius: 8px;
       padding: 8px; font-size: 11px; font-family: monospace; resize: none;
     }
+    .key-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .key-opt {
+      padding: 12px 0; border-radius: 9px;
+      background: var(--bg); border: 2px solid var(--border);
+      color: var(--text); font-size: 16px; font-weight: 800;
+      cursor: pointer; text-align: center;
+    }
+    .key-opt.current {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: #bbf7d0;
+    }
+    [data-theme="light"] .key-opt.current { color: #14532d; }
     .modal-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
     .m-btn {
       font-size: 11.5px; font-weight: 700; color: var(--text);
@@ -477,8 +530,9 @@
           <button class="f-btn" data-f="wrong" onclick="setFilter('wrong')">Wrong</button>
           <button class="f-btn" data-f="starred" onclick="setFilter('starred')">★</button>
         </div>
-        <div style="display:flex; align-items:center; gap:5px;">
+        <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
           <span id="chProg" class="ch-prog">0/0</span>
+          <button class="tool-btn edit-key" onclick="openKeyModal()" title="Edit master answer key">✎ Key</button>
           <button class="tool-btn warn" onclick="resetWrongOnly()" title="Clear only wrong answers">↻ Wrong</button>
           <button class="tool-btn" onclick="resetCurrentPage()" title="Reset page">↺</button>
           <button class="tool-btn" onclick="openBackupModal()" title="Backup / Restore">💾</button>
@@ -491,12 +545,16 @@
   <div id="resultToast" class="result-toast"></div>
   <div id="scrubHud" class="scrub-hud">Q.1</div>
 
-  <div id="pagesWrap" class="pages-wrap"></div>
+  <div class="zoom-viewport">
+    <div id="pagesWrap" class="pages-wrap"></div>
+  </div>
 
   <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1</div>
+  <div id="zoomPill" class="zoom-pill" onclick="resetZoom()">1.0×</div>
 
   <div id="edgeFlash" class="edge-flash"></div>
 
+  <!-- Fixed-position radial wheel -->
   <div id="wheelOverlay" class="wheel-overlay">
     <div id="wheel" class="wheel">
       <div class="wheel-ticks"></div>
@@ -511,6 +569,24 @@
       <div id="w-star" class="w-opt action w-star">★ Star</div>
       <div id="w-move" class="w-opt action w-move">⇄ Move Q</div>
       <div id="w-center" class="w-center">Q.1</div>
+    </div>
+  </div>
+
+  <!-- Edit Answer Key Modal -->
+  <div id="keyModal" class="modal-bg" onclick="if(event.target===this) closeKeyModal()">
+    <div class="modal">
+      <div id="keyModalTitle" class="modal-title">Edit Answer Key — Q.1</div>
+      <div id="keyModalSub" class="modal-sub">Tap the correct option to override the master answer key:</div>
+      <div class="key-grid">
+        <button class="key-opt" data-k="a" onclick="setAnswerOverride('a')">A</button>
+        <button class="key-opt" data-k="b" onclick="setAnswerOverride('b')">B</button>
+        <button class="key-opt" data-k="c" onclick="setAnswerOverride('c')">C</button>
+        <button class="key-opt" data-k="d" onclick="setAnswerOverride('d')">D</button>
+      </div>
+      <div class="modal-actions">
+        <button class="m-btn" onclick="clearAnswerOverride()">Reset to PDF Key</button>
+        <button class="m-btn primary" onclick="closeKeyModal()">Close</button>
+      </div>
     </div>
   </div>
 
@@ -539,20 +615,28 @@
       filter: "all",
       picked: {},
       starred: {},
+      answerOverrides: {},
       drawerOpen: false,
       drawerLocked: false,
       drawerHideTimer: null,
       elapsedSec: 0,
       timerRunning: false,
       timerId: null,
-      lastPinchEnd: 0
+      lastPinchEnd: 0,
+      zoom: 1,
+      panX: 0
     };
+
+    function getCorrectAns(qNum) {
+      return STATE.answerOverrides[String(qNum)] || STATE.data?.answers?.[qNum];
+    }
 
     function loadStore() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
         STATE.picked = s.picked || {};
         STATE.starred = s.starred || {};
+        STATE.answerOverrides = s.answerOverrides || {};
         if (typeof s.lastPageIdx === "number") STATE.activePageIdx = s.lastPageIdx;
       } catch {}
       STATE.drawerLocked = localStorage.getItem("pm8_drawer_locked") === "1";
@@ -561,6 +645,7 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         picked: STATE.picked,
         starred: STATE.starred,
+        answerOverrides: STATE.answerOverrides,
         lastPageIdx: STATE.activePageIdx
       }));
     }
@@ -622,13 +707,50 @@
       }
     }
 
+    // Answer Key Override Modal
+    function openKeyModal() {
+      clearHideTimer();
+      const q = STATE.activeQ;
+      const pdfAns = STATE.data?.answers?.[q];
+      const curAns = getCorrectAns(q);
+      const isOverridden = Boolean(STATE.answerOverrides[String(q)]);
+      document.getElementById("keyModalTitle").textContent = `Edit Answer Key — Q.${q}`;
+      document.getElementById("keyModalSub").textContent = isOverridden
+        ? `Custom key: ${(curAns || "?").toUpperCase()} (PDF key was ${(pdfAns || "?").toUpperCase()}). Tap to change:`
+        : `Current PDF key: ${(pdfAns || "?").toUpperCase()}. Tap the right option to override:`;
+      document.querySelectorAll(".key-opt").forEach(btn => {
+        btn.classList.toggle("current", btn.dataset.k === curAns);
+      });
+      document.getElementById("keyModal").classList.add("show");
+    }
+    function closeKeyModal() {
+      document.getElementById("keyModal").classList.remove("show");
+      scheduleAutoHide();
+    }
+    function setAnswerOverride(opt) {
+      const q = STATE.activeQ;
+      STATE.answerOverrides[String(q)] = opt;
+      saveStore();
+      renderBar();
+      closeKeyModal();
+      showToast("info", `Q.${q} key set to ${opt.toUpperCase()}`);
+    }
+    function clearAnswerOverride() {
+      const q = STATE.activeQ;
+      delete STATE.answerOverrides[String(q)];
+      saveStore();
+      renderBar();
+      closeKeyModal();
+      showToast("info", `Q.${q} key reset to PDF`);
+    }
+
     // Update collapsed pill to show both picked AND correct answer when wrong
     function updateQTogglePill() {
       const btn = document.getElementById("qToggle");
       const lbl = document.getElementById("qToggleLabel");
       const q = STATE.activeQ;
       const pick = STATE.picked[q];
-      const ans = STATE.data?.answers?.[q];
+      const ans = getCorrectAns(q);
       const star = STATE.starred[q] ? "★" : "";
       btn.classList.remove("correct", "wrong");
       if (pick) {
@@ -644,11 +766,30 @@
       }
     }
 
-    // Find the actual PDF page number for a given question number
     function getPageLabelForQ(qNum) {
       const pObj = STATE.data?.pages?.find(p => p.questions.includes(qNum))
         || STATE.data?.pages?.[STATE.activePageIdx];
       return pObj ? `p.${pObj.page}` : "p.—";
+    }
+
+    // PDF-Only Pinch Zoom & Horizontal Pan
+    function applyZoomTransform() {
+      const wrap = document.getElementById("pagesWrap");
+      const pill = document.getElementById("zoomPill");
+      const maxPanX = Math.max(0, wrap.offsetWidth * (STATE.zoom - 1));
+      STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
+      wrap.style.transform = `translate3d(${STATE.panX}px, 0, 0) scale(${STATE.zoom})`;
+      if (STATE.zoom > 1.05) {
+        pill.textContent = `${STATE.zoom.toFixed(1)}×`;
+        pill.classList.add("show");
+      } else {
+        pill.classList.remove("show");
+      }
+    }
+    function resetZoom() {
+      STATE.zoom = 1;
+      STATE.panX = 0;
+      applyZoomTransform();
     }
 
     // Web Audio API chimes
@@ -750,7 +891,7 @@
 
     function resetWrongOnly() {
       scheduleAutoHide();
-      const wrongQs = allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== STATE.data.answers[q]);
+      const wrongQs = allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
       if (!wrongQs.length) {
         showToast("info", "No wrong answers to clear");
         return;
@@ -762,7 +903,7 @@
       showToast("info", `Cleared ${wrongQs.length} wrong`);
     }
 
-    // Backup / Restore
+    // Backup / Restore (includes answerOverrides)
     function openBackupModal() {
       clearHideTimer();
       const payload = JSON.stringify({
@@ -770,6 +911,7 @@
         chapter: STATE.data.chapter,
         picked: STATE.picked,
         starred: STATE.starred,
+        answerOverrides: STATE.answerOverrides,
         lastPageIdx: STATE.activePageIdx,
         savedAt: new Date().toISOString()
       }, null, 2);
@@ -794,6 +936,7 @@
         const obj = JSON.parse(document.getElementById("backupText").value);
         if (obj.picked && typeof obj.picked === "object") STATE.picked = obj.picked;
         if (obj.starred && typeof obj.starred === "object") STATE.starred = obj.starred;
+        if (obj.answerOverrides && typeof obj.answerOverrides === "object") STATE.answerOverrides = obj.answerOverrides;
         saveStore();
         renderBar();
         closeBackupModal();
@@ -862,7 +1005,7 @@
     function visibleQs() {
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       if (STATE.filter === "wrong") {
-        return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== STATE.data.answers[q]);
+        return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
       }
       if (STATE.filter === "starred") {
         return allChapterQs().filter(q => STATE.starred[q]);
@@ -874,7 +1017,7 @@
       const pageObj = STATE.data.pages[STATE.activePageIdx];
       const pQs = pageObj.questions;
       const done = pQs.filter(q => STATE.picked[q]).length;
-      const right = pQs.filter(q => STATE.picked[q] && STATE.picked[q] === STATE.data.answers[q]).length;
+      const right = pQs.filter(q => STATE.picked[q] && STATE.picked[q] === getCorrectAns(q)).length;
       const pill = document.getElementById("statPill");
       if (done === 0) pill.textContent = `0/${pQs.length}`;
       else pill.textContent = `${done}/${pQs.length} • ${Math.round((right / done) * 100)}%`;
@@ -903,7 +1046,7 @@
       const strip = document.getElementById("bubbleStrip");
       strip.innerHTML = qs.length ? qs.map(q => {
         const pick = STATE.picked[q];
-        const ans = STATE.data.answers[q];
+        const ans = getCorrectAns(q);
         let cls = "bubble";
         let label = `${q}`;
         if (q === STATE.activeQ) cls += " active";
@@ -1184,9 +1327,17 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
+    // Helper: check if finger coordinates are over the top-right 🔒 button
+    function isOverLockBtn(x, y) {
+      const r = document.getElementById("lockBtn").getBoundingClientRect();
+      const pad = 16;
+      return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+    }
+
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const topBar = document.getElementById("topBar");
+      const lockBtn = document.getElementById("lockBtn");
       const overlay = document.getElementById("wheelOverlay");
       const wheel = document.getElementById("wheel");
       const beam = document.getElementById("wheelBeam");
@@ -1197,12 +1348,21 @@
       let timer = null;
       let wheelOpen = false;
       let handoffScrub = false;
+      let hoveringLock = false;
       let locking = false;
       let startX = 0, startY = 0;
       let lastX = 0, lastY = 0;
       let accumX = 0, accumY = 0;
       let currentChoice = null;
       let movedDuringTouch = false;
+
+      // Custom pinch-zoom state (strictly on #pagesWrap)
+      let pinching = false;
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+      let panActive = false;
+      let panStartX = 0;
+      let panBaseX = 0;
 
       let lastEdgeTapTime = 0;
       let lastEdgeSide = null;
@@ -1248,9 +1408,19 @@
 
       wrap.addEventListener("touchstart", (e) => {
         if (locking) return;
-        if (e.touches.length > 1) {
-          STATE.lastPinchEnd = Date.now();
+        if (e.touches.length === 2) {
           clearTimeout(timer);
+          wheelOpen = false;
+          handoffScrub = false;
+          overlay.classList.remove("show");
+          scrubHud.classList.remove("show");
+          topBar.classList.remove("scrub-active");
+          lockBtn.classList.remove("drop-hover");
+          pinching = true;
+          STATE.lastPinchEnd = Date.now();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+          pinchStartZoom = STATE.zoom;
           return;
         }
         if (Date.now() - STATE.lastPinchEnd < 220) return;
@@ -1258,19 +1428,20 @@
         const t = e.touches[0];
         startX = lastX = t.clientX;
         startY = lastY = t.clientY;
+        panStartX = t.clientX;
+        panBaseX = STATE.panX;
+        panActive = STATE.zoom > 1.05;
         movedDuringTouch = false;
         handoffScrub = false;
+        hoveringLock = false;
         accumX = 0;
         accumY = 0;
 
+        // Open radial wheel at FIXED screen center so thumb never obscures it
         timer = setTimeout(() => {
-          if (movedDuringTouch || Date.now() - STATE.lastPinchEnd < 220) return;
+          if (movedDuringTouch || pinching || Date.now() - STATE.lastPinchEnd < 220) return;
           wheelOpen = true;
           wheel.classList.remove("shake");
-          const minY = topBar.getBoundingClientRect().bottom + 118;
-          const clampedY = Math.max(minY, Math.min(window.innerHeight - 115, startY));
-          wheel.style.left = `${Math.max(128, Math.min(window.innerWidth - 128, startX))}px`;
-          wheel.style.top = `${clampedY}px`;
           burst.className = "wheel-burst";
           setLit(null);
           overlay.classList.add("show");
@@ -1280,14 +1451,14 @@
 
       wrap.addEventListener("touchmove", (e) => {
         if (locking) return;
-        if (e.touches.length > 1) {
-          STATE.lastPinchEnd = Date.now();
-          clearTimeout(timer);
-          wheelOpen = false;
-          handoffScrub = false;
-          overlay.classList.remove("show");
-          scrubHud.classList.remove("show");
-          topBar.classList.remove("scrub-active");
+        if (e.touches.length === 2 && pinching) {
+          e.preventDefault();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+          if (pinchStartDist > 0) {
+            STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * (dist / pinchStartDist)));
+            applyZoomTransform();
+          }
           return;
         }
 
@@ -1295,6 +1466,18 @@
 
         if (handoffScrub) {
           e.preventDefault();
+
+          // Check if dragging over the 🔒 Lock button
+          hoveringLock = isOverLockBtn(t.clientX, t.clientY);
+          lockBtn.classList.toggle("drop-hover", hoveringLock);
+
+          if (hoveringLock) {
+            scrubHud.textContent = STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip";
+            scrubHud.style.left = `${t.clientX}px`;
+            scrubHud.style.top = `${t.clientY}px`;
+            return;
+          }
+
           const dx = t.clientX - lastX;
           const dy = t.clientY - lastY;
           lastX = t.clientX;
@@ -1338,22 +1521,25 @@
           return;
         }
 
-        const wLeft = parseFloat(wheel.style.left) || startX;
-        const wTop = parseFloat(wheel.style.top) || startY;
-        const dx = t.clientX - (wheelOpen ? wLeft : startX);
-        const dy = t.clientY - (wheelOpen ? wTop : startY);
+        // Track swipe RELATIVE to initial touch point (startX, startY)
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
 
         if (!wheelOpen) {
           if (Math.hypot(dx, dy) > 10) {
             movedDuringTouch = true;
             clearTimeout(timer);
           }
+          if (panActive && STATE.zoom > 1.05 && Math.abs(dx) > Math.abs(dy)) {
+            STATE.panX = panBaseX + (t.clientX - panStartX);
+            applyZoomTransform();
+          }
           return;
         }
 
         e.preventDefault();
         const dist = Math.hypot(dx, dy);
-        if (dist < 30) {
+        if (dist < 26) {
           setLit(null);
           return;
         }
@@ -1369,7 +1555,7 @@
             setLit("star");
           } else {
             setLit("move");
-            if (dist > 62) {
+            if (dist > 58) {
               wheelOpen = false;
               overlay.classList.remove("show");
               handoffScrub = true;
@@ -1390,15 +1576,25 @@
       }, { passive: false });
 
       wrap.addEventListener("touchend", (e) => {
-        if (e.touches.length >= 1) {
+        if (pinching && e.touches.length < 2) {
+          pinching = false;
           STATE.lastPinchEnd = Date.now();
+          if (STATE.zoom < 1.05) resetZoom();
+          return;
         }
         clearTimeout(timer);
+        panActive = false;
 
         if (handoffScrub) {
           handoffScrub = false;
           scrubHud.classList.remove("show");
           topBar.classList.remove("scrub-active");
+          lockBtn.classList.remove("drop-hover");
+          if (hoveringLock) {
+            hoveringLock = false;
+            toggleLock();
+            return;
+          }
           if (!STATE.drawerLocked) closeDrawer();
           return;
         }
@@ -1457,7 +1653,7 @@
         if (!STATE.timerRunning && STATE.elapsedSec === 0) startTimer();
 
         const qNum = STATE.activeQ;
-        const ans = STATE.data.answers[qNum];
+        const ans = getCorrectAns(qNum);
         const isCorrect = currentChoice === ans;
         STATE.picked[qNum] = currentChoice;
         saveStore();
