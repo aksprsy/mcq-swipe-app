@@ -60,6 +60,10 @@
       border-bottom-color: var(--accent);
       box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
     }
+    .top-bar.scrub-active .lock-btn,
+    .top-bar.scrub-active .f-btn {
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
     .bar-row {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
     }
@@ -104,6 +108,7 @@
       background: var(--bar); border: 1px solid var(--border);
       border-radius: 7px; padding: 3px 7px; cursor: pointer;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .tool-btn.warn {
       font-size: 11px; font-weight: 700; color: #fecaca;
@@ -115,6 +120,13 @@
       background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); padding: 3px 7px;
     }
     .lock-btn.locked { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: var(--accent); }
+    .lock-btn.drop-hover,
+    .f-btn.drop-hover {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
+      border-color: #e0f2fe !important; color: #fff !important;
+      transform: scale(1.18);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.95) !important;
+    }
 
     /* Drawer */
     .drawer {
@@ -136,6 +148,7 @@
       font-size: 11.5px; font-weight: 700; color: var(--muted);
       background: var(--bar); border: 1px solid var(--border);
       border-radius: 7px; padding: 3px 9px; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .f-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
     .ch-prog { font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 0 3px; white-space: nowrap; }
@@ -185,7 +198,6 @@
     }
     .scrub-hud.show { display: block; }
 
-    /* Bigger, brighter top spark bubble when double-tap-and-hold locks in */
     .dth-spark {
       position: fixed; left: 50%; top: 22%;
       width: 112px; height: 112px;
@@ -193,10 +205,7 @@
       transform: translate(-50%, -50%) scale(0.3);
       border: 6px solid #7dd3fc;
       background: radial-gradient(circle, rgba(186, 230, 253, 0.65) 0%, rgba(56, 189, 248, 0.35) 55%, transparent 100%);
-      box-shadow:
-        0 0 42px rgba(56, 189, 248, 1),
-        0 0 80px rgba(14, 165, 233, 0.85),
-        inset 0 0 28px rgba(224, 242, 254, 0.9);
+      box-shadow: 0 0 42px rgba(56, 189, 248, 1), 0 0 80px rgba(14, 165, 233, 0.85), inset 0 0 28px rgba(224, 242, 254, 0.9);
       pointer-events: none; opacity: 0; z-index: 1060;
     }
     .dth-spark.pop { animation: sparkPop 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
@@ -231,6 +240,72 @@
       position: absolute; top: 4px; right: 6px;
       background: rgba(15, 23, 42, 0.72); color: #fff;
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    }
+
+    /* Zoom-Only Right-Side Rectangular Question Slider */
+    .zoom-rail {
+      position: fixed;
+      right: 7px;
+      top: 52%;
+      transform: translateY(-50%) translateX(18px);
+      z-index: 140;
+      width: 34px;
+      height: 196px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease, border-color 0.12s ease;
+    }
+    .zoom-rail.show {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transform: translateY(-50%) translateX(0);
+    }
+    .zoom-rail.dragging {
+      border-color: #7dd3fc;
+      background: rgba(15, 23, 42, 0.94);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+    }
+    .zr-btn {
+      width: 26px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #e0f2fe;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .zr-track {
+      flex: 1; width: 4px;
+      margin: 4px 0;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .zr-q {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-size: 10px; font-weight: 800;
+      padding: 4px 3px;
+      min-width: 26px;
+      text-align: center;
+      border-radius: 7px;
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      line-height: 1;
     }
 
     .active-pill {
@@ -374,6 +449,13 @@
 
   <div class="zoom-viewport">
     <div id="pagesWrap" class="pages-wrap"></div>
+  </div>
+
+  <!-- Zoom-Only Right-Side Rectangular Slider -->
+  <div id="zoomRail" class="zoom-rail" title="Drag up/down to scrub questions">
+    <div class="zr-btn" id="zrMinus">−</div>
+    <div class="zr-track"><div class="zr-q" id="zrLabel">Q.1</div></div>
+    <div class="zr-btn" id="zrPlus">+</div>
   </div>
 
   <div id="activePill" class="active-pill" onclick="jumpNextUnanswered()">Q.1</div>
@@ -588,10 +670,12 @@
         zoomRaf = null;
         const wrap = document.getElementById("pagesWrap");
         const pill = document.getElementById("zoomPill");
+        const rail = document.getElementById("zoomRail");
         if (STATE.zoom <= 1.02) {
           wrap.classList.remove("is-zoomed");
           wrap.style.transform = "none";
           pill.classList.remove("show");
+          rail.classList.remove("show");
           return;
         }
         wrap.classList.add("is-zoomed");
@@ -600,6 +684,7 @@
         wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, ${STATE.panY.toFixed(1)}px, 0) scale(${STATE.zoom.toFixed(3)})`;
         pill.textContent = `${STATE.zoom.toFixed(1)}×`;
         pill.classList.add("show");
+        rail.classList.add("show");
       });
     }
     function resetZoom() {
@@ -611,6 +696,7 @@
       wrap.classList.remove("is-zoomed");
       wrap.style.transform = "none";
       document.getElementById("zoomPill").classList.remove("show");
+      document.getElementById("zoomRail").classList.remove("show");
       requestAnimationFrame(() => {
         document.getElementById(`page-${keepPage}`)?.scrollIntoView({ behavior: "auto", block: "start" });
       });
@@ -701,7 +787,7 @@
       if (STATE.activePageIdx > 0) {
         requestAnimationFrame(() => document.getElementById(`page-${STATE.activePageIdx}`)?.scrollIntoView({ behavior: "auto", block: "start" }));
       }
-      setupCenterLineTracker(); setupFreezePaneSwipe(); setupRadialWheel();
+      setupCenterLineTracker(); setupFreezePaneSwipe(); setupZoomRail(); setupRadialWheel();
     }
 
     function renderPages() {
@@ -734,6 +820,8 @@
     function updateActiveHighlight() {
       document.querySelectorAll("#bubbleStrip .bubble").forEach(el => el.classList.toggle("active", parseInt(el.dataset.q, 10) === STATE.activeQ));
       document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • ${getPageLabelForQ(STATE.activeQ)}`;
+      const zrLbl = document.getElementById("zrLabel");
+      if (zrLbl) zrLbl.textContent = `Q.${STATE.activeQ}`;
       updateQTogglePill();
     }
     function renderBar() {
@@ -752,6 +840,8 @@
         return `<div class="${cls}" data-q="${q}">${label}</div>`;
       }).join("") : `<span style="font-size:11.5px;color:var(--muted);padding:4px">No items in this filter</span>`;
       document.getElementById("activePill").textContent = `Q.${STATE.activeQ} • ${getPageLabelForQ(STATE.activeQ)}`;
+      const zrLbl = document.getElementById("zrLabel");
+      if (zrLbl) zrLbl.textContent = `Q.${STATE.activeQ}`;
     }
     function toggleStar(qNum) {
       if (STATE.starred[qNum]) delete STATE.starred[qNum]; else STATE.starred[qNum] = true;
@@ -795,6 +885,89 @@
       const targetRow = rows[rIdx + direction].items;
       STATE.activeQ = targetRow[Math.min(rows[rIdx].items.indexOf(STATE.activeQ), targetRow.length - 1)];
       return true;
+    }
+
+    function stepActiveQ(delta) {
+      const qs = visibleQs();
+      if (!qs.length) return;
+      let idx = Math.max(0, qs.indexOf(STATE.activeQ));
+      const nextIdx = Math.max(0, Math.min(qs.length - 1, idx + delta));
+      if (nextIdx !== idx) {
+        STATE.activeQ = qs[nextIdx];
+        if (navigator.vibrate) navigator.vibrate(8);
+        updateActiveHighlight();
+        scrollToQuestionPage(STATE.activeQ, false);
+      }
+    }
+
+    // Zoom-Only Right-Side Rectangular Slider
+    function setupZoomRail() {
+      const rail = document.getElementById("zoomRail");
+      const scrubHud = document.getElementById("scrubHud");
+      const topBar = document.getElementById("topBar");
+      let dragging = false, moved = false, lastY = 0, accumY = 0;
+      const STEP_Y = 20;
+
+      document.getElementById("zrMinus").addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepActiveQ(-1);
+        showToast("info", `Q.${STATE.activeQ}`);
+      });
+      document.getElementById("zrPlus").addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepActiveQ(1);
+        showToast("info", `Q.${STATE.activeQ}`);
+      });
+
+      rail.addEventListener("touchstart", (e) => {
+        e.stopPropagation();
+        if (e.touches.length !== 1) return;
+        dragging = true;
+        moved = false;
+        lastY = e.touches[0].clientY;
+        accumY = 0;
+        rail.classList.add("dragging");
+        topBar.classList.add("scrub-active");
+        scrubHud.textContent = `Q.${STATE.activeQ}`;
+        scrubHud.style.left = `${e.touches[0].clientX - 48}px`;
+        scrubHud.style.top = `${e.touches[0].clientY}px`;
+        scrubHud.classList.add("show");
+      }, { passive: true });
+
+      rail.addEventListener("touchmove", (e) => {
+        e.stopPropagation();
+        if (!dragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        const dy = t.clientY - lastY;
+        lastY = t.clientY;
+        accumY += dy;
+        if (Math.abs(dy) > 2) moved = true;
+
+        while (accumY >= STEP_Y) {
+          accumY -= STEP_Y;
+          stepActiveQ(1);
+        }
+        while (accumY <= -STEP_Y) {
+          accumY += STEP_Y;
+          stepActiveQ(-1);
+        }
+
+        scrubHud.textContent = `Q.${STATE.activeQ}`;
+        scrubHud.style.left = `${t.clientX - 48}px`;
+        scrubHud.style.top = `${t.clientY}px`;
+      }, { passive: false });
+
+      const endRail = (e) => {
+        if (!dragging) return;
+        e.stopPropagation();
+        dragging = false;
+        rail.classList.remove("dragging");
+        topBar.classList.remove("scrub-active");
+        scrubHud.classList.remove("show");
+      };
+      rail.addEventListener("touchend", endRail);
+      rail.addEventListener("touchcancel", endRail);
     }
 
     function setupFreezePaneSwipe() {
@@ -889,6 +1062,26 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
+    function getDropTarget(x, y) {
+      const lockBtn = document.getElementById("lockBtn");
+      const lr = lockBtn.getBoundingClientRect();
+      const lPad = 26;
+      if (x >= lr.left - lPad && x <= lr.right + lPad && y >= lr.top - lPad && y <= lr.bottom + lPad) {
+        return { type: "lock", el: lockBtn };
+      }
+      for (const btn of document.querySelectorAll(".f-btn")) {
+        const r = btn.getBoundingClientRect();
+        if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12) {
+          return { type: "filter", value: btn.dataset.f, el: btn };
+        }
+      }
+      return null;
+    }
+    function clearDropHover() {
+      document.getElementById("lockBtn").classList.remove("drop-hover");
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("drop-hover"));
+    }
+
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap");
       const topBar = document.getElementById("topBar");
@@ -899,13 +1092,11 @@
       const wCenter = document.getElementById("w-center");
       const scrubHud = document.getElementById("scrubHud");
 
-      let timer = null, wheelOpen = false, locking = false;
-      let startX = 0, startY = 0, currentChoice = null, movedDuringTouch = false;
+      let timer = null, wheelOpen = false, handoffScrub = false, activeDropTarget = null, locking = false;
+      let startX = 0, startY = 0, lastX = 0, lastY = 0, accumX = 0, accumY = 0;
+      let currentChoice = null, movedDuringTouch = false;
 
-      // Double-tap & hold edge scrubber (works both unzoomed AND zoomed!)
       let dthArmed = false, dthActive = false, dthTimer = null, dthLastY = 0, dthAccumY = 0;
-
-      // True Photos-App 2D pinch + pan
       let pinching = false, pinchStartDist = 0, pinchStartZoom = 1;
       let pinchMidX = 0, pinchMidY = 0, pinchOriginX = 0, pinchOriginY = 0;
       let panActive = false, panStartX = 0, panStartY = 0, panBaseX = 0, panBaseY = 0;
@@ -926,20 +1117,13 @@
 
       function activateDth(clientX, clientY) {
         if (dthActive) return;
-        dthActive = true;
-        panActive = false;
-        dthLastY = clientY;
-        dthAccumY = 0;
-        movedDuringTouch = true;
-        clearTimeout(timer);
-        clearTimeout(dthTimer);
-        topBar.classList.add("scrub-active");
-        openDrawer(false);
+        dthActive = true; panActive = false; dthLastY = clientY; dthAccumY = 0; movedDuringTouch = true;
+        clearTimeout(timer); clearTimeout(dthTimer);
+        topBar.classList.add("scrub-active"); openDrawer(false);
         const sp = document.getElementById("dthSpark");
         sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop");
         scrubHud.textContent = `Q.${STATE.activeQ}`;
-        scrubHud.style.left = `${clientX}px`;
-        scrubHud.style.top = `${clientY}px`;
+        scrubHud.style.left = `${clientX}px`; scrubHud.style.top = `${clientY}px`;
         scrubHud.classList.add("show");
         if (navigator.vibrate) navigator.vibrate(22);
       }
@@ -948,8 +1132,9 @@
         if (locking) return;
         if (e.touches.length === 2) {
           clearTimeout(timer); clearTimeout(dthTimer);
-          wheelOpen = false; dthArmed = false; dthActive = false;
+          wheelOpen = false; handoffScrub = false; dthArmed = false; dthActive = false;
           overlay.classList.remove("show"); scrubHud.classList.remove("show");
+          topBar.classList.remove("scrub-active"); clearDropHover();
           pinching = true; panActive = false; STATE.lastPinchEnd = Date.now();
 
           const rect = wrap.getBoundingClientRect();
@@ -965,41 +1150,34 @@
         if (Date.now() - STATE.lastPinchEnd < 200) return;
 
         const t = e.touches[0];
-        startX = t.clientX; startY = t.clientY;
+        startX = lastX = t.clientX; startY = lastY = t.clientY;
         panStartX = t.clientX; panStartY = t.clientY;
         panBaseX = STATE.panX; panBaseY = STATE.panY;
-        movedDuringTouch = false;
+        movedDuringTouch = false; handoffScrub = false; activeDropTarget = null;
+        accumX = 0; accumY = 0;
 
+        // Unzoomed double-tap & hold edge scrubber
         const w = window.innerWidth;
         const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
         const now = Date.now();
-        dthArmed = Boolean(side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
-        dthActive = false;
-        dthLastY = t.clientY;
-        dthAccumY = 0;
+        dthArmed = Boolean(STATE.zoom <= 1.02 && side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
+        dthActive = false; dthLastY = t.clientY; dthAccumY = 0;
 
         if (dthArmed) {
           panActive = false;
           clearTimeout(dthTimer);
-          dthTimer = setTimeout(() => {
-            if (dthArmed && !pinching) activateDth(startX, startY);
-          }, 180);
+          dthTimer = setTimeout(() => { if (dthArmed && !pinching) activateDth(startX, startY); }, 180);
           return;
         }
 
         panActive = STATE.zoom > 1.02;
 
-        // Always start the radial wheel timer — even when zoomed in!
-        // If you drag >10px, touchmove cancels the wheel and pans smoothly instead.
         clearTimeout(timer);
         timer = setTimeout(() => {
           if (movedDuringTouch || pinching || dthActive) return;
           panActive = false;
-          wheelOpen = true;
-          wheel.classList.remove("shake");
-          burst.className = "wheel-burst";
-          setLit(null);
-          overlay.classList.add("show");
+          wheelOpen = true; wheel.classList.remove("shake"); burst.className = "wheel-burst";
+          setLit(null); overlay.classList.add("show");
           if (navigator.vibrate) navigator.vibrate(20);
         }, 260);
       }, { passive: true });
@@ -1014,7 +1192,6 @@
           const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * (dist / pinchStartDist)));
           const newMidX = (t0.clientX + t1.clientX) / 2;
           const newMidY = (t0.clientY + t1.clientY) / 2;
-
           const dZoom = nextZoom - STATE.zoom;
           STATE.panX += (newMidX - pinchMidX) - pinchOriginX * dZoom;
           STATE.panY += (newMidY - pinchMidY) - pinchOriginY * dZoom;
@@ -1026,19 +1203,36 @@
 
         const t = e.touches[0];
 
-        if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) {
-          activateDth(t.clientX, t.clientY);
-        }
+        if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) activateDth(t.clientX, t.clientY);
         if (dthActive) {
           e.preventDefault();
           dthAccumY += t.clientY - dthLastY; dthLastY = t.clientY;
-          const qs = visibleQs();
-          if (qs.length) {
-            let idx = Math.max(0, qs.indexOf(STATE.activeQ)), changed = false;
-            while (dthAccumY >= 26) { dthAccumY -= 26; if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; } }
-            while (dthAccumY <= -26) { dthAccumY += 26; if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; } }
-            if (changed) { if (navigator.vibrate) navigator.vibrate(8); updateActiveHighlight(); scrollToQuestionPage(STATE.activeQ, false); }
+          while (dthAccumY >= 26) { dthAccumY -= 26; stepActiveQ(1); }
+          while (dthAccumY <= -26) { dthAccumY += 26; stepActiveQ(-1); }
+          scrubHud.textContent = `Q.${STATE.activeQ}`;
+          scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
+          return;
+        }
+
+        // Restored Move-Q -> Frozen Pane Handoff Scrubbing
+        if (handoffScrub) {
+          e.preventDefault();
+          clearDropHover();
+          activeDropTarget = getDropTarget(t.clientX, t.clientY);
+          if (activeDropTarget) {
+            activeDropTarget.el.classList.add("drop-hover");
+            scrubHud.textContent = activeDropTarget.type === "lock"
+              ? (STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip")
+              : `Filter: ${activeDropTarget.value === "starred" ? "★ Starred" : activeDropTarget.value}`;
+            scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
+            return;
           }
+          accumX += t.clientX - lastX; accumY += t.clientY - lastY;
+          lastX = t.clientX; lastY = t.clientY;
+          while (accumX >= 16) { accumX -= 16; stepActiveQ(1); }
+          while (accumX <= -16) { accumX += 16; stepActiveQ(-1); }
+          while (accumY >= 26) { accumY -= 26; if (stepRow(1)) { if (navigator.vibrate) navigator.vibrate(8); updateActiveHighlight(); } }
+          while (accumY <= -26) { accumY += 26; if (stepRow(-1)) { if (navigator.vibrate) navigator.vibrate(8); updateActiveHighlight(); } }
           scrubHud.textContent = `Q.${STATE.activeQ}`;
           scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
           return;
@@ -1048,14 +1242,32 @@
 
         if (wheelOpen) {
           e.preventDefault();
-          if (Math.hypot(dx, dy) < 26) { setLit(null); return; }
+          const dist = Math.hypot(dx, dy);
+          if (dist < 26) { setLit(null); return; }
           if (dy < 0) {
             const ang = Math.atan2(dy, dx);
             if (ang < -Math.PI * 0.75) setLit("a");
             else if (ang < -Math.PI * 0.5) setLit("b");
             else if (ang < -Math.PI * 0.25) setLit("c");
             else setLit("d");
-          } else setLit(dx < 0 ? "star" : "move");
+          } else {
+            if (dx < 0) setLit("star");
+            else {
+              setLit("move");
+              if (dist > 58) {
+                wheelOpen = false;
+                overlay.classList.remove("show");
+                handoffScrub = true;
+                lastX = t.clientX; lastY = t.clientY; accumX = 0; accumY = 0;
+                topBar.classList.add("scrub-active");
+                openDrawer(false);
+                scrubHud.textContent = `Q.${STATE.activeQ}`;
+                scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
+                scrubHud.classList.add("show");
+                if (navigator.vibrate) navigator.vibrate([15, 25]);
+              }
+            }
+          }
           return;
         }
 
@@ -1063,7 +1275,6 @@
           movedDuringTouch = true;
           clearTimeout(timer);
         }
-
         if (panActive && STATE.zoom > 1.02) {
           e.preventDefault();
           STATE.panX = panBaseX + (t.clientX - panStartX);
@@ -1080,6 +1291,7 @@
           return;
         }
         clearTimeout(timer); panActive = false;
+
         if (dthActive) {
           dthActive = false; dthArmed = false;
           scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
@@ -1088,6 +1300,18 @@
           return;
         }
         dthArmed = false;
+
+        if (handoffScrub) {
+          handoffScrub = false;
+          scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
+          const dropped = activeDropTarget; activeDropTarget = null; clearDropHover();
+          if (dropped) {
+            if (dropped.type === "lock") { toggleLock(); return; }
+            if (dropped.type === "filter") { setFilter(dropped.value); openDrawer(true); return; }
+          }
+          if (!STATE.drawerLocked) closeDrawer();
+          return;
+        }
 
         if (!wheelOpen) {
           if (!movedDuringTouch) {
@@ -1101,15 +1325,7 @@
             const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
             if (side) {
               if (lastEdgeSide === side && now - lastEdgeTapTime < 280) {
-                const qs = visibleQs();
-                if (qs.length) {
-                  let idx = Math.max(0, qs.indexOf(STATE.activeQ));
-                  if (side === "left" && idx > 0) idx--;
-                  else if (side === "right" && idx < qs.length - 1) idx++;
-                  STATE.activeQ = qs[idx];
-                  if (navigator.vibrate) navigator.vibrate(10);
-                  updateActiveHighlight(); scrollToQuestionPage(STATE.activeQ, true);
-                }
+                stepActiveQ(side === "left" ? -1 : 1);
                 lastEdgeTapTime = 0; lastEdgeSide = null;
               } else { lastEdgeTapTime = now; lastEdgeSide = side; }
             }
@@ -1121,7 +1337,7 @@
         wheelOpen = false;
         if (!currentChoice) { overlay.classList.remove("show"); return; }
         if (currentChoice === "star") { toggleStar(STATE.activeQ); showToast("info", `Q.${STATE.activeQ} updated`); overlay.classList.remove("show"); return; }
-        if (currentChoice === "move") { overlay.classList.remove("show"); return; }
+        if (currentChoice === "move") { openDrawer(true); overlay.classList.remove("show"); return; }
 
         if (!STATE.timerRunning && STATE.elapsedSec === 0) startTimer();
         const qNum = STATE.activeQ, ans = getCorrectAns(qNum), isCorrect = currentChoice === ans;
@@ -1138,9 +1354,10 @@
 
       wrap.addEventListener("touchcancel", () => {
         clearTimeout(timer); clearTimeout(dthTimer);
-        pinching = false; panActive = false; wheelOpen = false;
+        pinching = false; panActive = false; wheelOpen = false; handoffScrub = false;
         dthArmed = false; dthActive = false; overlay.classList.remove("show");
         scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
+        clearDropHover();
         if (!STATE.drawerLocked) closeDrawer();
       });
     }
