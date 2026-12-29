@@ -115,10 +115,6 @@
       background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); padding: 3px 7px;
     }
     .lock-btn.locked { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: var(--accent); }
-    .lock-btn.drop-hover, .f-btn.drop-hover {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
-      border-color: #e0f2fe !important; color: #fff !important; transform: scale(1.18);
-    }
 
     /* Drawer */
     .drawer {
@@ -185,20 +181,29 @@
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border: 1.5px solid #e0f2fe; color: #fff; font-size: 13px; font-weight: 800;
       padding: 5px 12px; border-radius: 999px; pointer-events: none; display: none; white-space: nowrap;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.85), 0 4px 14px rgba(0,0,0,0.5);
     }
     .scrub-hud.show { display: block; }
 
+    /* Bigger, brighter top spark bubble when double-tap-and-hold locks in */
     .dth-spark {
-      position: fixed; left: 50%; top: 50%; width: 68px; height: 68px;
-      border-radius: 50%; transform: translate(-50%, -50%) scale(0.3);
-      border: 4px solid var(--accent);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.7);
+      position: fixed; left: 50%; top: 22%;
+      width: 112px; height: 112px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.3);
+      border: 6px solid #7dd3fc;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.65) 0%, rgba(56, 189, 248, 0.35) 55%, transparent 100%);
+      box-shadow:
+        0 0 42px rgba(56, 189, 248, 1),
+        0 0 80px rgba(14, 165, 233, 0.85),
+        inset 0 0 28px rgba(224, 242, 254, 0.9);
       pointer-events: none; opacity: 0; z-index: 1060;
     }
-    .dth-spark.pop { animation: sparkPop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
+    .dth-spark.pop { animation: sparkPop 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
     @keyframes sparkPop {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.32); }
+      65%  { opacity: 0.95; transform: translate(-50%, -50%) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.85); }
     }
 
     /* Native scroll at 1.0x; locked GPU pan layer ONLY when zoomed */
@@ -571,7 +576,6 @@
       return pObj ? `p.${pObj.page}` : "p.—";
     }
 
-    // Photos-App Style 2D Transform (panX + panY + zoom, zero native scroll fight)
     let zoomRaf = null;
     function scheduleZoomApply() {
       if (zoomRaf) return;
@@ -892,7 +896,9 @@
 
       let timer = null, wheelOpen = false, locking = false;
       let startX = 0, startY = 0, currentChoice = null, movedDuringTouch = false;
-      let dthArmed = false, dthActive = false, dthLastY = 0, dthAccumY = 0;
+
+      // Double-tap & hold edge scrubber (works both unzoomed AND zoomed!)
+      let dthArmed = false, dthActive = false, dthTimer = null, dthLastY = 0, dthAccumY = 0;
 
       // True Photos-App 2D pinch + pan
       let pinching = false, pinchStartDist = 0, pinchStartZoom = 1;
@@ -913,10 +919,31 @@
         else { beam.classList.add("show"); beam.style.transform = `rotate(${BEAM_DEG[choice]}deg)`; wCenter.textContent = choice.toUpperCase(); }
       }
 
+      function activateDth(clientX, clientY) {
+        if (dthActive) return;
+        dthActive = true;
+        panActive = false;
+        dthLastY = clientY;
+        dthAccumY = 0;
+        movedDuringTouch = true;
+        clearTimeout(timer);
+        clearTimeout(dthTimer);
+        topBar.classList.add("scrub-active");
+        openDrawer(false);
+        const sp = document.getElementById("dthSpark");
+        sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop");
+        scrubHud.textContent = `Q.${STATE.activeQ}`;
+        scrubHud.style.left = `${clientX}px`;
+        scrubHud.style.top = `${clientY}px`;
+        scrubHud.classList.add("show");
+        if (navigator.vibrate) navigator.vibrate(22);
+      }
+
       wrap.addEventListener("touchstart", (e) => {
         if (locking) return;
         if (e.touches.length === 2) {
-          clearTimeout(timer); wheelOpen = false; dthArmed = false; dthActive = false;
+          clearTimeout(timer); clearTimeout(dthTimer);
+          wheelOpen = false; dthArmed = false; dthActive = false;
           overlay.classList.remove("show"); scrubHud.classList.remove("show");
           pinching = true; panActive = false; STATE.lastPinchEnd = Date.now();
 
@@ -926,7 +953,6 @@
           pinchStartZoom = STATE.zoom;
           pinchMidX = (t0.clientX + t1.clientX) / 2;
           pinchMidY = (t0.clientY + t1.clientY) / 2;
-          // Exact coordinate on the scaled element directly beneath your two fingers
           pinchOriginX = (pinchMidX - rect.left) / STATE.zoom;
           pinchOriginY = (pinchMidY - rect.top) / STATE.zoom;
           return;
@@ -937,16 +963,28 @@
         startX = t.clientX; startY = t.clientY;
         panStartX = t.clientX; panStartY = t.clientY;
         panBaseX = STATE.panX; panBaseY = STATE.panY;
-        panActive = STATE.zoom > 1.02;
         movedDuringTouch = false;
 
         const w = window.innerWidth;
         const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
         const now = Date.now();
-        dthArmed = Boolean(STATE.zoom <= 1.02 && side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
-        dthActive = false; dthLastY = t.clientY; dthAccumY = 0;
+        dthArmed = Boolean(side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
+        dthActive = false;
+        dthLastY = t.clientY;
+        dthAccumY = 0;
 
-        if (dthArmed || panActive) return;
+        if (dthArmed) {
+          panActive = false;
+          clearTimeout(dthTimer);
+          // Burst the big bright spark bubble as soon as you hold (no dragging required!)
+          dthTimer = setTimeout(() => {
+            if (dthArmed && !pinching) activateDth(startX, startY);
+          }, 180);
+          return;
+        }
+
+        panActive = STATE.zoom > 1.02;
+        if (panActive) return;
 
         timer = setTimeout(() => {
           if (movedDuringTouch || pinching || dthActive) return;
@@ -967,7 +1005,6 @@
           const newMidX = (t0.clientX + t1.clientX) / 2;
           const newMidY = (t0.clientY + t1.clientY) / 2;
 
-          // Keep the exact point under your two fingers locked in place in both X and Y
           const dZoom = nextZoom - STATE.zoom;
           STATE.panX += (newMidX - pinchMidX) - pinchOriginX * dZoom;
           STATE.panY += (newMidY - pinchMidY) - pinchOriginY * dZoom;
@@ -979,27 +1016,8 @@
 
         const t = e.touches[0];
 
-        // Smooth 2D panning when zoomed in (like Photos app!)
-        if (panActive && STATE.zoom > 1.02) {
-          e.preventDefault();
-          const dx = t.clientX - panStartX;
-          const dy = t.clientY - panStartY;
-          if (Math.hypot(dx, dy) > 6) movedDuringTouch = true;
-          STATE.panX = panBaseX + dx;
-          STATE.panY = panBaseY + dy;
-          scheduleZoomApply();
-          return;
-        }
-
         if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) {
-          dthActive = true; dthLastY = t.clientY; dthAccumY = 0; movedDuringTouch = true;
-          clearTimeout(timer); topBar.classList.add("scrub-active"); openDrawer(false);
-          const sp = document.getElementById("dthSpark");
-          sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop");
-          scrubHud.textContent = `Q.${STATE.activeQ}`;
-          scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
-          scrubHud.classList.add("show");
-          if (navigator.vibrate) navigator.vibrate(15);
+          activateDth(t.clientX, t.clientY);
         }
         if (dthActive) {
           e.preventDefault();
@@ -1013,6 +1031,17 @@
           }
           scrubHud.textContent = `Q.${STATE.activeQ}`;
           scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
+          return;
+        }
+
+        if (panActive && STATE.zoom > 1.02) {
+          e.preventDefault();
+          const dx = t.clientX - panStartX;
+          const dy = t.clientY - panStartY;
+          if (Math.hypot(dx, dy) > 6) movedDuringTouch = true;
+          STATE.panX = panBaseX + dx;
+          STATE.panY = panBaseY + dy;
+          scheduleZoomApply();
           return;
         }
 
@@ -1033,6 +1062,7 @@
       }, { passive: false });
 
       wrap.addEventListener("touchend", (e) => {
+        clearTimeout(dthTimer);
         if (pinching && e.touches.length < 2) {
           pinching = false; STATE.lastPinchEnd = Date.now();
           if (STATE.zoom < 1.05) resetZoom();
@@ -1042,6 +1072,7 @@
         if (dthActive) {
           dthActive = false; dthArmed = false;
           scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
+          lastEdgeTapTime = 0; lastEdgeSide = null;
           if (!STATE.drawerLocked) closeDrawer();
           return;
         }
@@ -1095,7 +1126,8 @@
       });
 
       wrap.addEventListener("touchcancel", () => {
-        clearTimeout(timer); pinching = false; panActive = false; wheelOpen = false;
+        clearTimeout(timer); clearTimeout(dthTimer);
+        pinching = false; panActive = false; wheelOpen = false;
         dthArmed = false; dthActive = false; overlay.classList.remove("show");
         scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
         if (!STATE.drawerLocked) closeDrawer();
