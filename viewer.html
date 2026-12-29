@@ -315,7 +315,7 @@
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
       padding: 8px 4px 90px;
-      transform-origin: 0 0;
+      transform-origin: center top;
       touch-action: pan-y;
       user-select: none; -webkit-touch-callout: none;
     }
@@ -379,7 +379,7 @@
       box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85);
     }
 
-    /* ===== Fixed-Position Tactical Emote Wheel v2 (Smaller & Higher) ===== */
+    /* ===== Fixed-Position Tactical Emote Wheel v2 ===== */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999;
       background: rgba(2, 6, 23, 0.14);
@@ -885,7 +885,7 @@
       return pObj ? `p.${pObj.page}` : "p.—";
     }
 
-    // Cached + rAF-throttled PDF-Only Zoom & Pan
+    // Centered, stable Zoom & Pan (no jumping or sideways tilt)
     let zoomRaf = null;
     let cachedWrapW = 0;
     function scheduleZoomApply() {
@@ -902,17 +902,26 @@
         }
         wrap.classList.add("is-zoomed");
         const w = cachedWrapW || wrap.offsetWidth;
-        const maxPanX = Math.max(0, w * (STATE.zoom - 1));
-        STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
+        const maxPanX = Math.max(0, (w * (STATE.zoom - 1)) / 2);
+        STATE.panX = Math.max(-maxPanX, Math.min(maxPanX, STATE.panX));
         wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, 0, 0) scale(${STATE.zoom.toFixed(3)})`;
         pill.textContent = `${STATE.zoom.toFixed(1)}×`;
         pill.classList.add("show");
       });
     }
     function resetZoom() {
+      const keepPage = STATE.activePageIdx;
       STATE.zoom = 1;
       STATE.panX = 0;
-      scheduleZoomApply();
+      const wrap = document.getElementById("pagesWrap");
+      const pill = document.getElementById("zoomPill");
+      wrap.classList.remove("is-zoomed");
+      wrap.style.transform = "none";
+      pill.classList.remove("show");
+      // Anchor back to the exact page you were viewing so it never jumps to the last page
+      requestAnimationFrame(() => {
+        document.getElementById(`page-${keepPage}`)?.scrollIntoView({ behavior: "auto", block: "start" });
+      });
       if (navigator.vibrate) navigator.vibrate(12);
     }
 
@@ -1475,8 +1484,6 @@
       let pinching = false;
       let pinchStartDist = 0;
       let pinchStartZoom = 1;
-      let pinchContentX = 0;
-      let pinchContentY = 0;
       let panActive = false;
       let panStartX = 0;
       let panBaseX = 0;
@@ -1543,10 +1550,6 @@
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           pinchStartZoom = STATE.zoom;
-          const midX = (t0.clientX + t1.clientX) / 2;
-          const midY = (t0.clientY + t1.clientY) / 2;
-          pinchContentX = (midX - STATE.panX) / STATE.zoom;
-          pinchContentY = (midY + window.scrollY - 46) / STATE.zoom;
           return;
         }
         if (Date.now() - STATE.lastPinchEnd < 220) return;
@@ -1594,19 +1597,9 @@
           if (pinchStartDist < 40 || Math.abs(dist - pinchStartDist) < 10) return;
 
           const rawRatio = dist / pinchStartDist;
-          const smoothRatio = 1 + (rawRatio - 1) * 0.75;
-          const nextZoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
-
-          const newMidX = (t0.clientX + t1.clientX) / 2;
-          const newMidY = (t0.clientY + t1.clientY) / 2;
-          STATE.zoom = nextZoom;
-          STATE.panX = newMidX - pinchContentX * nextZoom;
+          const smoothRatio = 1 + (rawRatio - 1) * 0.72;
+          STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
           scheduleZoomApply();
-
-          const targetScrollY = Math.max(0, pinchContentY * nextZoom + 46 - newMidY);
-          if (Math.abs(targetScrollY - window.scrollY) > 2) {
-            window.scrollTo({ top: targetScrollY, behavior: "auto" });
-          }
           return;
         }
 
@@ -1828,7 +1821,7 @@
         if (!wheelOpen) {
           if (!movedDuringTouch) {
             const now = Date.now();
-            // Double-tap anywhere while zoomed in -> reset zoom to 1.0x
+            // Double-tap anywhere while zoomed in -> reset zoom & stay on current page
             if (STATE.zoom > 1.05) {
               if (now - lastZoomTapTime < 300) {
                 resetZoom();
