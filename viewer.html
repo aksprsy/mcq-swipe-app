@@ -43,7 +43,7 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overscroll-behavior: none;
+      overscroll-behavior-y: contain;
     }
 
     /* Ultra-thin Fixed Top Bar (always pinned 1:1 size) */
@@ -275,7 +275,7 @@
       color: #e0f2fe;
     }
 
-    /* Floating thumb HUD shown during Move-Q or double-tap-hold scrubbing */
+    /* Floating thumb HUD */
     .scrub-hud {
       position: fixed; z-index: 1050;
       transform: translate(-50%, -145%);
@@ -307,18 +307,16 @@
       100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
     }
 
-    /* Zoomable Page Stack Container (padding-top clears the fixed top bar) */
+    /* Native vertical scroll container — NO overflow-x: hidden! */
     .zoom-viewport {
       width: 100%;
       padding-top: 46px;
-      overflow-x: hidden;
-      overscroll-behavior: none;
     }
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
       padding: 8px 4px 90px;
       transform-origin: 0 0;
-      will-change: transform;
+      touch-action: pan-y;
       user-select: none; -webkit-touch-callout: none;
     }
     .page-card {
@@ -798,19 +796,20 @@
       return pObj ? `p.${pObj.page}` : "p.—";
     }
 
-    // PDF-Only Pinch Zoom & Horizontal Pan
+    // PDF-Only Pinch Zoom & Horizontal Pan (only applies transform when zoomed!)
     function applyZoomTransform() {
       const wrap = document.getElementById("pagesWrap");
       const pill = document.getElementById("zoomPill");
+      if (STATE.zoom <= 1.02) {
+        wrap.style.transform = "none";
+        pill.classList.remove("show");
+        return;
+      }
       const maxPanX = Math.max(0, wrap.offsetWidth * (STATE.zoom - 1));
       STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
       wrap.style.transform = `translate3d(${STATE.panX}px, 0, 0) scale(${STATE.zoom})`;
-      if (STATE.zoom > 1.05) {
-        pill.textContent = `${STATE.zoom.toFixed(1)}×`;
-        pill.classList.add("show");
-      } else {
-        pill.classList.remove("show");
-      }
+      pill.textContent = `${STATE.zoom.toFixed(1)}×`;
+      pill.classList.add("show");
     }
     function resetZoom() {
       STATE.zoom = 1;
@@ -1516,9 +1515,7 @@
           e.preventDefault();
           const t0 = e.touches[0], t1 = e.touches[1];
           const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-          // Ignore tiny palm/finger brushes
           if (pinchStartDist < 40 || Math.abs(dist - pinchStartDist) < 12) return;
-          // Dampen zoom ratio (0.65 factor) so it feels steady and controllable
           const rawRatio = dist / pinchStartDist;
           const smoothRatio = 1 + (rawRatio - 1) * 0.65;
           STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
@@ -1560,7 +1557,6 @@
             if (idx < 0) idx = 0;
             let changed = false;
 
-            // Slide DOWN (positive dy) = +1 (forward), Slide UP (negative dy) = -1 (backward)
             while (dthAccumY >= DTH_STEP_Y) {
               dthAccumY -= DTH_STEP_Y;
               if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
