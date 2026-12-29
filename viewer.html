@@ -319,6 +319,9 @@
       touch-action: pan-y;
       user-select: none; -webkit-touch-callout: none;
     }
+    .pages-wrap.is-zoomed {
+      will-change: transform;
+    }
     .page-card {
       position: relative;
       background: #fff; border-radius: 6px; overflow: hidden;
@@ -892,10 +895,12 @@
         const wrap = document.getElementById("pagesWrap");
         const pill = document.getElementById("zoomPill");
         if (STATE.zoom <= 1.02) {
+          wrap.classList.remove("is-zoomed");
           wrap.style.transform = "none";
           pill.classList.remove("show");
           return;
         }
+        wrap.classList.add("is-zoomed");
         const w = cachedWrapW || wrap.offsetWidth;
         const maxPanX = Math.max(0, w * (STATE.zoom - 1));
         STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
@@ -908,6 +913,7 @@
       STATE.zoom = 1;
       STATE.panX = 0;
       scheduleZoomApply();
+      if (navigator.vibrate) navigator.vibrate(12);
     }
 
     // Timer helpers
@@ -1477,6 +1483,7 @@
 
       let lastEdgeTapTime = 0;
       let lastEdgeSide = null;
+      let lastZoomTapTime = 0;
 
       const STEP_X = 16;
       const STEP_Y = 26;
@@ -1560,7 +1567,7 @@
         const w = window.innerWidth;
         const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
         const now = Date.now();
-        dthArmed = Boolean(side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
+        dthArmed = Boolean(STATE.zoom <= 1.05 && side && lastEdgeSide === side && now - lastEdgeTapTime < 300);
         dthActive = false;
         dthLastY = t.clientY;
         dthAccumY = 0;
@@ -1729,7 +1736,7 @@
             movedDuringTouch = true;
             clearTimeout(timer);
           }
-          if (panActive && STATE.zoom > 1.05 && Math.abs(dx) > Math.abs(dy)) {
+          if (panActive && STATE.zoom > 1.05 && Math.abs(dx) > Math.abs(dy) * 0.85) {
             STATE.panX = panBaseX + (t.clientX - panStartX);
             scheduleZoomApply();
           }
@@ -1820,10 +1827,21 @@
 
         if (!wheelOpen) {
           if (!movedDuringTouch) {
+            const now = Date.now();
+            // Double-tap anywhere while zoomed in -> reset zoom to 1.0x
+            if (STATE.zoom > 1.05) {
+              if (now - lastZoomTapTime < 300) {
+                resetZoom();
+                lastZoomTapTime = 0;
+              } else {
+                lastZoomTapTime = now;
+              }
+              return;
+            }
+
             const w = window.innerWidth;
             const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
             if (side) {
-              const now = Date.now();
               if (lastEdgeSide === side && now - lastEdgeTapTime < 280) {
                 const qs = visibleQs();
                 if (qs.length) {
