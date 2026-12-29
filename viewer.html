@@ -43,7 +43,6 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
       overscroll-behavior: none;
     }
 
@@ -151,7 +150,6 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    /* Highlight when radial-wheel Move-Q drag hovers over Lock or Filter pills */
     .lock-btn.drop-hover,
     .f-btn.drop-hover {
       background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
@@ -290,6 +288,24 @@
       display: none; white-space: nowrap;
     }
     .scrub-hud.show { display: block; }
+
+    /* Center spark signal when double-tap-and-hold engages */
+    .dth-spark {
+      position: fixed; left: 50%; top: 50%;
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.3);
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.7);
+      pointer-events: none; opacity: 0; z-index: 1060;
+    }
+    .dth-spark.pop {
+      animation: sparkPop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+    @keyframes sparkPop {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.35); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+    }
 
     /* Zoomable Page Stack Container (padding-top clears the fixed top bar) */
     .zoom-viewport {
@@ -553,6 +569,7 @@
 
   <div id="resultToast" class="result-toast"></div>
   <div id="scrubHud" class="scrub-hud">Q.1</div>
+  <div id="dthSpark" class="dth-spark"></div>
 
   <div class="zoom-viewport">
     <div id="pagesWrap" class="pages-wrap"></div>
@@ -1336,7 +1353,7 @@
       setTimeout(() => el.classList.remove("ok", "bad"), 460);
     }
 
-    // Generous hitbox check for drop targets during Move-Q drag (reliable with fixed top bar)
+    // Generous hitbox check for drop targets during Move-Q drag
     function getDropTarget(x, y) {
       const lockBtn = document.getElementById("lockBtn");
       const lr = lockBtn.getBoundingClientRect();
@@ -1499,16 +1516,19 @@
           e.preventDefault();
           const t0 = e.touches[0], t1 = e.touches[1];
           const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-          if (pinchStartDist > 0) {
-            STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * (dist / pinchStartDist)));
-            applyZoomTransform();
-          }
+          // Ignore tiny palm/finger brushes
+          if (pinchStartDist < 40 || Math.abs(dist - pinchStartDist) < 12) return;
+          // Dampen zoom ratio (0.65 factor) so it feels steady and controllable
+          const rawRatio = dist / pinchStartDist;
+          const smoothRatio = 1 + (rawRatio - 1) * 0.65;
+          STATE.zoom = Math.max(1, Math.min(3.5, pinchStartZoom * smoothRatio));
+          applyZoomTransform();
           return;
         }
 
         const t = e.touches[0];
 
-        // Double-tap & hold vertical precision scrub (Up = +1, Down = -1)
+        // Double-tap & hold vertical precision scrub (Down = +1, Up = -1)
         if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) {
           dthActive = true;
           dthLastY = t.clientY;
@@ -1517,6 +1537,10 @@
           clearTimeout(timer);
           topBar.classList.add("scrub-active");
           openDrawer(false);
+          const sp = document.getElementById("dthSpark");
+          sp.classList.remove("pop");
+          void sp.offsetWidth;
+          sp.classList.add("pop");
           scrubHud.textContent = `Q.${STATE.activeQ}`;
           scrubHud.style.left = `${t.clientX}px`;
           scrubHud.style.top = `${t.clientY}px`;
@@ -1536,12 +1560,13 @@
             if (idx < 0) idx = 0;
             let changed = false;
 
-            while (dthAccumY <= -DTH_STEP_Y) {
-              dthAccumY += DTH_STEP_Y;
-              if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
-            }
+            // Slide DOWN (positive dy) = +1 (forward), Slide UP (negative dy) = -1 (backward)
             while (dthAccumY >= DTH_STEP_Y) {
               dthAccumY -= DTH_STEP_Y;
+              if (idx < qs.length - 1) { idx++; STATE.activeQ = qs[idx]; changed = true; }
+            }
+            while (dthAccumY <= -DTH_STEP_Y) {
+              dthAccumY += DTH_STEP_Y;
               if (idx > 0) { idx--; STATE.activeQ = qs[idx]; changed = true; }
             }
 
@@ -1803,6 +1828,21 @@
           overlay.classList.remove("show");
           locking = false;
         }, 320);
+      });
+
+      wrap.addEventListener("touchcancel", () => {
+        clearTimeout(timer);
+        pinching = false;
+        panActive = false;
+        wheelOpen = false;
+        handoffScrub = false;
+        dthArmed = false;
+        dthActive = false;
+        overlay.classList.remove("show");
+        scrubHud.classList.remove("show");
+        topBar.classList.remove("scrub-active");
+        clearDropHover();
+        if (!STATE.drawerLocked) closeDrawer();
       });
     }
 
