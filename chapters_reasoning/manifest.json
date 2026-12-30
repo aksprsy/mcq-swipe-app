@@ -1,147 +1,147 @@
 [
   {
-    "slug": "01_gardener",
+    "slug": "01_chapter_01",
     "title": "Analogy",
     "questions": 150
   },
   {
-    "slug": "02_day_10th",
+    "slug": "02_chapter_02",
     "title": "Analogy Non-Verbal",
-    "questions": 33
+    "questions": 150
   },
   {
-    "slug": "03_odd_one_out",
+    "slug": "03_chapter_03",
     "title": "Odd One Out",
     "questions": 101
   },
   {
-    "slug": "04_day_18th",
+    "slug": "04_chapter_04",
     "title": "Odd One Out Non-Verbal",
+    "questions": 101
+  },
+  {
+    "slug": "05_chapter_05",
+    "title": "Series",
     "questions": 110
   },
   {
-    "slug": "05_series",
-    "title": "Series",
+    "slug": "07_chapter_07",
+    "title": "Syllogism",
     "questions": 237
   },
   {
-    "slug": "07_conclusion",
-    "title": "Syllogism",
-    "questions": 47
-  },
-  {
-    "slug": "08_statement_conclusion",
+    "slug": "08_chapter_08",
     "title": "Statement & Conclusion",
     "questions": 66
   },
   {
-    "slug": "09_day_41st",
+    "slug": "09_chapter_09",
     "title": "Data Sufficiency",
-    "questions": 10
+    "questions": 66
   },
   {
-    "slug": "10_blood_relation",
+    "slug": "10_chapter_10",
     "title": "Blood Relation",
-    "questions": 90
-  },
-  {
-    "slug": "11_day_47th_49th",
-    "title": "Venn Diagram",
     "questions": 219
   },
   {
-    "slug": "12_day_57th",
-    "title": "Cube and Dice",
-    "questions": 24
+    "slug": "11_chapter_11",
+    "title": "Venn Diagram",
+    "questions": 218
   },
   {
-    "slug": "13_day_58th_62nd",
+    "slug": "12_chapter_12",
+    "title": "Cube and Dice",
+    "questions": 144
+  },
+  {
+    "slug": "13_chapter_13",
     "title": "Sitting Arrangement",
     "questions": 358
   },
   {
-    "slug": "14_day_56th_57th",
+    "slug": "14_chapter_14",
     "title": "Direction",
-    "questions": 88
-  },
-  {
-    "slug": "15_covered_under_this_chapter_are_based_o",
-    "title": "Arithmetic Reasoning",
     "questions": 100
   },
   {
-    "slug": "16_day_59th_62nd",
-    "title": "Mathematical Operations",
-    "questions": 460
+    "slug": "15_chapter_15",
+    "title": "Arithmetic Reasoning",
+    "questions": 456
   },
   {
-    "slug": "17_day_68th",
+    "slug": "16_chapter_16",
+    "title": "Mathematical Operations",
+    "questions": 459
+  },
+  {
+    "slug": "17_chapter_17",
     "title": "Word Arrangement",
     "questions": 122
   },
   {
-    "slug": "18_day_66th",
+    "slug": "18_chapter_18",
     "title": "Age",
     "questions": 45
   },
   {
-    "slug": "19_day_69th",
+    "slug": "19_chapter_19",
     "title": "Calendar",
     "questions": 63
   },
   {
-    "slug": "20_day_71st",
+    "slug": "20_chapter_20",
     "title": "Series Non-Verbal",
-    "questions": 37
+    "questions": 128
   },
   {
-    "slug": "21_day_72nd_73rd",
+    "slug": "21_chapter_21",
     "title": "Counting of Figures",
     "questions": 265
   },
   {
-    "slug": "22_day_77th_79th",
+    "slug": "22_chapter_22",
     "title": "Paper Cut / Fold",
     "questions": 265
   },
   {
-    "slug": "23_day_80th",
+    "slug": "23_chapter_23",
     "title": "Embedded Figure",
+    "questions": 265
+  },
+  {
+    "slug": "24_chapter_24",
+    "title": "Completion of Figure",
     "questions": 93
   },
   {
-    "slug": "24_day_75th",
-    "title": "Completion of Figure",
-    "questions": 56
-  },
-  {
-    "slug": "25_day_76th_79th",
+    "slug": "25_chapter_25",
     "title": "Mirror / Water Image",
     "questions": 240
   },
   {
-    "slug": "26_day_88th_89th",
+    "slug": "26_chapter_26",
     "title": "Order and Ranking",
-    "questions": 26
+    "questions": 239
   },
   {
-    "slug": "27_day_80th_83rd",
+    "slug": "27_chapter_27",
     "title": "Inequality",
+    "questions": 107
+  },
+  {
+    "slug": "28_chapter_28",
+    "title": "Word Formation",
+    "questions": 20
+  },
+  {
+    "slug": "29_chapter_29",
+    "title": "Puzzle",
     "questions": 254
   },
   {
-    "slug": "28_day_80th_83rd",
-    "title": "Word Formation",
-    "questions": 78
-  },
-  {
-    "slug": "29_day_89th",
-    "title": "Puzzle",
-    "questions": 22
-  },
-  {
-    "slug": "30_decision_making",
+    "slug": "30_chapter_30",
     "title": "Decision Making",
-    "questions": 15
+    "questions": 22
   }
 ]
