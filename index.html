@@ -132,6 +132,39 @@
       border: 1px dashed var(--border);
       border-radius: 10px;
     }
+
+    /* Master Backup Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 1200;
+      background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 380px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .modal-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .modal-sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .modal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .m-btn {
+      font-size: 12px; font-weight: 700; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; cursor: pointer;
+      flex: 1; text-align: center; white-space: nowrap;
+    }
+    .m-btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: #7dd3fc; color: #fff;
+    }
+    .backup-status {
+      font-size: 11.5px; font-weight: 700;
+      color: var(--accent);
+      min-height: 16px;
+    }
   </style>
 </head>
 <body>
@@ -141,6 +174,7 @@
       <div id="overall" class="sub">Loading chapters...</div>
     </div>
     <div class="hdr-actions">
+      <button class="icon-btn" onclick="openMasterBackup()" title="Backup / Restore All Books">💾</button>
       <button id="soundBtn" class="icon-btn" onclick="cycleSoundMode()" title="Sound: Meme / Classic / Mute">🎭</button>
       <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
     </div>
@@ -153,6 +187,24 @@
   </div>
 
   <div id="list" class="grid"></div>
+
+  <!-- Master Backup / Restore Modal -->
+  <div id="backupModal" class="modal-bg" onclick="if(event.target===this) closeMasterBackup()">
+    <div class="modal">
+      <div class="modal-title">All-Books Backup &amp; Restore</div>
+      <div id="backupSummary" class="modal-sub">Exports every chapter across Maths, Reasoning, and English plus your settings.</div>
+      <div class="modal-actions">
+        <button class="m-btn primary" onclick="exportAllData()">⬇ Export JSON</button>
+        <button class="m-btn" onclick="document.getElementById('importFile').click()">⬆ Import JSON</button>
+        <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importAllData(event)" />
+      </div>
+      <div class="modal-actions">
+        <button class="m-btn" onclick="copyAllData()">📋 Copy Text</button>
+        <button class="m-btn" onclick="closeMasterBackup()">Close</button>
+      </div>
+      <div id="backupStatus" class="backup-status"></div>
+    </div>
+  </div>
 
   <script>
     if ("serviceWorker" in navigator) {
@@ -195,6 +247,85 @@
     function cycleSoundMode() {
       const order = ["meme", "classic", "mute"];
       applySoundMode(order[(order.indexOf(getSoundMode()) + 1) % order.length]);
+    }
+
+    /* Master Backup / Restore (captures ALL localStorage keys) */
+    function buildMasterPayload() {
+      const store = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        store[k] = localStorage.getItem(k);
+      }
+      return {
+        app: "mcq-swipe-app",
+        version: 1,
+        savedAt: new Date().toISOString(),
+        keysCount: Object.keys(store).length,
+        data: store
+      };
+    }
+
+    function openMasterBackup() {
+      document.getElementById("backupStatus").textContent = "";
+      const p = buildMasterPayload();
+      document.getElementById("backupSummary").textContent =
+        `Ready to back up ${p.keysCount} saved record(s) across Maths, Reasoning, English, and app settings.`;
+      document.getElementById("backupModal").classList.add("show");
+    }
+    function closeMasterBackup() {
+      document.getElementById("backupModal").classList.remove("show");
+    }
+
+    function exportAllData() {
+      const payload = buildMasterPayload();
+      const json = JSON.stringify(payload, null, 2);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([json], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `pinnacle_study_backup_${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById("backupStatus").textContent = `Exported ${payload.keysCount} record(s) to JSON.`;
+    }
+
+    function copyAllData() {
+      const payload = buildMasterPayload();
+      const json = JSON.stringify(payload);
+      navigator.clipboard?.writeText(json).then(() => {
+        document.getElementById("backupStatus").textContent = "Copied backup JSON to clipboard.";
+      }).catch(() => {
+        document.getElementById("backupStatus").textContent = "Use Export JSON instead.";
+      });
+    }
+
+    function importAllData(event) {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          const map = obj && typeof obj.data === "object" ? obj.data : obj;
+          if (!map || typeof map !== "object") throw new Error("bad format");
+
+          let count = 0;
+          Object.keys(map).forEach(k => {
+            if (typeof map[k] === "string") {
+              localStorage.setItem(k, map[k]);
+              count++;
+            }
+          });
+          applyTheme(localStorage.getItem("pm8_theme") || "dark");
+          applySoundMode(getSoundMode());
+          selectBook(localStorage.getItem("active_book") || "maths");
+          document.getElementById("backupStatus").textContent = `Restored ${count} record(s) successfully!`;
+        } catch {
+          document.getElementById("backupStatus").textContent = "Invalid backup file.";
+        }
+      };
+      reader.readAsText(file);
     }
 
     async function selectBook(bookKey) {
