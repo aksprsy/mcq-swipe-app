@@ -58,7 +58,17 @@
     h1 { font-size: 15.5px; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
     .sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
 
-    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .hdr-actions { display: flex; align-items: center; gap: 5px; }
+    .sound-badge {
+      font-size: 10px; font-weight: 800;
+      padding: 4px 7px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); white-space: nowrap;
+      cursor: pointer;
+    }
+    .sound-badge.ready { color: var(--green); border-color: rgba(34, 197, 94, 0.45); }
+    .sound-badge.loading { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); }
+
     .icon-btn {
       width: 34px; height: 34px;
       display: inline-flex; align-items: center; justify-content: center;
@@ -72,7 +82,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .book-tab {
       font-size: 12px; font-weight: 800;
@@ -92,6 +102,26 @@
       box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
     }
 
+    /* Offline Book Bar */
+    .offline-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 9px; margin-bottom: 9px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .offline-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .offline-pct { color: var(--accent); font-size: 10.5px; }
+    .offline-btn {
+      font-size: 11px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: 1px solid #7dd3fc; border-radius: 7px;
+      padding: 5px 10px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .offline-btn.stop {
+      background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.55); color: #fecaca;
+    }
+    [data-theme="light"] .offline-btn.stop { color: #991b1b; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -106,15 +136,26 @@
       text-decoration: none; color: inherit; box-shadow: var(--shadow);
     }
     .ch-card:active { transform: scale(0.97); background: var(--card-hover); }
-    .ch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
+    .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .ch-num {
       font-size: 9.5px; font-weight: 800;
       color: var(--card-accent, var(--accent));
       background: color-mix(in srgb, var(--card-accent, var(--accent)) 16%, transparent);
       border-radius: 5px; padding: 1px 5px; line-height: 1.3; flex-shrink: 0;
     }
+    .ch-right { display: flex; align-items: center; gap: 4px; }
     .ch-stats { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-    .ch-stats .star { color: var(--gold); margin-left: 3px; }
+    .ch-stats .star { color: var(--gold); margin-left: 2px; }
+    .dl-btn {
+      font-size: 10px; font-weight: 800;
+      padding: 2px 5px; border-radius: 5px;
+      background: var(--bar-bg); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; line-height: 1.2;
+      white-space: nowrap;
+    }
+    .dl-btn.done { color: var(--green); border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.14); }
+    .dl-btn.loading { color: var(--accent); border-color: rgba(56, 189, 248, 0.5); }
+
     .ch-title {
       font-size: 12.2px; font-weight: 700; line-height: 1.25;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -174,6 +215,7 @@
       <div id="overall" class="sub">Loading chapters...</div>
     </div>
     <div class="hdr-actions">
+      <button id="soundCacheBadge" class="sound-badge" onclick="preloadAllSounds(true)" title="Preload Meme Audio">🎵 …</button>
       <button class="icon-btn" onclick="openMasterBackup()" title="Backup / Restore All Books">💾</button>
       <button id="soundBtn" class="icon-btn" onclick="cycleSoundMode()" title="Sound: Meme / Classic / Mute">🎭</button>
       <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
@@ -184,6 +226,14 @@
     <button class="book-tab" data-book="maths" onclick="selectBook('maths')">Maths</button>
     <button class="book-tab" data-book="reasoning" onclick="selectBook('reasoning')">Reasoning</button>
     <button class="book-tab" data-book="english" onclick="selectBook('english')">English</button>
+  </div>
+
+  <div class="offline-bar">
+    <div class="offline-info">
+      <span id="offlineText">Offline: checking…</span>
+      <span id="offlineSub" class="offline-pct"></span>
+    </div>
+    <button id="offlineAllBtn" class="offline-btn" onclick="toggleDownloadBook()">⬇ Download Book</button>
   </div>
 
   <div id="list" class="grid"></div>
@@ -211,16 +261,22 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    const CACHE_NAME = "pinnacle-offline-v1";
     const BOOKS = {
       maths:     { title: "Pinnacle Maths (8th Ed)",     dir: "chapters",           prefix: "pm8" },
       reasoning: { title: "Pinnacle Reasoning (8th Ed)", dir: "chapters_reasoning", prefix: "pr8" },
       english:   { title: "Pinnacle English (8th Ed)",   dir: "chapters_english",   prefix: "pe8" }
     };
-
     const ACCENTS = [
       "#38bdf8", "#a78bfa", "#34d399", "#f59e0b",
       "#fb7185", "#2dd4bf", "#60a5fa", "#f472b6"
     ];
+
+    let currentBookKey = "maths";
+    let currentChapters = [];
+    let cachedChaptersMap = {}; // { slug: true/false }
+    let bookDownloading = false;
+    let stopBookDownload = false;
 
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -249,7 +305,152 @@
       applySoundMode(order[(order.indexOf(getSoundMode()) + 1) % order.length]);
     }
 
-    /* Master Backup / Restore (captures ALL localStorage keys) */
+    /* Preload & Cache Meme Sounds */
+    async function preloadAllSounds(force = false) {
+      const badge = document.getElementById("soundCacheBadge");
+      if (!("caches" in window)) { badge.textContent = "🎵 N/A"; return; }
+      badge.className = "sound-badge loading";
+      badge.textContent = "🎵 0%";
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const manifestUrl = "./sounds/manifest.json";
+        let mRes = !force ? await cache.match(manifestUrl) : null;
+        if (!mRes) {
+          mRes = await fetch(manifestUrl);
+          if (mRes.ok) await cache.put(manifestUrl, mRes.clone());
+        }
+        const m = await mRes.json();
+        const urls = [
+          ...(m.right || []).map(f => `./sounds/right/${encodeURIComponent(f)}`),
+          ...(m.wrong || []).map(f => `./sounds/wrong/${encodeURIComponent(f)}`)
+        ];
+        if (!urls.length) {
+          badge.className = "sound-badge ready";
+          badge.textContent = "🎵 100%";
+          return;
+        }
+        let done = 0;
+        for (const u of urls) {
+          const hit = !force ? await cache.match(u) : null;
+          if (!hit) {
+            try {
+              const r = await fetch(u);
+              if (r.ok) await cache.put(u, r);
+            } catch {}
+          }
+          done++;
+          const pct = Math.round((done / urls.length) * 100);
+          badge.textContent = `🎵 ${pct}%`;
+        }
+        badge.className = "sound-badge ready";
+        badge.textContent = "🎵 100%";
+      } catch {
+        badge.className = "sound-badge";
+        badge.textContent = "🎵 retry";
+      }
+    }
+
+    /* Offline Chapter Helpers */
+    function isChCachedFlag(bookKey, slug) {
+      return localStorage.getItem(`offline_${bookKey}_${slug}`) === "1";
+    }
+    function setChCachedFlag(bookKey, slug, val) {
+      if (val) localStorage.setItem(`offline_${bookKey}_${slug}`, "1");
+      else localStorage.removeItem(`offline_${bookKey}_${slug}`);
+    }
+    function updateOfflineBar() {
+      const total = currentChapters.length;
+      const done = currentChapters.filter(c => cachedChaptersMap[c.slug]).length;
+      document.getElementById("offlineText").textContent =
+        total ? `Offline: ${done} / ${total} chapters cached` : "Offline: 0 chapters";
+      const btn = document.getElementById("offlineAllBtn");
+      if (bookDownloading) {
+        btn.textContent = "■ Stop";
+        btn.classList.add("stop");
+      } else {
+        btn.textContent = done === total && total > 0 ? "✓ All Cached" : "⬇ Download Book";
+        btn.classList.remove("stop");
+      }
+    }
+
+    async function downloadChapter(bookKey, slug, btnEl = null) {
+      if (!("caches" in window)) return false;
+      const book = BOOKS[bookKey];
+      if (!book) return false;
+      if (btnEl) {
+        btnEl.className = "dl-btn loading";
+        btnEl.textContent = "0%";
+      }
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const dataUrl = `./${book.dir}/${slug}/data.json`;
+        const dRes = await fetch(dataUrl);
+        if (!dRes.ok) throw new Error("data.json missing");
+        await cache.put(dataUrl, dRes.clone());
+        const data = await dRes.json();
+        const pages = data.pages || [];
+        let loaded = 0;
+        for (const p of pages) {
+          const imgUrl = `./${book.dir}/${slug}/${p.image}`;
+          const hit = await cache.match(imgUrl);
+          if (!hit) {
+            const r = await fetch(imgUrl);
+            if (r.ok) await cache.put(imgUrl, r);
+          }
+          loaded++;
+          const pct = Math.round((loaded / Math.max(1, pages.length)) * 100);
+          if (btnEl) btnEl.textContent = `${pct}%`;
+          if (bookDownloading) {
+            document.getElementById("offlineSub").textContent = `${slug}: ${pct}% (${loaded}/${pages.length})`;
+          }
+        }
+        setChCachedFlag(bookKey, slug, true);
+        cachedChaptersMap[slug] = true;
+        if (btnEl) {
+          btnEl.className = "dl-btn done";
+          btnEl.textContent = "✓";
+        }
+        updateOfflineBar();
+        return true;
+      } catch {
+        if (btnEl) {
+          btnEl.className = "dl-btn";
+          btnEl.textContent = "⬇";
+        }
+        return false;
+      }
+    }
+
+    async function onChapterDlClick(e, slug) {
+      e.preventDefault();
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      await downloadChapter(currentBookKey, slug, btn);
+    }
+
+    async function toggleDownloadBook() {
+      if (bookDownloading) {
+        stopBookDownload = true;
+        return;
+      }
+      if (!currentChapters.length) return;
+      bookDownloading = true;
+      stopBookDownload = false;
+      updateOfflineBar();
+      const sub = document.getElementById("offlineSub");
+      for (const ch of currentChapters) {
+        if (stopBookDownload) break;
+        if (cachedChaptersMap[ch.slug]) continue;
+        const btn = document.querySelector(`.dl-btn[data-slug="${ch.slug}"]`);
+        await downloadChapter(currentBookKey, ch.slug, btn);
+      }
+      bookDownloading = false;
+      stopBookDownload = false;
+      sub.textContent = "";
+      updateOfflineBar();
+    }
+
+    /* Master Backup / Restore */
     function buildMasterPayload() {
       const store = {};
       for (let i = 0; i < localStorage.length; i++) {
@@ -264,7 +465,6 @@
         data: store
       };
     }
-
     function openMasterBackup() {
       document.getElementById("backupStatus").textContent = "";
       const p = buildMasterPayload();
@@ -272,10 +472,7 @@
         `Ready to back up ${p.keysCount} saved record(s) across Maths, Reasoning, English, and app settings.`;
       document.getElementById("backupModal").classList.add("show");
     }
-    function closeMasterBackup() {
-      document.getElementById("backupModal").classList.remove("show");
-    }
-
+    function closeMasterBackup() { document.getElementById("backupModal").classList.remove("show"); }
     function exportAllData() {
       const payload = buildMasterPayload();
       const json = JSON.stringify(payload, null, 2);
@@ -288,17 +485,14 @@
       URL.revokeObjectURL(a.href);
       document.getElementById("backupStatus").textContent = `Exported ${payload.keysCount} record(s) to JSON.`;
     }
-
     function copyAllData() {
-      const payload = buildMasterPayload();
-      const json = JSON.stringify(payload);
+      const json = JSON.stringify(buildMasterPayload());
       navigator.clipboard?.writeText(json).then(() => {
         document.getElementById("backupStatus").textContent = "Copied backup JSON to clipboard.";
       }).catch(() => {
         document.getElementById("backupStatus").textContent = "Use Export JSON instead.";
       });
     }
-
     function importAllData(event) {
       const file = event.target.files?.[0];
       event.target.value = "";
@@ -309,7 +503,6 @@
           const obj = JSON.parse(reader.result);
           const map = obj && typeof obj.data === "object" ? obj.data : obj;
           if (!map || typeof map !== "object") throw new Error("bad format");
-
           let count = 0;
           Object.keys(map).forEach(k => {
             if (typeof map[k] === "string") {
@@ -329,17 +522,21 @@
     }
 
     async function selectBook(bookKey) {
+      if (bookDownloading) { stopBookDownload = true; }
+      currentBookKey = bookKey;
       localStorage.setItem("active_book", bookKey);
       document.querySelectorAll(".book-tab").forEach(b => b.classList.toggle("active", b.dataset.book === bookKey));
       const book = BOOKS[bookKey] || BOOKS.maths;
       document.getElementById("bookTitle").textContent = book.title;
       const list = document.getElementById("list");
       const overall = document.getElementById("overall");
+      cachedChaptersMap = {};
 
       try {
         const res = await fetch(`./${book.dir}/manifest.json`);
         if (!res.ok) throw new Error("missing");
         const chapters = await res.json();
+        currentChapters = chapters;
 
         let totalQs = 0, totalDone = 0;
         list.innerHTML = chapters.map((ch, idx) => {
@@ -351,6 +548,9 @@
             stars = Object.keys(s.starred || {}).length;
           } catch {}
 
+          const isCached = isChCachedFlag(bookKey, ch.slug);
+          cachedChaptersMap[ch.slug] = isCached;
+
           totalQs += ch.questions;
           totalDone += done;
           const pct = ch.questions ? Math.min(100, Math.round((done / ch.questions) * 100)) : 0;
@@ -360,7 +560,10 @@
             <a class="ch-card" style="--card-accent:${color}" href="./viewer.html?book=${bookKey}&ch=${encodeURIComponent(ch.slug)}">
               <div class="ch-head">
                 <span class="ch-num">${String(idx + 1).padStart(2, "0")}</span>
-                <span class="ch-stats">${done}/${ch.questions}${stars ? `<span class="star">★${stars}</span>` : ""}</span>
+                <div class="ch-right">
+                  <span class="ch-stats">${done}/${ch.questions}${stars ? `<span class="star">★${stars}</span>` : ""}</span>
+                  <button class="dl-btn ${isCached ? 'done' : ''}" data-slug="${ch.slug}" onclick="onChapterDlClick(event, '${ch.slug}')" title="Save chapter offline">${isCached ? '✓' : '⬇'}</button>
+                </div>
               </div>
               <div class="ch-title">${ch.title}</div>
               <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
@@ -370,14 +573,17 @@
 
         overall.textContent = `${chapters.length} chapter(s) • ${totalDone}/${totalQs} attempted`;
       } catch {
+        currentChapters = [];
         list.innerHTML = `<div class="empty-msg">No ${bookKey} chapters added yet.</div>`;
         overall.textContent = "Coming soon";
       }
+      updateOfflineBar();
     }
 
     applyTheme(localStorage.getItem("pm8_theme") || "dark");
     applySoundMode(getSoundMode());
     selectBook(localStorage.getItem("active_book") || "maths");
+    preloadAllSounds(false);
   </script>
 </body>
 </html>

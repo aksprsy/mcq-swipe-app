@@ -128,6 +128,21 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.95) !important;
     }
 
+    /* Live Loading Status Pill (auto-hides once pages + sounds are ready) */
+    .load-bar {
+      position: fixed; left: 50%; top: 44px; transform: translateX(-50%);
+      z-index: 109;
+      background: rgba(15, 23, 42, 0.90);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      font-size: 10.5px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      display: none; align-items: center; gap: 8px;
+      white-space: nowrap; pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .load-bar.show { display: inline-flex; }
+
     /* Drawer */
     .drawer {
       position: absolute; left: 0; right: 0; top: 100%;
@@ -244,69 +259,24 @@
 
     /* Zoom-Only Right-Side Rectangular Slider */
     .zoom-rail {
-      position: fixed;
-      right: 7px;
-      top: 52%;
+      position: fixed; right: 7px; top: 52%;
       transform: translateY(-50%) translateX(18px);
-      z-index: 140;
-      width: 34px;
-      height: 196px;
+      z-index: 140; width: 34px; height: 196px;
       border-radius: 12px;
       background: rgba(15, 23, 42, 0.80);
       backdrop-filter: blur(8px);
       border: 1.5px solid rgba(56, 189, 248, 0.55);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.18);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0;
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-      touch-action: none;
-      user-select: none;
-      -webkit-touch-callout: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 6px 0; opacity: 0; pointer-events: none; visibility: hidden;
+      touch-action: none; user-select: none; -webkit-touch-callout: none;
       transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease, border-color 0.12s ease;
     }
-    .zoom-rail.show {
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-      transform: translateY(-50%) translateX(0);
-    }
-    .zoom-rail.dragging {
-      border-color: #7dd3fc;
-      background: rgba(15, 23, 42, 0.94);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
-    }
-    .zr-btn {
-      width: 26px; height: 28px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; font-weight: 800; color: #e0f2fe;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .zr-track {
-      flex: 1; width: 4px;
-      margin: 4px 0;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.35);
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .zr-q {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #fff;
-      font-size: 10px; font-weight: 800;
-      padding: 4px 3px;
-      min-width: 26px;
-      text-align: center;
-      border-radius: 7px;
-      border: 1px solid #e0f2fe;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
-      line-height: 1;
-    }
+    .zoom-rail.show { opacity: 1; pointer-events: auto; visibility: visible; transform: translateY(-50%) translateX(0); }
+    .zoom-rail.dragging { border-color: #7dd3fc; background: rgba(15, 23, 42, 0.94); box-shadow: 0 0 22px rgba(56, 189, 248, 0.65); }
+    .zr-btn { width: 26px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #e0f2fe; border-radius: 7px; cursor: pointer; }
+    .zr-track { flex: 1; width: 4px; margin: 4px 0; border-radius: 999px; background: rgba(148, 163, 184, 0.35); display: flex; align-items: center; justify-content: center; }
+    .zr-q { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-size: 10px; font-weight: 800; padding: 4px 3px; min-width: 26px; text-align: center; border-radius: 7px; border: 1px solid #e0f2fe; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); line-height: 1; }
 
     .active-pill {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 120;
@@ -441,6 +411,12 @@
     </div>
   </div>
 
+  <!-- Live Loading Indicator (auto-hides once ready) -->
+  <div id="loadBar" class="load-bar">
+    <span id="loadPagesTxt">Pages 0/0</span>
+    <span id="loadSoundTxt">🎵 0%</span>
+  </div>
+
   <div id="resultToast" class="result-toast"></div>
   <div id="scrubHud" class="scrub-hud">Q.1</div>
   <div id="dthSpark" class="dth-spark"></div>
@@ -493,6 +469,7 @@
   </div>
 
   <script>
+    const CACHE_NAME = "pinnacle-offline-v1";
     const PARAMS = new URLSearchParams(location.search);
     const BOOK_KEY = PARAMS.get("book") || "maths";
     const BOOK_CFG = {
@@ -510,11 +487,28 @@
       drawerOpen: false, drawerLocked: false, drawerHideTimer: null,
       elapsedSec: 0, timerRunning: false, timerId: null,
       lastPinchEnd: 0,
-      zoom: 1, panX: 0, panY: 0
+      zoom: 1, panX: 0, panY: 0,
+      pagesLoaded: 0, pagesTotal: 0, soundsPct: 0
     };
 
     const SOUND_MANIFEST = { right: [], wrong: [] };
+    const SOUND_CACHE = {}; // { url: HTMLAudioElement }
     let currentAudio = null, audioCtx = null;
+
+    function updateLoadBar() {
+      const bar = document.getElementById("loadBar");
+      const pTxt = document.getElementById("loadPagesTxt");
+      const sTxt = document.getElementById("loadSoundTxt");
+      const pagesDone = STATE.pagesTotal > 0 && STATE.pagesLoaded >= STATE.pagesTotal;
+      const soundsDone = STATE.soundsPct >= 100;
+      pTxt.textContent = `Pages ${STATE.pagesLoaded}/${STATE.pagesTotal}`;
+      sTxt.textContent = `🎵 ${STATE.soundsPct}%`;
+      if (pagesDone && soundsDone) {
+        bar.classList.remove("show");
+      } else {
+        bar.classList.add("show");
+      }
+    }
 
     function getSoundMode() {
       const m = localStorage.getItem("pm8_sound_mode");
@@ -535,15 +529,55 @@
       showToast("info", next === "meme" ? "Sound: Meme SFX" : next === "classic" ? "Sound: Classic Beeps" : "Sound: Muted");
       scheduleAutoHide();
     }
+
     async function loadSoundManifest() {
       try {
-        const res = await fetch("./sounds/manifest.json");
-        if (!res.ok) return;
+        let res = null;
+        if ("caches" in window) {
+          const cache = await caches.open(CACHE_NAME);
+          res = await cache.match("./sounds/manifest.json");
+        }
+        if (!res) res = await fetch("./sounds/manifest.json");
+        if (!res.ok) { STATE.soundsPct = 100; updateLoadBar(); return; }
         const m = await res.json();
         if (Array.isArray(m.right)) SOUND_MANIFEST.right = m.right;
         if (Array.isArray(m.wrong)) SOUND_MANIFEST.wrong = m.wrong;
-      } catch {}
+
+        const urls = [
+          ...SOUND_MANIFEST.right.map(f => `./sounds/right/${encodeURIComponent(f)}`),
+          ...SOUND_MANIFEST.wrong.map(f => `./sounds/wrong/${encodeURIComponent(f)}`)
+        ];
+        if (!urls.length) { STATE.soundsPct = 100; updateLoadBar(); return; }
+
+        let done = 0;
+        const cache = "caches" in window ? await caches.open(CACHE_NAME) : null;
+        for (const u of urls) {
+          try {
+            let blobUrl = u;
+            if (cache) {
+              let r = await cache.match(u);
+              if (!r) {
+                r = await fetch(u);
+                if (r.ok) await cache.put(u, r.clone());
+              }
+              if (r && r.ok) {
+                blobUrl = URL.createObjectURL(await r.blob());
+              }
+            }
+            const audio = new Audio(blobUrl);
+            audio.preload = "auto";
+            SOUND_CACHE[u] = audio;
+          } catch {}
+          done++;
+          STATE.soundsPct = Math.round((done / urls.length) * 100);
+          updateLoadBar();
+        }
+      } catch {
+        STATE.soundsPct = 100;
+        updateLoadBar();
+      }
     }
+
     function playClassicBeep(isCorrect) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -558,6 +592,7 @@
         osc.start(); osc.stop(audioCtx.currentTime + 0.2);
       } catch {}
     }
+
     function playTone(isCorrect) {
       const mode = getSoundMode();
       if (mode === "mute") return;
@@ -566,7 +601,15 @@
         const list = isCorrect ? SOUND_MANIFEST.right : SOUND_MANIFEST.wrong;
         if (list.length) {
           const file = list[Math.floor(Math.random() * list.length)];
-          const audio = new Audio(`./sounds/${isCorrect ? "right" : "wrong"}/${encodeURIComponent(file)}`);
+          const url = `./sounds/${isCorrect ? "right" : "wrong"}/${encodeURIComponent(file)}`;
+          const cached = SOUND_CACHE[url];
+          if (cached) {
+            cached.currentTime = 0;
+            currentAudio = cached;
+            cached.play().catch(() => playClassicBeep(isCorrect));
+            return;
+          }
+          const audio = new Audio(url);
           currentAudio = audio;
           audio.play().catch(() => playClassicBeep(isCorrect));
           return;
@@ -682,12 +725,9 @@
     }
     function resetZoom() {
       const keepPage = STATE.activePageIdx;
-      STATE.zoom = 1;
-      STATE.panX = 0;
-      STATE.panY = 0;
+      STATE.zoom = 1; STATE.panX = 0; STATE.panY = 0;
       const wrap = document.getElementById("pagesWrap");
-      wrap.classList.remove("is-zoomed");
-      wrap.style.transform = "none";
+      wrap.classList.remove("is-zoomed"); wrap.style.transform = "none";
       document.getElementById("zoomPill").classList.remove("show");
       document.getElementById("zoomRail").classList.remove("show");
       requestAnimationFrame(() => {
@@ -746,7 +786,8 @@
     }
 
     async function init() {
-      loadStore(); syncLockUI(); syncSoundBtn(); setupTimerButton(); loadSoundManifest();
+      loadStore(); syncLockUI(); syncSoundBtn(); setupTimerButton();
+      loadSoundManifest();
       STATE.data = await (await fetch(`./${BOOK_CFG.dir}/${CH_SLUG}/data.json`)).json();
       document.title = `${STATE.data.chapter} — OMR`;
       if (STATE.activePageIdx < 0 || STATE.activePageIdx >= STATE.data.pages.length) STATE.activePageIdx = 0;
@@ -760,13 +801,31 @@
     }
 
     function renderPages() {
-      document.getElementById("pagesWrap").innerHTML = STATE.data.pages.map((p, idx) => `
+      STATE.pagesTotal = STATE.data.pages.length;
+      STATE.pagesLoaded = 0;
+      updateLoadBar();
+
+      const wrap = document.getElementById("pagesWrap");
+      wrap.innerHTML = STATE.data.pages.map((p, idx) => `
         <div class="page-card" id="page-${idx}" data-idx="${idx}">
           <span class="page-label">p.${p.page}</span>
-          <img src="./${BOOK_CFG.dir}/${CH_SLUG}/${p.image}" alt="Page ${p.page}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+          <img src="./${BOOK_CFG.dir}/${CH_SLUG}/${p.image}" alt="Page ${p.page}" loading="${idx < 4 ? 'eager' : 'lazy'}" />
         </div>
       `).join("");
+
+      wrap.querySelectorAll("img").forEach(img => {
+        const done = () => {
+          STATE.pagesLoaded++;
+          updateLoadBar();
+        };
+        if (img.complete) done();
+        else {
+          img.addEventListener("load", done, { once: true });
+          img.addEventListener("error", done, { once: true });
+        }
+      });
     }
+
     function setFilter(f) {
       STATE.filter = f;
       document.querySelectorAll(".f-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f));
@@ -855,7 +914,6 @@
       STATE.activeQ = targetRow[Math.min(rows[rIdx].items.indexOf(STATE.activeQ), targetRow.length - 1)];
       return true;
     }
-
     function stepActiveQ(delta) {
       const qs = visibleQs();
       if (!qs.length) return;
@@ -869,7 +927,6 @@
       }
     }
 
-    // Zoom-Only Right-Side Rectangular Slider
     function setupZoomRail() {
       const rail = document.getElementById("zoomRail");
       const scrubHud = document.getElementById("scrubHud");
@@ -877,25 +934,14 @@
       let dragging = false, lastY = 0, accumY = 0;
       const STEP_Y = 20;
 
-      document.getElementById("zrMinus").addEventListener("click", (e) => {
-        e.stopPropagation();
-        stepActiveQ(-1);
-        showToast("info", `Q.${STATE.activeQ}`);
-      });
-      document.getElementById("zrPlus").addEventListener("click", (e) => {
-        e.stopPropagation();
-        stepActiveQ(1);
-        showToast("info", `Q.${STATE.activeQ}`);
-      });
+      document.getElementById("zrMinus").addEventListener("click", (e) => { e.stopPropagation(); stepActiveQ(-1); showToast("info", `Q.${STATE.activeQ}`); });
+      document.getElementById("zrPlus").addEventListener("click", (e) => { e.stopPropagation(); stepActiveQ(1); showToast("info", `Q.${STATE.activeQ}`); });
 
       rail.addEventListener("touchstart", (e) => {
         e.stopPropagation();
         if (e.touches.length !== 1) return;
-        dragging = true;
-        lastY = e.touches[0].clientY;
-        accumY = 0;
-        rail.classList.add("dragging");
-        topBar.classList.add("scrub-active");
+        dragging = true; lastY = e.touches[0].clientY; accumY = 0;
+        rail.classList.add("dragging"); topBar.classList.add("scrub-active");
         scrubHud.textContent = `Q.${STATE.activeQ}`;
         scrubHud.style.left = `${e.touches[0].clientX - 48}px`;
         scrubHud.style.top = `${e.touches[0].clientY}px`;
@@ -907,19 +953,9 @@
         if (!dragging || e.touches.length !== 1) return;
         e.preventDefault();
         const t = e.touches[0];
-        const dy = t.clientY - lastY;
-        lastY = t.clientY;
-        accumY += dy;
-
-        while (accumY >= STEP_Y) {
-          accumY -= STEP_Y;
-          stepActiveQ(1);
-        }
-        while (accumY <= -STEP_Y) {
-          accumY += STEP_Y;
-          stepActiveQ(-1);
-        }
-
+        accumY += t.clientY - lastY; lastY = t.clientY;
+        while (accumY >= STEP_Y) { accumY -= STEP_Y; stepActiveQ(1); }
+        while (accumY <= -STEP_Y) { accumY += STEP_Y; stepActiveQ(-1); }
         scrubHud.textContent = `Q.${STATE.activeQ}`;
         scrubHud.style.left = `${t.clientX - 48}px`;
         scrubHud.style.top = `${t.clientY}px`;
@@ -927,10 +963,8 @@
 
       const endRail = (e) => {
         if (!dragging) return;
-        e.stopPropagation();
-        dragging = false;
-        rail.classList.remove("dragging");
-        topBar.classList.remove("scrub-active");
+        e.stopPropagation(); dragging = false;
+        rail.classList.remove("dragging"); topBar.classList.remove("scrub-active");
         scrubHud.classList.remove("show");
       };
       rail.addEventListener("touchend", endRail);
@@ -1103,7 +1137,6 @@
           overlay.classList.remove("show"); scrubHud.classList.remove("show");
           topBar.classList.remove("scrub-active"); clearDropHover();
           pinching = true; panActive = false; STATE.lastPinchEnd = Date.now();
-
           const rect = wrap.getBoundingClientRect();
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
@@ -1123,7 +1156,6 @@
         movedDuringTouch = false; handoffScrub = false; activeDropTarget = null;
         accumX = 0; accumY = 0;
 
-        // Unzoomed double-tap & hold edge scrubber
         const w = window.innerWidth;
         const side = startX < w * 0.30 ? "left" : (startX > w * 0.70 ? "right" : null);
         const now = Date.now();
@@ -1138,7 +1170,6 @@
         }
 
         panActive = STATE.zoom > 1.02;
-
         clearTimeout(timer);
         timer = setTimeout(() => {
           if (movedDuringTouch || pinching || dthActive) return;
@@ -1169,7 +1200,6 @@
         }
 
         const t = e.touches[0];
-
         if (dthArmed && !dthActive && Math.abs(t.clientY - startY) > 10) activateDth(t.clientX, t.clientY);
         if (dthActive) {
           e.preventDefault();
@@ -1181,7 +1211,6 @@
           return;
         }
 
-        // Restored Move-Q -> Frozen Pane Handoff Scrubbing
         if (handoffScrub) {
           e.preventDefault();
           clearDropHover();
@@ -1206,7 +1235,6 @@
         }
 
         const dx = t.clientX - startX, dy = t.clientY - startY;
-
         if (wheelOpen) {
           e.preventDefault();
           const dist = Math.hypot(dx, dy);
@@ -1238,10 +1266,7 @@
           return;
         }
 
-        if (Math.hypot(dx, dy) > 10) {
-          movedDuringTouch = true;
-          clearTimeout(timer);
-        }
+        if (Math.hypot(dx, dy) > 10) { movedDuringTouch = true; clearTimeout(timer); }
         if (panActive && STATE.zoom > 1.02) {
           e.preventDefault();
           STATE.panX = panBaseX + (t.clientX - panStartX);
