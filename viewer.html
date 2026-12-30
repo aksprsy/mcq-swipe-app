@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pinnacle Maths 8th Ed — Full-Page OMR</title>
+  <title>Pinnacle 8th Ed — Full-Page OMR</title>
   <script>
     (function() {
       const t = localStorage.getItem("pm8_theme") || "dark";
@@ -242,7 +242,7 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
-    /* Zoom-Only Right-Side Rectangular Question Slider */
+    /* Zoom-Only Right-Side Rectangular Slider */
     .zoom-rail {
       position: fixed;
       right: 7px;
@@ -507,8 +507,15 @@
   </div>
 
   <script>
-    const CH_SLUG = new URLSearchParams(location.search).get("ch") || "01_number_system";
-    const STORE_KEY = `pm8_${CH_SLUG}`;
+    const PARAMS = new URLSearchParams(location.search);
+    const BOOK_KEY = PARAMS.get("book") || "maths";
+    const BOOK_CFG = {
+      maths:     { dir: "chapters",           prefix: "pm8" },
+      reasoning: { dir: "chapters_reasoning", prefix: "pr8" },
+      english:   { dir: "chapters_english",   prefix: "pe8" }
+    }[BOOK_KEY] || { dir: "chapters", prefix: "pm8" };
+    const CH_SLUG = PARAMS.get("ch") || "01_number_system";
+    const STORE_KEY = `${BOOK_CFG.prefix}_${CH_SLUG}`;
     const AUTO_HIDE_MS = 3500;
 
     const STATE = {
@@ -750,7 +757,7 @@
     function openBackupModal() {
       clearHideTimer();
       document.getElementById("backupText").value = JSON.stringify({
-        slug: CH_SLUG, chapter: STATE.data.chapter, picked: STATE.picked,
+        book: BOOK_KEY, slug: CH_SLUG, chapter: STATE.data.chapter, picked: STATE.picked,
         starred: STATE.starred, answerOverrides: STATE.answerOverrides, lastPageIdx: STATE.activePageIdx
       }, null, 2);
       document.getElementById("backupModal").classList.add("show");
@@ -759,7 +766,7 @@
     function downloadBackup() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([document.getElementById("backupText").value], { type: "application/json" }));
-      a.download = `${CH_SLUG}_backup.json`; a.click();
+      a.download = `${BOOK_KEY}_${CH_SLUG}_backup.json`; a.click();
     }
     function importBackup() {
       try {
@@ -778,7 +785,7 @@
 
     async function init() {
       loadStore(); syncLockUI(); syncSoundBtn(); setupTimerButton(); loadSoundManifest();
-      STATE.data = await (await fetch(`./chapters/${CH_SLUG}/data.json`)).json();
+      STATE.data = await (await fetch(`./${BOOK_CFG.dir}/${CH_SLUG}/data.json`)).json();
       document.title = `${STATE.data.chapter} — OMR`;
       if (STATE.activePageIdx < 0 || STATE.activePageIdx >= STATE.data.pages.length) STATE.activePageIdx = 0;
       STATE.activeQ = firstUnansweredOrFirst(STATE.activePageIdx);
@@ -794,7 +801,7 @@
       document.getElementById("pagesWrap").innerHTML = STATE.data.pages.map((p, idx) => `
         <div class="page-card" id="page-${idx}" data-idx="${idx}">
           <span class="page-label">p.${p.page}</span>
-          <img src="./chapters/${CH_SLUG}/${p.image}" alt="Page ${p.page}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+          <img src="./${BOOK_CFG.dir}/${CH_SLUG}/${p.image}" alt="Page ${p.page}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
         </div>
       `).join("");
     }
@@ -905,7 +912,7 @@
       const rail = document.getElementById("zoomRail");
       const scrubHud = document.getElementById("scrubHud");
       const topBar = document.getElementById("topBar");
-      let dragging = false, moved = false, lastY = 0, accumY = 0;
+      let dragging = false, lastY = 0, accumY = 0;
       const STEP_Y = 20;
 
       document.getElementById("zrMinus").addEventListener("click", (e) => {
@@ -923,7 +930,6 @@
         e.stopPropagation();
         if (e.touches.length !== 1) return;
         dragging = true;
-        moved = false;
         lastY = e.touches[0].clientY;
         accumY = 0;
         rail.classList.add("dragging");
@@ -942,7 +948,6 @@
         const dy = t.clientY - lastY;
         lastY = t.clientY;
         accumY += dy;
-        if (Math.abs(dy) > 2) moved = true;
 
         while (accumY >= STEP_Y) {
           accumY -= STEP_Y;

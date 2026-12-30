@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Pinnacle Maths 8th Ed — Chapters</title>
+  <title>Pinnacle 8th Ed — Study Hub</title>
   <script>
     (function() {
       const t = localStorage.getItem("pm8_theme") || "dark";
@@ -26,7 +26,6 @@
       --green: #22c55e;
       --gold: #f59e0b;
       --bar-bg: rgba(15, 23, 42, 0.75);
-      --pill-bg: #1e293b;
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     [data-theme="light"] {
@@ -40,7 +39,6 @@
       --green: #16a34a;
       --gold: #d97706;
       --bar-bg: #e2e8f0;
-      --pill-bg: #e2e8f0;
       --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
@@ -54,27 +52,46 @@
 
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding: 2px 2px 6px;
+      margin-bottom: 8px; padding: 2px 2px 6px;
       border-bottom: 1px solid var(--border);
     }
     h1 { font-size: 15.5px; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
     .sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
 
-    .hdr-actions {
-      display: flex; align-items: center; gap: 6px;
-    }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
       width: 34px; height: 34px;
       display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 9px;
-      background: var(--card); border: 1px solid var(--border);
-      color: var(--text); font-size: 15px; cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.1s ease, border-color 0.12s ease;
+      border-radius: 9px; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 15px; cursor: pointer; box-shadow: var(--shadow);
     }
     .icon-btn:active { transform: scale(0.93); border-color: var(--accent); }
 
-    /* Compact 2-column vibrant grid */
+    /* Book Switcher Tabs */
+    .book-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .book-tab {
+      font-size: 12px; font-weight: 800;
+      padding: 7px 6px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .book-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: #7dd3fc;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -83,64 +100,57 @@
     .ch-card {
       position: relative;
       display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--card); border: 1px solid var(--border);
       border-left: 3.5px solid var(--card-accent, var(--accent));
-      border-radius: 9px;
-      padding: 8px 9px 7px;
-      text-decoration: none; color: inherit;
-      box-shadow: var(--shadow);
-      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+      border-radius: 9px; padding: 8px 9px 7px;
+      text-decoration: none; color: inherit; box-shadow: var(--shadow);
     }
     .ch-card:active { transform: scale(0.97); background: var(--card-hover); }
-
-    .ch-head {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 5px;
-    }
+    .ch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
     .ch-num {
       font-size: 9.5px; font-weight: 800;
       color: var(--card-accent, var(--accent));
       background: color-mix(in srgb, var(--card-accent, var(--accent)) 16%, transparent);
-      border-radius: 5px;
-      padding: 1px 5px;
-      line-height: 1.3;
-      flex-shrink: 0;
+      border-radius: 5px; padding: 1px 5px; line-height: 1.3; flex-shrink: 0;
     }
-    .ch-stats {
-      font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap;
-      line-height: 1.3;
-    }
+    .ch-stats { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .ch-stats .star { color: var(--gold); margin-left: 3px; }
-
     .ch-title {
       font-size: 12.2px; font-weight: 700; line-height: 1.25;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-
-    .bar-bg {
-      width: 100%; height: 4px; background: var(--bar-bg);
-      border-radius: 999px; overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--card-accent, var(--accent));
-      border-radius: 999px; width: 0%;
-      transition: width 0.2s ease;
+    .bar-bg { width: 100%; height: 4px; background: var(--bar-bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--card-accent, var(--accent)); border-radius: 999px; width: 0%; }
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
     }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Pinnacle Maths (8th Ed)</h1>
+      <h1 id="bookTitle">Pinnacle Maths (8th Ed)</h1>
       <div id="overall" class="sub">Loading chapters...</div>
     </div>
     <div class="hdr-actions">
-      <button id="soundBtn" class="icon-btn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+      <button id="soundBtn" class="icon-btn" onclick="cycleSoundMode()" title="Sound: Meme / Classic / Mute">🎭</button>
       <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
     </div>
   </header>
+
+  <div class="book-tabs">
+    <button class="book-tab" data-book="maths" onclick="selectBook('maths')">Maths</button>
+    <button class="book-tab" data-book="reasoning" onclick="selectBook('reasoning')">Reasoning</button>
+    <button class="book-tab" data-book="english" onclick="selectBook('english')">English</button>
+  </div>
 
   <div id="list" class="grid"></div>
 
@@ -148,6 +158,12 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    const BOOKS = {
+      maths:     { title: "Pinnacle Maths (8th Ed)",     dir: "chapters",           prefix: "pm8" },
+      reasoning: { title: "Pinnacle Reasoning (8th Ed)", dir: "chapters_reasoning", prefix: "pr8" },
+      english:   { title: "Pinnacle English (8th Ed)",   dir: "chapters_english",   prefix: "pe8" }
+    };
 
     const ACCENTS = [
       "#38bdf8", "#a78bfa", "#34d399", "#f59e0b",
@@ -162,59 +178,75 @@
       if (meta) meta.setAttribute("content", t === "light" ? "#f1f5f9" : "#0b1120");
     }
     function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(cur === "dark" ? "light" : "dark");
+      applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark");
     }
 
-    function applySound(isOn) {
-      localStorage.setItem("pm8_sound", isOn ? "1" : "0");
-      document.getElementById("soundBtn").textContent = isOn ? "🔊" : "🔇";
+    function getSoundMode() {
+      const m = localStorage.getItem("pm8_sound_mode");
+      if (m === "meme" || m === "classic" || m === "mute") return m;
+      return localStorage.getItem("pm8_sound") === "0" ? "mute" : "meme";
     }
-    function toggleSound() {
-      const cur = localStorage.getItem("pm8_sound") !== "0";
-      applySound(!cur);
+    function applySoundMode(mode) {
+      localStorage.setItem("pm8_sound_mode", mode);
+      localStorage.setItem("pm8_sound", mode === "mute" ? "0" : "1");
+      document.getElementById("soundBtn").textContent =
+        mode === "meme" ? "🎭" : mode === "classic" ? "🔊" : "🔇";
+    }
+    function cycleSoundMode() {
+      const order = ["meme", "classic", "mute"];
+      applySoundMode(order[(order.indexOf(getSoundMode()) + 1) % order.length]);
     }
 
-    async function init() {
-      applyTheme(localStorage.getItem("pm8_theme") || "dark");
-      applySound(localStorage.getItem("pm8_sound") !== "0");
-
-      const res = await fetch("./chapters/manifest.json");
-      const chapters = await res.json();
-
-      let totalQs = 0, totalDone = 0;
+    async function selectBook(bookKey) {
+      localStorage.setItem("active_book", bookKey);
+      document.querySelectorAll(".book-tab").forEach(b => b.classList.toggle("active", b.dataset.book === bookKey));
+      const book = BOOKS[bookKey] || BOOKS.maths;
+      document.getElementById("bookTitle").textContent = book.title;
       const list = document.getElementById("list");
+      const overall = document.getElementById("overall");
 
-      list.innerHTML = chapters.map((ch, idx) => {
-        const key = `pm8_${ch.slug}`;
-        let done = 0, stars = 0;
-        try {
-          const s = JSON.parse(localStorage.getItem(key) || "{}");
-          done = Object.keys(s.picked || {}).length;
-          stars = Object.keys(s.starred || {}).length;
-        } catch {}
+      try {
+        const res = await fetch(`./${book.dir}/manifest.json`);
+        if (!res.ok) throw new Error("missing");
+        const chapters = await res.json();
 
-        totalQs += ch.questions;
-        totalDone += done;
-        const pct = ch.questions ? Math.min(100, Math.round((done / ch.questions) * 100)) : 0;
-        const color = pct === 100 ? "#22c55e" : ACCENTS[idx % ACCENTS.length];
+        let totalQs = 0, totalDone = 0;
+        list.innerHTML = chapters.map((ch, idx) => {
+          const key = `${book.prefix}_${ch.slug}`;
+          let done = 0, stars = 0;
+          try {
+            const s = JSON.parse(localStorage.getItem(key) || "{}");
+            done = Object.keys(s.picked || {}).length;
+            stars = Object.keys(s.starred || {}).length;
+          } catch {}
 
-        return `
-          <a class="ch-card" style="--card-accent:${color}" href="./viewer.html?ch=${encodeURIComponent(ch.slug)}">
-            <div class="ch-head">
-              <span class="ch-num">${String(idx + 1).padStart(2, "0")}</span>
-              <span class="ch-stats">${done}/${ch.questions}${stars ? `<span class="star">★${stars}</span>` : ""}</span>
-            </div>
-            <div class="ch-title">${ch.title}</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </a>
-        `;
-      }).join("");
+          totalQs += ch.questions;
+          totalDone += done;
+          const pct = ch.questions ? Math.min(100, Math.round((done / ch.questions) * 100)) : 0;
+          const color = pct === 100 ? "#22c55e" : ACCENTS[idx % ACCENTS.length];
 
-      document.getElementById("overall").textContent =
-        `${chapters.length} chapters • ${totalDone}/${totalQs} attempted`;
+          return `
+            <a class="ch-card" style="--card-accent:${color}" href="./viewer.html?book=${bookKey}&ch=${encodeURIComponent(ch.slug)}">
+              <div class="ch-head">
+                <span class="ch-num">${String(idx + 1).padStart(2, "0")}</span>
+                <span class="ch-stats">${done}/${ch.questions}${stars ? `<span class="star">★${stars}</span>` : ""}</span>
+              </div>
+              <div class="ch-title">${ch.title}</div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </a>
+          `;
+        }).join("");
+
+        overall.textContent = `${chapters.length} chapter(s) • ${totalDone}/${totalQs} attempted`;
+      } catch {
+        list.innerHTML = `<div class="empty-msg">No ${bookKey} chapters added yet.</div>`;
+        overall.textContent = "Coming soon";
+      }
     }
-    init();
+
+    applyTheme(localStorage.getItem("pm8_theme") || "dark");
+    applySoundMode(getSoundMode());
+    selectBook(localStorage.getItem("active_book") || "maths");
   </script>
 </body>
 </html>
