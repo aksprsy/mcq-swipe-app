@@ -398,7 +398,6 @@
     .modal { width: 100%; max-width: 360px; background: var(--bar); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .modal-title { font-size: 14px; font-weight: 800; color: var(--text); }
     .modal-sub { font-size: 11.5px; color: var(--muted); }
-    .modal textarea { width: 100%; height: 110px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 11px; font-family: monospace; resize: none; }
     .key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .key-opt { padding: 12px 0; border-radius: 9px; background: var(--bg); border: 2px solid var(--border); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; text-align: center; }
     .key-opt.current { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #bbf7d0; }
@@ -436,7 +435,6 @@
           <button class="tool-btn edit-key" onclick="openKeyModal()">✎ Key</button>
           <button class="tool-btn warn" onclick="resetWrongOnly()">↻ Wrong</button>
           <button class="tool-btn" onclick="resetCurrentPage()">↺</button>
-          <button class="tool-btn" onclick="openBackupModal()">💾</button>
         </div>
       </div>
       <div id="bubbleStrip" class="bubble-strip"></div>
@@ -490,18 +488,6 @@
       <div class="modal-actions">
         <button class="m-btn" onclick="clearAnswerOverride()">Reset to PDF Key</button>
         <button class="m-btn primary" onclick="closeKeyModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="backupModal" class="modal-bg" onclick="if(event.target===this) closeBackupModal()">
-    <div class="modal">
-      <div class="modal-title">Backup / Restore Progress</div>
-      <textarea id="backupText" placeholder="Export JSON or paste a saved backup here..."></textarea>
-      <div class="modal-actions">
-        <button class="m-btn" onclick="downloadBackup()">Download JSON</button>
-        <button class="m-btn" onclick="importBackup()">Restore</button>
-        <button class="m-btn primary" onclick="closeBackupModal()">Close</button>
       </div>
     </div>
   </div>
@@ -752,30 +738,6 @@
       if (!confirm(`Clear ${wrongQs.length} wrong answer(s)?`)) return;
       wrongQs.forEach(q => delete STATE.picked[q]);
       saveStore(); renderBar(); showToast("info", `Cleared ${wrongQs.length} wrong`);
-    }
-
-    function openBackupModal() {
-      clearHideTimer();
-      document.getElementById("backupText").value = JSON.stringify({
-        book: BOOK_KEY, slug: CH_SLUG, chapter: STATE.data.chapter, picked: STATE.picked,
-        starred: STATE.starred, answerOverrides: STATE.answerOverrides, lastPageIdx: STATE.activePageIdx
-      }, null, 2);
-      document.getElementById("backupModal").classList.add("show");
-    }
-    function closeBackupModal() { document.getElementById("backupModal").classList.remove("show"); scheduleAutoHide(); }
-    function downloadBackup() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([document.getElementById("backupText").value], { type: "application/json" }));
-      a.download = `${BOOK_KEY}_${CH_SLUG}_backup.json`; a.click();
-    }
-    function importBackup() {
-      try {
-        const obj = JSON.parse(document.getElementById("backupText").value);
-        if (obj.picked) STATE.picked = obj.picked;
-        if (obj.starred) STATE.starred = obj.starred;
-        if (obj.answerOverrides) STATE.answerOverrides = obj.answerOverrides;
-        saveStore(); renderBar(); closeBackupModal(); showToast("info", "Progress restored");
-      } catch { alert("Invalid JSON backup."); }
     }
 
     function firstUnansweredOrFirst(pageIdx) {
