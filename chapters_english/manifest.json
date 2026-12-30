@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "01_spot_the_error",
+    "title": "Spot the Error",
+    "questions": 698
+  },
+  {
+    "slug": "02_sentence_improvement",
+    "title": "Sentence Improvement",
+    "questions": 740
+  },
+  {
+    "slug": "03_narration",
+    "title": "Narration",
+    "questions": 238
+  },
+  {
+    "slug": "04_active_passive",
+    "title": "Active Passive",
+    "questions": 250
+  },
+  {
+    "slug": "05_para_jumble",
+    "title": "Para Jumble",
+    "questions": 329
+  },
+  {
+    "slug": "06_fill_in_the_blanks",
+    "title": "Fill in the Blanks",
+    "questions": 656
+  },
+  {
+    "slug": "07_cloze_test",
+    "title": "Cloze Test",
+    "questions": 669
+  },
+  {
+    "slug": "08_comprehension",
+    "title": "Comprehension",
+    "questions": 297
+  },
+  {
+    "slug": "09_one_word_substitution",
+    "title": "One Word Substitution",
+    "questions": 678
+  },
+  {
+    "slug": "10_idioms",
+    "title": "Idioms",
+    "questions": 761
+  },
+  {
+    "slug": "11_synonyms",
+    "title": "Synonyms",
+    "questions": 764
+  },
+  {
+    "slug": "12_antonyms",
+    "title": "Antonyms",
+    "questions": 740
+  },
+  {
+    "slug": "13_spelling_check",
+    "title": "Spelling Check",
+    "questions": 654
+  },
+  {
+    "slug": "14_homonyms",
+    "title": "Homonyms",
+    "questions": 118
+  },
+  {
+    "slug": "15_miscellaneous",
+    "title": "Miscellaneous",
+    "questions": 12
+  }
+]
