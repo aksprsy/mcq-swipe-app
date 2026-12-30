@@ -61,7 +61,8 @@
       box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
     }
     .top-bar.scrub-active .lock-btn,
-    .top-bar.scrub-active .f-btn {
+    .top-bar.scrub-active .f-btn,
+    .top-bar.scrub-active .edit-key {
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
     }
     .bar-row {
@@ -100,6 +101,7 @@
     }
     .q-toggle.correct { background: linear-gradient(135deg, #16a34a, #22c55e); border-color: #dcfce7; }
     .q-toggle.wrong { background: linear-gradient(135deg, #dc2626, #ef4444); border-color: #fee2e2; }
+    .q-toggle.unknown { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fef3c7; }
     .q-toggle .caret { font-size: 10px; opacity: 0.9; transition: transform 0.18s ease; }
     .q-toggle.open .caret { transform: rotate(180deg); }
 
@@ -109,6 +111,11 @@
       border-radius: 7px; padding: 3px 7px; cursor: pointer;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .home-btn {
+      font-size: 16px;
+      padding: 4px 11px;
+      min-width: 38px;
     }
     .tool-btn.warn {
       font-size: 11px; font-weight: 700; color: #fecaca;
@@ -121,16 +128,22 @@
     }
     .lock-btn.locked { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: var(--accent); }
     .lock-btn.drop-hover,
-    .f-btn.drop-hover {
+    .f-btn.drop-hover,
+    .edit-key.drop-hover {
       background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
       border-color: #e0f2fe !important; color: #fff !important;
       transform: scale(1.18);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.95) !important;
     }
+    .edit-key.drop-hover {
+      background: linear-gradient(135deg, #d97706, #f59e0b) !important;
+      border-color: #fef3c7 !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.95) !important;
+    }
 
-    /* Live Loading Status Pill (auto-hides once pages + sounds are ready) */
+    /* Live Loading Status Pill */
     .load-bar {
-      position: fixed; left: 50%; top: 44px; transform: translateX(-50%);
+      position: fixed; left: 50%; top: 46px; transform: translateX(-50%);
       z-index: 109;
       background: rgba(15, 23, 42, 0.90);
       border: 1px solid rgba(56, 189, 248, 0.5);
@@ -181,8 +194,10 @@
     }
     .bubble.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #bbf7d0; font-size: 11px; }
     .bubble.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fecaca; font-size: 10.5px; }
+    .bubble.unknown { background: rgba(245, 158, 11, 0.22); border-color: var(--gold); color: #fef3c7; font-size: 10.5px; }
     [data-theme="light"] .bubble.correct { color: #14532d; }
     [data-theme="light"] .bubble.wrong { color: #7f1d1d; }
+    [data-theme="light"] .bubble.unknown { color: #78350f; }
     .bubble.starred::after { content: "★"; color: var(--gold); font-size: 10px; margin-left: 1px; }
     .bubble.active {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
@@ -202,6 +217,7 @@
     .result-toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     .result-toast.ok { background: linear-gradient(135deg, #16a34a, #22c55e); border: 1.5px solid #dcfce7; }
     .result-toast.bad { background: linear-gradient(135deg, #dc2626, #ef4444); border: 1.5px solid #fee2e2; }
+    .result-toast.unknown { background: linear-gradient(135deg, #d97706, #f59e0b); border: 1.5px solid #fef3c7; }
     .result-toast.info { background: rgba(30, 41, 59, 0.96); border: 1.5px solid var(--accent); color: #e0f2fe; }
 
     .scrub-hud {
@@ -231,7 +247,7 @@
     }
 
     /* Native scroll at 1.0x; locked GPU pan layer ONLY when zoomed */
-    .zoom-viewport { width: 100%; padding-top: 46px; }
+    .zoom-viewport { width: 100%; padding-top: 48px; }
     .pages-wrap {
       display: flex; flex-direction: column; gap: 10px;
       padding: 8px 4px 90px;
@@ -250,7 +266,11 @@
     .page-card img {
       width: 100%; height: auto; display: block;
       pointer-events: none; user-select: none; -webkit-touch-callout: none;
+      transition: filter 0.18s ease;
     }
+    body[data-pdf-mode="dim"] .page-card img { filter: brightness(0.78) contrast(1.06); }
+    body[data-pdf-mode="invert"] .page-card { background: #0f172a; }
+    body[data-pdf-mode="invert"] .page-card img { filter: invert(0.92) hue-rotate(180deg) brightness(0.95); }
     .page-label {
       position: absolute; top: 4px; right: 6px;
       background: rgba(15, 23, 42, 0.72); color: #fff;
@@ -362,17 +382,68 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Modals */
+    /* Upgraded Edit Answer Key Modal */
     .modal-bg { position: fixed; inset: 0; z-index: 1200; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.show { display: flex; }
-    .modal { width: 100%; max-width: 360px; background: var(--bar); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .modal-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .modal { width: 100%; max-width: 360px; background: var(--bar); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+    .key-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .edited-badge {
+      display: none;
+      font-size: 10px; font-weight: 800;
+      color: #fef3c7; background: rgba(245, 158, 11, 0.25);
+      border: 1px solid var(--gold);
+      border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+    }
+    .edited-badge.show { display: inline-flex; align-items: center; gap: 3px; }
     .modal-sub { font-size: 11.5px; color: var(--muted); }
+
+    .key-stepper {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px;
+    }
+    .step-btn {
+      width: 38px; height: 34px; border-radius: 7px;
+      background: var(--bar); border: 1px solid var(--border);
+      color: var(--text); font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .step-btn:active { transform: scale(0.93); border-color: var(--accent); }
+    .step-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .step-label { font-size: 13px; font-weight: 800; color: var(--accent); }
+    .key-slider { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
+
     .key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .key-opt { padding: 12px 0; border-radius: 9px; background: var(--bg); border: 2px solid var(--border); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; text-align: center; }
-    .key-opt.current { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #bbf7d0; }
+    .key-opt {
+      padding: 12px 0; border-radius: 9px;
+      background: var(--bg); border: 2px solid var(--border);
+      color: var(--text); font-size: 16px; font-weight: 800;
+      cursor: pointer; text-align: center; position: relative;
+    }
+    .key-opt.pdf-key {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.14);
+      color: #bbf7d0;
+    }
+    [data-theme="light"] .key-opt.pdf-key { color: #14532d; }
+    .key-opt.current-override {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: var(--gold);
+      color: #fef3c7;
+    }
+    [data-theme="light"] .key-opt.current-override { color: #78350f; }
+    .key-opt.current-override::after {
+      content: "★";
+      font-size: 11px;
+      color: var(--gold);
+      position: absolute;
+      top: 3px;
+      right: 5px;
+    }
+
     .modal-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
-    .m-btn { font-size: 11.5px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+    .m-btn { font-size: 11.5px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 7px 11px; cursor: pointer; }
     .m-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   </style>
 </head>
@@ -380,7 +451,7 @@
   <div class="top-bar" id="topBar">
     <div class="bar-row">
       <div class="left-meta">
-        <a href="./index.html" class="tool-btn" title="All Chapters">☰</a>
+        <a href="./index.html" class="tool-btn home-btn" title="All Chapters">☰</a>
         <div id="pageBadge" class="page-badge">p.—</div>
       </div>
       <button id="qToggle" class="q-toggle" onclick="toggleDrawer()">
@@ -401,8 +472,9 @@
         </div>
         <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
           <span id="chProg" class="ch-prog">0/0</span>
+          <button id="pdfModeBtn" class="tool-btn" onclick="cyclePdfMode()" title="Page Filter: Normal / Dim / Invert">📄</button>
           <button id="soundModeBtn" class="tool-btn" onclick="cycleSoundMode()">🎭</button>
-          <button class="tool-btn edit-key" onclick="openKeyModal()">✎ Key</button>
+          <button id="editKeyBtn" class="tool-btn edit-key" onclick="openKeyModal()">✎ Key</button>
           <button class="tool-btn warn" onclick="resetWrongOnly()">↻ Wrong</button>
           <button class="tool-btn" onclick="resetCurrentPage()">↺</button>
         </div>
@@ -411,7 +483,7 @@
     </div>
   </div>
 
-  <!-- Live Loading Indicator (auto-hides once ready) -->
+  <!-- Live Loading Indicator -->
   <div id="loadBar" class="load-bar">
     <span id="loadPagesTxt">Pages 0/0</span>
     <span id="loadSoundTxt">🎵 0%</span>
@@ -451,10 +523,24 @@
     </div>
   </div>
 
+  <!-- Upgraded Edit Answer Key Modal -->
   <div id="keyModal" class="modal-bg" onclick="if(event.target===this) closeKeyModal()">
     <div class="modal">
-      <div id="keyModalTitle" class="modal-title">Edit Answer Key — Q.1</div>
-      <div id="keyModalSub" class="modal-sub">Tap the correct option to override the master answer key:</div>
+      <div class="key-head">
+        <div id="keyModalTitle" class="modal-title">Edit Answer Key — Q.1</div>
+        <span id="keyEditedBadge" class="edited-badge">★ Edited</span>
+      </div>
+      <div id="keyModalSub" class="modal-sub">Tap an option to override the PDF key:</div>
+
+      <div class="key-stepper">
+        <button class="step-btn" onclick="stepKeyModalQ(-1)" title="Previous Question">‹</button>
+        <div class="step-mid">
+          <span id="keyStepLabel" class="step-label">Q.1</span>
+          <input id="keyQSlider" class="key-slider" type="range" min="0" max="0" value="0" oninput="onKeySliderInput(this.value)" />
+        </div>
+        <button class="step-btn" onclick="stepKeyModalQ(1)" title="Next Question">›</button>
+      </div>
+
       <div class="key-grid">
         <button class="key-opt" data-k="a" onclick="setAnswerOverride('a')">A</button>
         <button class="key-opt" data-k="b" onclick="setAnswerOverride('b')">B</button>
@@ -463,7 +549,7 @@
       </div>
       <div class="modal-actions">
         <button class="m-btn" onclick="clearAnswerOverride()">Reset to PDF Key</button>
-        <button class="m-btn primary" onclick="closeKeyModal()">Close</button>
+        <button class="m-btn primary" onclick="closeKeyModal()">Done</button>
       </div>
     </div>
   </div>
@@ -492,8 +578,27 @@
     };
 
     const SOUND_MANIFEST = { right: [], wrong: [] };
-    const SOUND_CACHE = {}; // { url: HTMLAudioElement }
+    const SOUND_CACHE = {};
     let currentAudio = null, audioCtx = null;
+
+    /* Page Dim / Invert Filter Mode */
+    function getPdfMode() {
+      const m = localStorage.getItem("pm8_pdf_mode");
+      return (m === "normal" || m === "dim" || m === "invert") ? m : "normal";
+    }
+    function applyPdfMode(mode) {
+      document.body.setAttribute("data-pdf-mode", mode);
+      localStorage.setItem("pm8_pdf_mode", mode);
+      const btn = document.getElementById("pdfModeBtn");
+      if (btn) btn.textContent = mode === "normal" ? "📄" : mode === "dim" ? "🌘" : "🌙";
+    }
+    function cyclePdfMode() {
+      const order = ["normal", "dim", "invert"];
+      const next = order[(order.indexOf(getPdfMode()) + 1) % order.length];
+      applyPdfMode(next);
+      showToast("info", next === "normal" ? "Page: Normal" : next === "dim" ? "Page: Dimmed" : "Page: Dark Invert");
+      scheduleAutoHide();
+    }
 
     function updateLoadBar() {
       const bar = document.getElementById("loadBar");
@@ -503,11 +608,8 @@
       const soundsDone = STATE.soundsPct >= 100;
       pTxt.textContent = `Pages ${STATE.pagesLoaded}/${STATE.pagesTotal}`;
       sTxt.textContent = `🎵 ${STATE.soundsPct}%`;
-      if (pagesDone && soundsDone) {
-        bar.classList.remove("show");
-      } else {
-        bar.classList.add("show");
-      }
+      if (pagesDone && soundsDone) bar.classList.remove("show");
+      else bar.classList.add("show");
     }
 
     function getSoundMode() {
@@ -560,9 +662,7 @@
                 r = await fetch(u);
                 if (r.ok) await cache.put(u, r.clone());
               }
-              if (r && r.ok) {
-                blobUrl = URL.createObjectURL(await r.blob());
-              }
+              if (r && r.ok) blobUrl = URL.createObjectURL(await r.blob());
             }
             const audio = new Audio(blobUrl);
             audio.preload = "auto";
@@ -668,30 +768,88 @@
       else { scheduleAutoHide(); showToast("info", "Strip unlocked"); }
     }
 
+    /* Upgraded Edit Answer Key Modal */
+    function renderKeyModal() {
+      const allQs = allChapterQs();
+      const q = STATE.activeQ;
+      const idx = Math.max(0, allQs.indexOf(q));
+      const pdfAns = STATE.data?.answers?.[q];
+      const overrideAns = STATE.answerOverrides[String(q)];
+
+      document.getElementById("keyModalTitle").textContent = `Edit Answer Key — Q.${q}`;
+      document.getElementById("keyStepLabel").textContent = `Q.${q} (${idx + 1}/${allQs.length})`;
+
+      const slider = document.getElementById("keyQSlider");
+      slider.max = Math.max(0, allQs.length - 1);
+      slider.value = idx;
+
+      const badge = document.getElementById("keyEditedBadge");
+      badge.classList.toggle("show", Boolean(overrideAns));
+
+      const sub = document.getElementById("keyModalSub");
+      if (overrideAns) {
+        sub.textContent = `PDF Key: ${(pdfAns || "?").toUpperCase()}  →  Overridden to: ${overrideAns.toUpperCase()} ★`;
+      } else if (pdfAns) {
+        sub.textContent = `Current PDF Key: ${pdfAns.toUpperCase()}. Tap an option to override:`;
+      } else {
+        sub.textContent = `PDF Key missing (?). Tap an option to set it:`;
+      }
+
+      document.querySelectorAll(".key-opt").forEach(btn => {
+        const k = btn.dataset.k;
+        btn.classList.toggle("pdf-key", k === pdfAns && k !== overrideAns);
+        btn.classList.toggle("current-override", k === overrideAns);
+      });
+    }
     function openKeyModal() {
       clearHideTimer();
-      const q = STATE.activeQ, curAns = getCorrectAns(q);
-      document.getElementById("keyModalTitle").textContent = `Edit Answer Key — Q.${q}`;
-      document.querySelectorAll(".key-opt").forEach(btn => btn.classList.toggle("current", btn.dataset.k === curAns));
+      renderKeyModal();
       document.getElementById("keyModal").classList.add("show");
     }
-    function closeKeyModal() { document.getElementById("keyModal").classList.remove("show"); scheduleAutoHide(); }
+    function closeKeyModal() {
+      document.getElementById("keyModal").classList.remove("show");
+      scheduleAutoHide();
+    }
+    function stepKeyModalQ(delta) {
+      const allQs = allChapterQs();
+      if (!allQs.length) return;
+      const curIdx = Math.max(0, allQs.indexOf(STATE.activeQ));
+      const nextIdx = Math.max(0, Math.min(allQs.length - 1, curIdx + delta));
+      STATE.activeQ = allQs[nextIdx];
+      updateActiveHighlight();
+      renderKeyModal();
+    }
+    function onKeySliderInput(val) {
+      const allQs = allChapterQs();
+      const idx = Math.max(0, Math.min(allQs.length - 1, parseInt(val, 10) || 0));
+      if (!allQs.length) return;
+      STATE.activeQ = allQs[idx];
+      updateActiveHighlight();
+      renderKeyModal();
+    }
     function setAnswerOverride(opt) {
-      STATE.answerOverrides[String(STATE.activeQ)] = opt; saveStore(); renderBar(); closeKeyModal();
-      showToast("info", `Q.${STATE.activeQ} key set to ${opt.toUpperCase()}`);
+      STATE.answerOverrides[String(STATE.activeQ)] = opt;
+      saveStore();
+      renderBar();
+      renderKeyModal();
+      showToast("info", `Q.${STATE.activeQ} key set to ${opt.toUpperCase()} ★`);
     }
     function clearAnswerOverride() {
-      delete STATE.answerOverrides[String(STATE.activeQ)]; saveStore(); renderBar(); closeKeyModal();
+      delete STATE.answerOverrides[String(STATE.activeQ)];
+      saveStore();
+      renderBar();
+      renderKeyModal();
       showToast("info", `Q.${STATE.activeQ} key reset to PDF`);
     }
 
     function updateQTogglePill() {
       const btn = document.getElementById("qToggle"), lbl = document.getElementById("qToggleLabel");
       const q = STATE.activeQ, pick = STATE.picked[q], ans = getCorrectAns(q), star = STATE.starred[q] ? "★" : "";
-      btn.classList.remove("correct", "wrong");
+      btn.classList.remove("correct", "wrong", "unknown");
       if (pick) {
-        if (pick === ans) { btn.classList.add("correct"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}`; }
-        else { btn.classList.add("wrong"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}→${(ans || "?").toUpperCase()}`; }
+        if (!ans) { btn.classList.add("unknown"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}→?`; }
+        else if (pick === ans) { btn.classList.add("correct"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}`; }
+        else { btn.classList.add("wrong"); lbl.textContent = `${star}${q}:${pick.toUpperCase()}→${ans.toUpperCase()}`; }
       } else lbl.textContent = `${star}Q.${q}`;
     }
     function getPageLabelForQ(qNum) {
@@ -773,7 +931,7 @@
     }
     function resetWrongOnly() {
       scheduleAutoHide();
-      const wrongQs = allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
+      const wrongQs = allChapterQs().filter(q => STATE.picked[q] && getCorrectAns(q) && STATE.picked[q] !== getCorrectAns(q));
       if (!wrongQs.length) { showToast("info", "No wrong answers to clear"); return; }
       if (!confirm(`Clear ${wrongQs.length} wrong answer(s)?`)) return;
       wrongQs.forEach(q => delete STATE.picked[q]);
@@ -786,6 +944,7 @@
     }
 
     async function init() {
+      applyPdfMode(getPdfMode());
       loadStore(); syncLockUI(); syncSoundBtn(); setupTimerButton();
       loadSoundManifest();
       STATE.data = await (await fetch(`./${BOOK_CFG.dir}/${CH_SLUG}/data.json`)).json();
@@ -814,10 +973,7 @@
       `).join("");
 
       wrap.querySelectorAll("img").forEach(img => {
-        const done = () => {
-          STATE.pagesLoaded++;
-          updateLoadBar();
-        };
+        const done = () => { STATE.pagesLoaded++; updateLoadBar(); };
         if (img.complete) done();
         else {
           img.addEventListener("load", done, { once: true });
@@ -833,15 +989,16 @@
     }
     function allChapterQs() { return STATE.data.pages.flatMap(p => p.questions); }
     function visibleQs() {
-      if (STATE.filter === "wrong") return allChapterQs().filter(q => STATE.picked[q] && STATE.picked[q] !== getCorrectAns(q));
+      if (STATE.filter === "wrong") return allChapterQs().filter(q => STATE.picked[q] && getCorrectAns(q) && STATE.picked[q] !== getCorrectAns(q));
       if (STATE.filter === "starred") return allChapterQs().filter(q => STATE.starred[q]);
       return STATE.data.pages[STATE.activePageIdx].questions;
     }
     function updateStats() {
       const pQs = STATE.data.pages[STATE.activePageIdx].questions;
       const done = pQs.filter(q => STATE.picked[q]).length;
-      const right = pQs.filter(q => STATE.picked[q] && STATE.picked[q] === getCorrectAns(q)).length;
-      document.getElementById("statPill").textContent = done ? `${done}/${pQs.length} • ${Math.round((right / done) * 100)}%` : `0/${pQs.length}`;
+      const graded = pQs.filter(q => STATE.picked[q] && getCorrectAns(q)).length;
+      const right = pQs.filter(q => STATE.picked[q] && getCorrectAns(q) && STATE.picked[q] === getCorrectAns(q)).length;
+      document.getElementById("statPill").textContent = graded ? `${done}/${pQs.length} • ${Math.round((right / graded) * 100)}%` : `${done}/${pQs.length}`;
       const allQs = allChapterQs();
       document.getElementById("chProg").textContent = `${allQs.filter(q => STATE.picked[q]).length}/${allQs.length}`;
     }
@@ -862,8 +1019,9 @@
         if (q === STATE.activeQ) cls += " active";
         if (STATE.starred[q]) cls += " starred";
         if (pick) {
-          if (pick === ans) { cls += " correct"; label = `${q}:${pick.toUpperCase()}`; }
-          else { cls += " wrong"; label = `${q}:${pick.toUpperCase()}→${(ans || '?').toUpperCase()}`; }
+          if (!ans) { cls += " unknown"; label = `${q}:${pick.toUpperCase()}→?`; }
+          else if (pick === ans) { cls += " correct"; label = `${q}:${pick.toUpperCase()}`; }
+          else { cls += " wrong"; label = `${q}:${pick.toUpperCase()}→${ans.toUpperCase()}`; }
         }
         return `<div class="${cls}" data-q="${q}">${label}</div>`;
       }).join("") : `<span style="font-size:11.5px;color:var(--muted);padding:4px">No items in this filter</span>`;
@@ -1070,6 +1228,14 @@
       if (x >= lr.left - lPad && x <= lr.right + lPad && y >= lr.top - lPad && y <= lr.bottom + lPad) {
         return { type: "lock", el: lockBtn };
       }
+      const keyBtn = document.getElementById("editKeyBtn");
+      if (keyBtn) {
+        const kr = keyBtn.getBoundingClientRect();
+        const kPad = 16;
+        if (x >= kr.left - kPad && x <= kr.right + kPad && y >= kr.top - kPad && y <= kr.bottom + kPad) {
+          return { type: "key", el: keyBtn };
+        }
+      }
       for (const btn of document.querySelectorAll(".f-btn")) {
         const r = btn.getBoundingClientRect();
         if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12) {
@@ -1080,6 +1246,7 @@
     }
     function clearDropHover() {
       document.getElementById("lockBtn").classList.remove("drop-hover");
+      document.getElementById("editKeyBtn")?.classList.remove("drop-hover");
       document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("drop-hover"));
     }
 
@@ -1217,9 +1384,13 @@
           activeDropTarget = getDropTarget(t.clientX, t.clientY);
           if (activeDropTarget) {
             activeDropTarget.el.classList.add("drop-hover");
-            scrubHud.textContent = activeDropTarget.type === "lock"
-              ? (STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip")
-              : `Filter: ${activeDropTarget.value === "starred" ? "★ Starred" : activeDropTarget.value}`;
+            if (activeDropTarget.type === "lock") {
+              scrubHud.textContent = STATE.drawerLocked ? "🔓 Unlock" : "🔒 Lock Strip";
+            } else if (activeDropTarget.type === "key") {
+              scrubHud.textContent = `✎ Edit Key (Q.${STATE.activeQ})`;
+            } else {
+              scrubHud.textContent = `Filter: ${activeDropTarget.value === "starred" ? "★ Starred" : activeDropTarget.value}`;
+            }
             scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`;
             return;
           }
@@ -1299,6 +1470,7 @@
           const dropped = activeDropTarget; activeDropTarget = null; clearDropHover();
           if (dropped) {
             if (dropped.type === "lock") { toggleLock(); return; }
+            if (dropped.type === "key") { openKeyModal(); return; }
             if (dropped.type === "filter") { setFilter(dropped.value); openDrawer(true); return; }
           }
           if (!STATE.drawerLocked) closeDrawer();
@@ -1332,12 +1504,21 @@
         if (currentChoice === "move") { openDrawer(true); overlay.classList.remove("show"); return; }
 
         if (!STATE.timerRunning && STATE.elapsedSec === 0) startTimer();
-        const qNum = STATE.activeQ, ans = getCorrectAns(qNum), isCorrect = currentChoice === ans;
+        const qNum = STATE.activeQ, ans = getCorrectAns(qNum);
         STATE.picked[qNum] = currentChoice; saveStore();
-        locking = true; playTone(isCorrect); triggerEdgeFlash(isCorrect);
-        burst.className = "wheel-burst"; void burst.offsetWidth; burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
-        if (isCorrect) { showToast("ok", `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`); if (navigator.vibrate) navigator.vibrate([18, 35, 18]); }
-        else { showToast("bad", `Q.${qNum}: ${currentChoice.toUpperCase()} → ${(ans || "?").toUpperCase()}`); wheel.classList.add("shake"); if (navigator.vibrate) navigator.vibrate(65); }
+        locking = true;
+
+        if (!ans) {
+          showToast("unknown", `Q.${qNum}: ${currentChoice.toUpperCase()} → ? (No key)`);
+          if (navigator.vibrate) navigator.vibrate(25);
+        } else {
+          const isCorrect = currentChoice === ans;
+          playTone(isCorrect); triggerEdgeFlash(isCorrect);
+          burst.className = "wheel-burst"; void burst.offsetWidth; burst.classList.add(isCorrect ? "pop-ok" : "pop-bad");
+          if (isCorrect) { showToast("ok", `Q.${qNum}: ${currentChoice.toUpperCase()} ✓`); if (navigator.vibrate) navigator.vibrate([18, 35, 18]); }
+          else { showToast("bad", `Q.${qNum}: ${currentChoice.toUpperCase()} → ${ans.toUpperCase()}`); wheel.classList.add("shake"); if (navigator.vibrate) navigator.vibrate(65); }
+        }
+
         const all = allChapterQs(), curIdx = all.indexOf(qNum);
         if (curIdx >= 0 && curIdx < all.length - 1) STATE.activeQ = all[curIdx + 1];
         renderBar();
