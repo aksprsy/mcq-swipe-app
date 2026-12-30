@@ -1,7 +1,147 @@
 [
   {
-    "slug": "01_analogy",
-    "title": "Analogy (Set 1)",
+    "slug": "01_gardener",
+    "title": "Analogy",
     "questions": 150
+  },
+  {
+    "slug": "02_day_10th",
+    "title": "Analogy Non-Verbal",
+    "questions": 33
+  },
+  {
+    "slug": "03_odd_one_out",
+    "title": "Odd One Out",
+    "questions": 101
+  },
+  {
+    "slug": "04_day_18th",
+    "title": "Odd One Out Non-Verbal",
+    "questions": 110
+  },
+  {
+    "slug": "05_series",
+    "title": "Series",
+    "questions": 237
+  },
+  {
+    "slug": "07_conclusion",
+    "title": "Syllogism",
+    "questions": 47
+  },
+  {
+    "slug": "08_statement_conclusion",
+    "title": "Statement & Conclusion",
+    "questions": 66
+  },
+  {
+    "slug": "09_day_41st",
+    "title": "Data Sufficiency",
+    "questions": 10
+  },
+  {
+    "slug": "10_blood_relation",
+    "title": "Blood Relation",
+    "questions": 90
+  },
+  {
+    "slug": "11_day_47th_49th",
+    "title": "Venn Diagram",
+    "questions": 219
+  },
+  {
+    "slug": "12_day_57th",
+    "title": "Cube and Dice",
+    "questions": 24
+  },
+  {
+    "slug": "13_day_58th_62nd",
+    "title": "Sitting Arrangement",
+    "questions": 358
+  },
+  {
+    "slug": "14_day_56th_57th",
+    "title": "Direction",
+    "questions": 88
+  },
+  {
+    "slug": "15_covered_under_this_chapter_are_based_o",
+    "title": "Arithmetic Reasoning",
+    "questions": 100
+  },
+  {
+    "slug": "16_day_59th_62nd",
+    "title": "Mathematical Operations",
+    "questions": 460
+  },
+  {
+    "slug": "17_day_68th",
+    "title": "Word Arrangement",
+    "questions": 122
+  },
+  {
+    "slug": "18_day_66th",
+    "title": "Age",
+    "questions": 45
+  },
+  {
+    "slug": "19_day_69th",
+    "title": "Calendar",
+    "questions": 63
+  },
+  {
+    "slug": "20_day_71st",
+    "title": "Series Non-Verbal",
+    "questions": 37
+  },
+  {
+    "slug": "21_day_72nd_73rd",
+    "title": "Counting of Figures",
+    "questions": 265
+  },
+  {
+    "slug": "22_day_77th_79th",
+    "title": "Paper Cut / Fold",
+    "questions": 265
+  },
+  {
+    "slug": "23_day_80th",
+    "title": "Embedded Figure",
+    "questions": 93
+  },
+  {
+    "slug": "24_day_75th",
+    "title": "Completion of Figure",
+    "questions": 56
+  },
+  {
+    "slug": "25_day_76th_79th",
+    "title": "Mirror / Water Image",
+    "questions": 240
+  },
+  {
+    "slug": "26_day_88th_89th",
+    "title": "Order and Ranking",
+    "questions": 26
+  },
+  {
+    "slug": "27_day_80th_83rd",
+    "title": "Inequality",
+    "questions": 254
+  },
+  {
+    "slug": "28_day_80th_83rd",
+    "title": "Word Formation",
+    "questions": 78
+  },
+  {
+    "slug": "29_day_89th",
+    "title": "Puzzle",
+    "questions": 22
+  },
+  {
+    "slug": "30_decision_making",
+    "title": "Decision Making",
+    "questions": 15
   }
 ]
