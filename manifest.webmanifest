@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "orientation": "portrait",
+  "orientation": "any",
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230f172a'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%2338bdf8' stroke-width='10'/%3E%3Ctext x='96' y='112' text-anchor='middle' fill='%23f1f5f9' font-family='sans-serif' font-size='56' font-weight='bold'%3EQ%3C/text%3E%3C/svg%3E",
