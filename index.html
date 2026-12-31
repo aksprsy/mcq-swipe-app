@@ -77,22 +77,23 @@
     }
     .icon-btn:active { transform: scale(0.93); border-color: var(--accent); }
 
-    /* Book Switcher Tabs */
+    /* 4-Book Switcher Tabs */
     .book-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       margin-bottom: 8px;
     }
     .book-tab {
-      font-size: 12px; font-weight: 800;
-      padding: 7px 6px;
+      font-size: 11.5px; font-weight: 800;
+      padding: 7px 4px;
       border-radius: 9px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
       transition: all 0.14s ease;
     }
     .book-tab.active {
@@ -160,6 +161,31 @@
       font-size: 12.2px; font-weight: 700; line-height: 1.25;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
+    /* Grammar Theory / Practice Buttons */
+    .gr-actions {
+      display: flex; gap: 5px; margin-top: 2px;
+    }
+    .gr-btn {
+      flex: 1;
+      font-size: 10.2px; font-weight: 800;
+      padding: 4px 4px;
+      border-radius: 6px;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bar-bg);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .gr-btn.theory {
+      color: #fde68a; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.14);
+    }
+    .gr-btn.practice {
+      color: #bae6fd; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14);
+    }
+    [data-theme="light"] .gr-btn.theory { color: #92400e; }
+    [data-theme="light"] .gr-btn.practice { color: #0369a1; }
+
     .bar-bg { width: 100%; height: 4px; background: var(--bar-bg); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--card-accent, var(--accent)); border-radius: 999px; width: 0%; }
     .empty-msg {
@@ -226,6 +252,7 @@
     <button class="book-tab" data-book="maths" onclick="selectBook('maths')">Maths</button>
     <button class="book-tab" data-book="reasoning" onclick="selectBook('reasoning')">Reasoning</button>
     <button class="book-tab" data-book="english" onclick="selectBook('english')">English</button>
+    <button class="book-tab" data-book="grammar" onclick="selectBook('grammar')">Grammar</button>
   </div>
 
   <div class="offline-bar">
@@ -242,7 +269,7 @@
   <div id="backupModal" class="modal-bg" onclick="if(event.target===this) closeMasterBackup()">
     <div class="modal">
       <div class="modal-title">All-Books Backup &amp; Restore</div>
-      <div id="backupSummary" class="modal-sub">Exports every chapter across Maths, Reasoning, and English plus your settings.</div>
+      <div id="backupSummary" class="modal-sub">Exports every chapter across Maths, Reasoning, English, and Grammar plus your settings.</div>
       <div class="modal-actions">
         <button class="m-btn primary" onclick="exportAllData()">⬇ Export JSON</button>
         <button class="m-btn" onclick="document.getElementById('importFile').click()">⬆ Import JSON</button>
@@ -265,7 +292,8 @@
     const BOOKS = {
       maths:     { title: "Pinnacle Maths (8th Ed)",     dir: "chapters",           prefix: "pm8" },
       reasoning: { title: "Pinnacle Reasoning (8th Ed)", dir: "chapters_reasoning", prefix: "pr8" },
-      english:   { title: "Pinnacle English (8th Ed)",   dir: "chapters_english",   prefix: "pe8" }
+      english:   { title: "Pinnacle English (8th Ed)",   dir: "chapters_english",   prefix: "pe8" },
+      grammar:   { title: "English Grammar Rules",       dir: "chapters_grammar",   prefix: "pg8" }
     };
     const ACCENTS = [
       "#38bdf8", "#a78bfa", "#34d399", "#f59e0b",
@@ -274,7 +302,7 @@
 
     let currentBookKey = "maths";
     let currentChapters = [];
-    let cachedChaptersMap = {}; // { slug: true/false }
+    let cachedChaptersMap = {};
     let bookDownloading = false;
     let stopBookDownload = false;
 
@@ -305,7 +333,6 @@
       applySoundMode(order[(order.indexOf(getSoundMode()) + 1) % order.length]);
     }
 
-    /* Preload & Cache Meme Sounds */
     async function preloadAllSounds(force = false) {
       const badge = document.getElementById("soundCacheBadge");
       if (!("caches" in window)) { badge.textContent = "🎵 N/A"; return; }
@@ -339,8 +366,7 @@
             } catch {}
           }
           done++;
-          const pct = Math.round((done / urls.length) * 100);
-          badge.textContent = `🎵 ${pct}%`;
+          badge.textContent = `🎵 ${Math.round((done / urls.length) * 100)}%`;
         }
         badge.className = "sound-badge ready";
         badge.textContent = "🎵 100%";
@@ -350,7 +376,6 @@
       }
     }
 
-    /* Offline Chapter Helpers */
     function isChCachedFlag(bookKey, slug) {
       return localStorage.getItem(`offline_${bookKey}_${slug}`) === "1";
     }
@@ -377,10 +402,7 @@
       if (!("caches" in window)) return false;
       const book = BOOKS[bookKey];
       if (!book) return false;
-      if (btnEl) {
-        btnEl.className = "dl-btn loading";
-        btnEl.textContent = "0%";
-      }
+      if (btnEl) { btnEl.className = "dl-btn loading"; btnEl.textContent = "0%"; }
       try {
         const cache = await caches.open(CACHE_NAME);
         const dataUrl = `./${book.dir}/${slug}/data.json`;
@@ -388,35 +410,35 @@
         if (!dRes.ok) throw new Error("data.json missing");
         await cache.put(dataUrl, dRes.clone());
         const data = await dRes.json();
-        const pages = data.pages || [];
+
+        const imgSet = new Set();
+        (data.theory_pages || []).forEach(p => imgSet.add(p.image));
+        (data.pages || []).forEach(p => imgSet.add(p.image));
+        (data.solution_pages || []).forEach(p => imgSet.add(p.image));
+        const imgs = Array.from(imgSet);
+
         let loaded = 0;
-        for (const p of pages) {
-          const imgUrl = `./${book.dir}/${slug}/${p.image}`;
+        for (const name of imgs) {
+          const imgUrl = `./${book.dir}/${slug}/${name}`;
           const hit = await cache.match(imgUrl);
           if (!hit) {
             const r = await fetch(imgUrl);
             if (r.ok) await cache.put(imgUrl, r);
           }
           loaded++;
-          const pct = Math.round((loaded / Math.max(1, pages.length)) * 100);
+          const pct = Math.round((loaded / Math.max(1, imgs.length)) * 100);
           if (btnEl) btnEl.textContent = `${pct}%`;
           if (bookDownloading) {
-            document.getElementById("offlineSub").textContent = `${slug}: ${pct}% (${loaded}/${pages.length})`;
+            document.getElementById("offlineSub").textContent = `${slug}: ${pct}% (${loaded}/${imgs.length})`;
           }
         }
         setChCachedFlag(bookKey, slug, true);
         cachedChaptersMap[slug] = true;
-        if (btnEl) {
-          btnEl.className = "dl-btn done";
-          btnEl.textContent = "✓";
-        }
+        if (btnEl) { btnEl.className = "dl-btn done"; btnEl.textContent = "✓"; }
         updateOfflineBar();
         return true;
       } catch {
-        if (btnEl) {
-          btnEl.className = "dl-btn";
-          btnEl.textContent = "⬇";
-        }
+        if (btnEl) { btnEl.className = "dl-btn"; btnEl.textContent = "⬇"; }
         return false;
       }
     }
@@ -424,15 +446,11 @@
     async function onChapterDlClick(e, slug) {
       e.preventDefault();
       e.stopPropagation();
-      const btn = e.currentTarget;
-      await downloadChapter(currentBookKey, slug, btn);
+      await downloadChapter(currentBookKey, slug, e.currentTarget);
     }
 
     async function toggleDownloadBook() {
-      if (bookDownloading) {
-        stopBookDownload = true;
-        return;
-      }
+      if (bookDownloading) { stopBookDownload = true; return; }
       if (!currentChapters.length) return;
       bookDownloading = true;
       stopBookDownload = false;
@@ -450,26 +468,19 @@
       updateOfflineBar();
     }
 
-    /* Master Backup / Restore */
     function buildMasterPayload() {
       const store = {};
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         store[k] = localStorage.getItem(k);
       }
-      return {
-        app: "mcq-swipe-app",
-        version: 1,
-        savedAt: new Date().toISOString(),
-        keysCount: Object.keys(store).length,
-        data: store
-      };
+      return { app: "mcq-swipe-app", version: 1, savedAt: new Date().toISOString(), keysCount: Object.keys(store).length, data: store };
     }
     function openMasterBackup() {
       document.getElementById("backupStatus").textContent = "";
       const p = buildMasterPayload();
       document.getElementById("backupSummary").textContent =
-        `Ready to back up ${p.keysCount} saved record(s) across Maths, Reasoning, English, and app settings.`;
+        `Ready to back up ${p.keysCount} saved record(s) across Maths, Reasoning, English, Grammar, and app settings.`;
       document.getElementById("backupModal").classList.add("show");
     }
     function closeMasterBackup() { document.getElementById("backupModal").classList.remove("show"); }
@@ -486,8 +497,7 @@
       document.getElementById("backupStatus").textContent = `Exported ${payload.keysCount} record(s) to JSON.`;
     }
     function copyAllData() {
-      const json = JSON.stringify(buildMasterPayload());
-      navigator.clipboard?.writeText(json).then(() => {
+      navigator.clipboard?.writeText(JSON.stringify(buildMasterPayload())).then(() => {
         document.getElementById("backupStatus").textContent = "Copied backup JSON to clipboard.";
       }).catch(() => {
         document.getElementById("backupStatus").textContent = "Use Export JSON instead.";
@@ -505,10 +515,7 @@
           if (!map || typeof map !== "object") throw new Error("bad format");
           let count = 0;
           Object.keys(map).forEach(k => {
-            if (typeof map[k] === "string") {
-              localStorage.setItem(k, map[k]);
-              count++;
-            }
+            if (typeof map[k] === "string") { localStorage.setItem(k, map[k]); count++; }
           });
           applyTheme(localStorage.getItem("pm8_theme") || "dark");
           applySoundMode(getSoundMode());
@@ -522,7 +529,7 @@
     }
 
     async function selectBook(bookKey) {
-      if (bookDownloading) { stopBookDownload = true; }
+      if (bookDownloading) stopBookDownload = true;
       currentBookKey = bookKey;
       localStorage.setItem("active_book", bookKey);
       document.querySelectorAll(".book-tab").forEach(b => b.classList.toggle("active", b.dataset.book === bookKey));
@@ -551,10 +558,32 @@
           const isCached = isChCachedFlag(bookKey, ch.slug);
           cachedChaptersMap[ch.slug] = isCached;
 
-          totalQs += ch.questions;
+          totalQs += ch.questions || 0;
           totalDone += done;
           const pct = ch.questions ? Math.min(100, Math.round((done / ch.questions) * 100)) : 0;
-          const color = pct === 100 ? "#22c55e" : ACCENTS[idx % ACCENTS.length];
+          const color = pct === 100 && ch.questions > 0 ? "#22c55e" : ACCENTS[idx % ACCENTS.length];
+
+          if (bookKey === "grammar") {
+            const hasTheory = (ch.theory_count || 0) > 0;
+            const hasPractice = (ch.questions || 0) > 0;
+            return `
+              <div class="ch-card" style="--card-accent:${color}">
+                <div class="ch-head">
+                  <span class="ch-num">${String(idx + 1).padStart(2, "0")}</span>
+                  <div class="ch-right">
+                    <span class="ch-stats">${hasPractice ? `${done}/${ch.questions}` : `${ch.theory_count}p`}${stars ? `<span class="star">★${stars}</span>` : ""}</span>
+                    <button class="dl-btn ${isCached ? 'done' : ''}" data-slug="${ch.slug}" onclick="onChapterDlClick(event, '${ch.slug}')" title="Save chapter offline">${isCached ? '✓' : '⬇'}</button>
+                  </div>
+                </div>
+                <div class="ch-title">${ch.title}</div>
+                <div class="gr-actions">
+                  ${hasTheory ? `<a class="gr-btn theory" href="./viewer.html?book=grammar&ch=${encodeURIComponent(ch.slug)}&mode=theory">📖 Theory</a>` : ""}
+                  ${hasPractice ? `<a class="gr-btn practice" href="./viewer.html?book=grammar&ch=${encodeURIComponent(ch.slug)}&mode=practice">✍️ Practice</a>` : ""}
+                </div>
+                ${hasPractice ? `<div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>` : ""}
+              </div>
+            `;
+          }
 
           return `
             <a class="ch-card" style="--card-accent:${color}" href="./viewer.html?book=${bookKey}&ch=${encodeURIComponent(ch.slug)}">

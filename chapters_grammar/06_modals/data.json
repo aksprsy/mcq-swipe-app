@@ -1,0 +1,116 @@
+{
+  "chapter": "06. Modal Auxiliary Modals",
+  "slug": "06_modals",
+  "book": "grammar",
+  "total_questions": 19,
+  "theory_pages": [
+    {
+      "page": 94,
+      "image": "page_100.png"
+    },
+    {
+      "page": 95,
+      "image": "page_101.png"
+    },
+    {
+      "page": 96,
+      "image": "page_102.png"
+    },
+    {
+      "page": 97,
+      "image": "page_103.png"
+    },
+    {
+      "page": 98,
+      "image": "page_104.png"
+    },
+    {
+      "page": 99,
+      "image": "page_105.png"
+    },
+    {
+      "page": 100,
+      "image": "page_106.png"
+    },
+    {
+      "page": 101,
+      "image": "page_107.png"
+    },
+    {
+      "page": 102,
+      "image": "page_108.png"
+    }
+  ],
+  "pages": [
+    {
+      "page": 103,
+      "image": "page_109.png",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "page": 104,
+      "image": "page_110.png",
+      "questions": [
+        2,
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "solution_pages": [
+    {
+      "page": 104,
+      "image": "page_110.png"
+    },
+    {
+      "page": 105,
+      "image": "page_111.png"
+    }
+  ],
+  "answers": {
+    "1": "a",
+    "2": "b",
+    "3": "a",
+    "4": "c",
+    "5": "d",
+    "6": "a",
+    "7": "a",
+    "8": "b",
+    "9": "b",
+    "10": "b",
+    "11": "a",
+    "12": "c",
+    "13": "a",
+    "14": "a",
+    "15": "a",
+    "16": "a",
+    "18": "d",
+    "19": "a",
+    "20": "a"
+  }
+}

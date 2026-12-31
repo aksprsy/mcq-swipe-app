@@ -1,0 +1,149 @@
+[
+  {
+    "slug": "01_noun",
+    "title": "Noun",
+    "questions": 120,
+    "theory_count": 10,
+    "solution_count": 6
+  },
+  {
+    "slug": "02_pronoun",
+    "title": "Pronoun",
+    "questions": 120,
+    "theory_count": 7,
+    "solution_count": 5
+  },
+  {
+    "slug": "03_tense",
+    "title": "Tense",
+    "questions": 100,
+    "theory_count": 10,
+    "solution_count": 6
+  },
+  {
+    "slug": "04_verb",
+    "title": "Verb",
+    "questions": 100,
+    "theory_count": 16,
+    "solution_count": 5
+  },
+  {
+    "slug": "05_non_finite_verb",
+    "title": "Non-Finite Verb",
+    "questions": 40,
+    "theory_count": 4,
+    "solution_count": 2
+  },
+  {
+    "slug": "06_modals",
+    "title": "Modal Auxiliary Modals",
+    "questions": 19,
+    "theory_count": 9,
+    "solution_count": 2
+  },
+  {
+    "slug": "07_subject_verb_agreement",
+    "title": "Subject Verb Agreement",
+    "questions": 150,
+    "theory_count": 7,
+    "solution_count": 9
+  },
+  {
+    "slug": "08_article",
+    "title": "Article",
+    "questions": 99,
+    "theory_count": 11,
+    "solution_count": 5
+  },
+  {
+    "slug": "09_adjective",
+    "title": "Adjective",
+    "questions": 100,
+    "theory_count": 8,
+    "solution_count": 4
+  },
+  {
+    "slug": "10_adverb",
+    "title": "Adverb",
+    "questions": 100,
+    "theory_count": 9,
+    "solution_count": 4
+  },
+  {
+    "slug": "11_question_tag",
+    "title": "Question Tag",
+    "questions": 20,
+    "theory_count": 2,
+    "solution_count": 3
+  },
+  {
+    "slug": "12_conditional_sentences",
+    "title": "Conditional Sentences",
+    "questions": 50,
+    "theory_count": 2,
+    "solution_count": 3
+  },
+  {
+    "slug": "13_conjunction",
+    "title": "Conjunction",
+    "questions": 70,
+    "theory_count": 6,
+    "solution_count": 4
+  },
+  {
+    "slug": "14_preposition",
+    "title": "Preposition",
+    "questions": 110,
+    "theory_count": 16,
+    "solution_count": 6
+  },
+  {
+    "slug": "15_inversion",
+    "title": "Inversion",
+    "questions": 20,
+    "theory_count": 1,
+    "solution_count": 1
+  },
+  {
+    "slug": "16_parallelism",
+    "title": "Parallelism",
+    "questions": 15,
+    "theory_count": 1,
+    "solution_count": 2
+  },
+  {
+    "slug": "17_voice",
+    "title": "Voice",
+    "questions": 140,
+    "theory_count": 9,
+    "solution_count": 14
+  },
+  {
+    "slug": "18_narration",
+    "title": "Narration",
+    "questions": 137,
+    "theory_count": 5,
+    "solution_count": 13
+  },
+  {
+    "slug": "19_superfluous_expression",
+    "title": "Superfluous Expression",
+    "questions": 50,
+    "theory_count": 2,
+    "solution_count": 3
+  },
+  {
+    "slug": "20_collocation",
+    "title": "Collocation",
+    "questions": 0,
+    "theory_count": 3,
+    "solution_count": 0
+  },
+  {
+    "slug": "21_ebp_questions",
+    "title": "eduquity-based pattern (ebp) Qs",
+    "questions": 100,
+    "theory_count": 0,
+    "solution_count": 15
+  }
+]
