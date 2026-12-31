@@ -275,14 +275,15 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
-    /* CSS Landscape Rotate Mode for Theory Reading */
+    /* CSS Landscape Rotate Mode for Theory Reading (using dvh/dvw to prevent black half-screen) */
     body.theory-rotated .zoom-viewport {
       position: fixed;
       top: 0; left: 100vw;
-      width: 100vh; height: 100vw;
+      width: 100dvh; height: 100dvw;
       padding-top: 46px;
       overflow-y: auto;
       overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
       transform-origin: top left;
       transform: rotate(90deg);
       background: var(--bg);
@@ -291,10 +292,14 @@
     body.theory-rotated .top-bar {
       position: fixed;
       top: 0; left: 100vw;
-      width: 100vh;
+      width: 100dvh;
       transform-origin: top left;
       transform: rotate(90deg);
       z-index: 115;
+    }
+    body.theory-rotated .pages-wrap {
+      width: 100%;
+      min-height: 100%;
     }
 
     .zoom-rail {
@@ -431,7 +436,7 @@
       z-index: 3;
     }
 
-    /* Full-Page Solution Popup Overlay (inner wrapper keeps scrolling smooth!) */
+    /* Full-Page Solution Popup Overlay */
     .sol-overlay {
       position: fixed; inset: 0; z-index: 1300;
       background: rgba(2, 6, 23, 0.9);
@@ -441,7 +446,7 @@
     .sol-overlay.rotated {
       inset: auto;
       top: 0; left: 100vw;
-      width: 100vh; height: 100vw;
+      width: 100dvh; height: 100dvw;
       transform-origin: top left;
       transform: rotate(90deg);
     }
@@ -696,7 +701,7 @@
       scheduleAutoHide();
     }
 
-    /* Auto-Jumping & Rotation-Aware Finger-Midpoint Pinch-to-Zoom Solution Popup */
+    /* Auto-Jumping & Rotation-Aware Finger-Midpoint Pinch-to-Zoom + Manual Scroll for Solution Popup */
     let solZoom = 1, solPanX = 0, solPanY = 0;
     function applySolZoom() {
       const inner = document.getElementById("solInner");
@@ -752,6 +757,7 @@
       const inner = document.getElementById("solInner");
       let pinching = false, startDist = 0, startZoom = 1, midX = 0, midY = 0, origX = 0, origY = 0;
       let panning = false, pStartX = 0, pStartY = 0, pBaseX = 0, pBaseY = 0, lastTap = 0;
+      let rotScrolling = false, rsStartX = 0, rsStartScroll = 0;
 
       function toSolLocal(clientX, clientY) {
         const rect = inner.getBoundingClientRect();
@@ -769,7 +775,7 @@
 
       body.addEventListener("touchstart", (e) => {
         if (e.touches.length === 2) {
-          pinching = true; panning = false;
+          pinching = true; panning = false; rotScrolling = false;
           const t0 = e.touches[0], t1 = e.touches[1];
           startDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           startZoom = solZoom;
@@ -782,8 +788,13 @@
         }
         if (solZoom > 1.02) {
           panning = true;
+          rotScrolling = false;
           pStartX = e.touches[0].clientX; pStartY = e.touches[0].clientY;
           pBaseX = solPanX; pBaseY = solPanY;
+        } else if (STATE.solRotated) {
+          rotScrolling = true;
+          rsStartX = e.touches[0].clientX;
+          rsStartScroll = body.scrollTop;
         }
       }, { passive: true });
 
@@ -822,6 +833,12 @@
             solPanY = pBaseY + dy;
           }
           applySolZoom();
+          return;
+        }
+        if (rotScrolling && STATE.solRotated) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - rsStartX;
+          body.scrollTop = rsStartScroll + dx;
         }
       }, { passive: false });
 
@@ -832,6 +849,7 @@
           return;
         }
         panning = false;
+        rotScrolling = false;
         if (solZoom > 1.02) {
           const now = Date.now();
           if (now - lastTap < 300) { resetSolZoom(); lastTap = 0; }
@@ -1076,7 +1094,11 @@
         }
         wrap.classList.add("is-zoomed");
         const maxPanX = Math.max(0, wrap.offsetWidth * (STATE.zoom - 1));
+        const maxPanY = Math.max(0, wrap.offsetHeight * (STATE.zoom - 1));
         STATE.panX = Math.max(-maxPanX, Math.min(0, STATE.panX));
+        if (STATE.theoryRotated) {
+          STATE.panY = Math.max(-maxPanY, Math.min(0, STATE.panY));
+        }
         wrap.style.transform = `translate3d(${STATE.panX.toFixed(1)}px, ${STATE.panY.toFixed(1)}px, 0) scale(${STATE.zoom.toFixed(3)})`;
         pill.textContent = `${STATE.zoom.toFixed(1)}×`;
         pill.classList.add("show");
@@ -1200,12 +1222,14 @@
       });
     }
 
-    /* Rotation-Aware Finger-Midpoint Pinch-to-Zoom for Theory Mode */
+    /* Rotation-Aware Finger-Midpoint Pinch-to-Zoom + Manual Scroll for Theory Mode */
     function setupSimpleZoom() {
+      const vp = document.getElementById("zoomViewport");
       const wrap = document.getElementById("pagesWrap");
       let pinching = false, pinchStartDist = 0, pinchStartZoom = 1;
       let pinchMidX = 0, pinchMidY = 0, pinchOriginX = 0, pinchOriginY = 0;
       let panActive = false, panStartX = 0, panStartY = 0, panBaseX = 0, panBaseY = 0, lastTap = 0;
+      let rotScrolling = false, rsStartX = 0, rsStartScroll = 0;
 
       function toLocal(clientX, clientY) {
         const rect = wrap.getBoundingClientRect();
@@ -1223,7 +1247,7 @@
 
       wrap.addEventListener("touchstart", (e) => {
         if (e.touches.length === 2) {
-          pinching = true; panActive = false;
+          pinching = true; panActive = false; rotScrolling = false;
           const t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           pinchStartZoom = STATE.zoom;
@@ -1235,9 +1259,16 @@
           return;
         }
         const t = e.touches[0];
-        panStartX = t.clientX; panStartY = t.clientY;
-        panBaseX = STATE.panX; panBaseY = STATE.panY;
-        panActive = STATE.zoom > 1.02;
+        if (STATE.zoom > 1.02) {
+          panActive = true;
+          rotScrolling = false;
+          panStartX = t.clientX; panStartY = t.clientY;
+          panBaseX = STATE.panX; panBaseY = STATE.panY;
+        } else if (STATE.theoryRotated) {
+          rotScrolling = true;
+          rsStartX = t.clientX;
+          rsStartScroll = vp.scrollTop;
+        }
       }, { passive: true });
 
       wrap.addEventListener("touchmove", (e) => {
@@ -1277,6 +1308,12 @@
             STATE.panY = panBaseY + dy;
           }
           scheduleZoomApply();
+          return;
+        }
+        if (rotScrolling && STATE.theoryRotated) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - rsStartX;
+          vp.scrollTop = rsStartScroll + dx;
         }
       }, { passive: false });
 
@@ -1287,6 +1324,7 @@
           return;
         }
         panActive = false;
+        rotScrolling = false;
         if (STATE.zoom > 1.02) {
           const now = Date.now();
           if (now - lastTap < 300) { resetZoom(); lastTap = 0; }
