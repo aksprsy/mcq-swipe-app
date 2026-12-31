@@ -275,11 +275,16 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
-    /* CSS Landscape Rotate Mode for Theory Reading (using dvh/dvw to prevent black half-screen) */
+    /* CSS Landscape Rotate Mode for Theory Reading (matches working Solution overlay) */
+    body.theory-rotated {
+      overflow: hidden;
+      height: 100vh;
+    }
     body.theory-rotated .zoom-viewport {
       position: fixed;
+      inset: auto;
       top: 0; left: 100vw;
-      width: 100dvh; height: 100dvw;
+      width: 100vh; height: 100vw;
       padding-top: 46px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -291,8 +296,9 @@
     }
     body.theory-rotated .top-bar {
       position: fixed;
+      inset: auto;
       top: 0; left: 100vw;
-      width: 100dvh;
+      width: 100vh;
       transform-origin: top left;
       transform: rotate(90deg);
       z-index: 115;
