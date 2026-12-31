@@ -79,7 +79,7 @@
       background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.45);
       padding: 3px 10px; border-radius: 999px; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis; max-width: 55vw;
+      overflow: hidden; text-overflow: ellipsis; max-width: 48vw;
     }
     [data-theme="light"] .theory-title-pill { color: #92400e; }
 
@@ -117,6 +117,11 @@
       border-radius: 7px; padding: 3px 7px; cursor: pointer;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .tool-btn.rotate-active {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .home-btn { font-size: 16px; padding: 4px 11px; min-width: 38px; }
     .tool-btn.warn {
@@ -270,6 +275,28 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
+    /* CSS Landscape Rotate Mode for Theory Reading (works even if phone Auto-Rotate is OFF) */
+    body.theory-rotated .zoom-viewport {
+      position: fixed;
+      top: 0; left: 100vw;
+      width: 100vh; height: 100vw;
+      padding-top: 46px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform-origin: top left;
+      transform: rotate(90deg);
+      background: var(--bg);
+      z-index: 90;
+    }
+    body.theory-rotated .top-bar {
+      position: fixed;
+      top: 0; left: 100vw;
+      width: 100vh;
+      transform-origin: top left;
+      transform: rotate(90deg);
+      z-index: 115;
+    }
+
     .zoom-rail {
       position: fixed; right: 7px; top: 52%;
       transform: translateY(-50%) translateX(18px);
@@ -304,9 +331,9 @@
     .edge-flash.ok { opacity: 1; border: 5px solid rgba(34, 197, 94, 0.95); box-shadow: inset 0 0 110px 18px rgba(34, 197, 94, 0.85); }
     .edge-flash.bad { opacity: 1; border: 5px solid rgba(239, 68, 68, 0.95); box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85); }
 
-    /* Radial Wheel */
+    /* Radial Wheel with Crisp Aiming Needle */
     .wheel-overlay {
-      position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 23, 0.14);
+      position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 23, 0.16);
       pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.13s ease, visibility 0.13s ease;
     }
     .wheel-overlay.show { opacity: 1; visibility: visible; }
@@ -315,7 +342,7 @@
       transform: translate(-50%, -50%) scale(0.62); pointer-events: none;
       transition: transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
     }
-    .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(0.82); }
+    .wheel-overlay.show .wheel { transform: translate(-50%, -50%) scale(0.84); }
     .wheel-ticks { position: absolute; inset: 4px; border-radius: 50%; border: 1.5px dashed rgba(56, 189, 248, 0.38); }
     .wheel-ring {
       position: absolute; inset: 16px; border-radius: 50%;
@@ -324,19 +351,41 @@
     }
     .wheel-beam {
       position: absolute; inset: 0; border-radius: 50%; opacity: 0;
-      background: conic-gradient(from -22.5deg, rgba(56, 189, 248, 0.55) 0deg 45deg, transparent 45deg 360deg);
+      background: conic-gradient(from -22.5deg, rgba(56, 189, 248, 0.52) 0deg 45deg, transparent 45deg 360deg);
     }
     .wheel-beam.wide { background: conic-gradient(from -45deg, rgba(245, 158, 11, 0.45) 0deg 90deg, transparent 90deg 360deg); }
     .wheel-beam.wide-blue { background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.45) 0deg 90deg, transparent 90deg 360deg); }
     .wheel-beam.show { opacity: 1; }
+
+    /* Aiming Line / Needle from center directly to active button */
+    .wheel-needle {
+      position: absolute;
+      left: 134px; top: 134px;
+      width: 4px; height: 96px;
+      margin-left: -2px;
+      border-radius: 999px;
+      background: linear-gradient(to top, rgba(56, 189, 248, 0.35), #e0f2fe);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+      transform-origin: center top;
+      transform: rotate(180deg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.08s ease;
+    }
+    .wheel-needle.show { opacity: 1; }
+    .wheel-needle.star {
+      background: linear-gradient(to top, rgba(245, 158, 11, 0.4), #fef3c7);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.95);
+    }
+
     .wheel-burst { position: absolute; inset: 16px; border-radius: 50%; border: 5px solid transparent; pointer-events: none; opacity: 0; transform: scale(0.8); }
     .wheel-burst.pop-ok { border-color: var(--green); animation: burstOut 0.42s ease-out forwards; }
     .wheel-burst.pop-bad { border-color: var(--red); animation: burstOut 0.42s ease-out forwards; }
     @keyframes burstOut { 0% { opacity: 0.95; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.45); } }
     @keyframes wheelShake {
-      0%, 100% { transform: translate(-50%, -50%) scale(0.82) translateX(0); }
-      25% { transform: translate(-50%, -50%) scale(0.82) translateX(-7px); }
-      75% { transform: translate(-50%, -50%) scale(0.82) translateX(7px); }
+      0%, 100% { transform: translate(-50%, -50%) scale(0.84) translateX(0); }
+      25% { transform: translate(-50%, -50%) scale(0.84) translateX(-7px); }
+      75% { transform: translate(-50%, -50%) scale(0.84) translateX(7px); }
     }
     .wheel.shake { animation: wheelShake 0.24s ease; }
 
@@ -346,8 +395,9 @@
       color: #f8fafc; font-size: 17px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
+      transition: transform 0.08s ease, background 0.08s ease;
     }
-    .w-opt.lit { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: #e0f2fe; transform: translate(-50%, -50%) scale(1.24); }
+    .w-opt.lit { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: #e0f2fe; transform: translate(-50%, -50%) scale(1.24); box-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
     .w-opt.action {
       width: auto; min-width: 84px; height: 38px; padding: 0 14px;
       border-radius: 999px; font-size: 12px; font-weight: 800;
@@ -356,23 +406,36 @@
     }
     .w-opt.action.lit-star { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fef3c7; }
     .w-opt.action.lit-move { background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: #e0f2fe; }
-    .w-a { left: 43px; top: 96px; } .w-b { left: 96px; top: 43px; } .w-c { left: 172px; top: 43px; } .w-d { left: 225px; top: 96px; }
-    .w-star { left: 78px; top: 204px; } .w-move { left: 190px; top: 204px; }
+    /* Exact positions matching aligned angles */
+    .w-a { left: 43px; top: 96px; }
+    .w-b { left: 96px; top: 43px; }
+    .w-c { left: 172px; top: 43px; }
+    .w-d { left: 225px; top: 96px; }
+    .w-star { left: 78px; top: 204px; }
+    .w-move { left: 190px; top: 204px; }
     .w-center {
       position: absolute; left: 134px; top: 134px; width: 58px; height: 58px;
       transform: translate(-50%, -50%); border-radius: 50%;
       background: rgba(15, 23, 42, 0.95); border: 2px solid rgba(56, 189, 248, 0.55);
       color: #f1f5f9; font-size: 12.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
+      z-index: 3;
     }
 
-    /* Full-Page Solution Popup Overlay (with pinch-to-zoom & target highlight) */
+    /* Full-Page Solution Popup Overlay (with Rotate + Pinch-to-Zoom) */
     .sol-overlay {
       position: fixed; inset: 0; z-index: 1300;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(2, 6, 23, 0.9);
       display: none; flex-direction: column;
     }
     .sol-overlay.show { display: flex; }
+    .sol-overlay.rotated {
+      inset: auto;
+      top: 0; left: 100vw;
+      width: 100vh; height: 100vw;
+      transform-origin: top left;
+      transform: rotate(90deg);
+    }
     .sol-hdr {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 12px;
@@ -380,7 +443,7 @@
       border-bottom: 1px solid var(--border);
       z-index: 2;
     }
-    .sol-title { font-size: 14px; font-weight: 800; color: #bbf7d0; }
+    .sol-title { font-size: 13.5px; font-weight: 800; color: #bbf7d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52%; }
     [data-theme="light"] .sol-title { color: #14532d; }
     .sol-body {
       flex: 1; overflow-y: auto; padding: 10px 6px 28px;
@@ -436,6 +499,7 @@
         <span id="qToggleLabel">Q.1</span><span class="caret">▾</span>
       </button>
       <div class="right-tools" id="rightTools">
+        <button id="theoryRotateBtn" class="tool-btn" style="display:none;" onclick="toggleTheoryRotate()" title="Rotate Landscape / Portrait">↻</button>
         <button id="theoryPdfBtn" class="tool-btn" style="display:none;" onclick="cyclePdfMode()" title="Page Filter">📄</button>
         <button id="solBtnTop" class="tool-btn sol-btn" style="display:none;" onclick="openSolModal()" title="View Explanations">💡 Sol</button>
         <div id="statPill" class="stat-pill">0/0</div>
@@ -472,7 +536,7 @@
   <div id="scrubHud" class="scrub-hud">Q.1</div>
   <div id="dthSpark" class="dth-spark"></div>
 
-  <div class="zoom-viewport">
+  <div class="zoom-viewport" id="zoomViewport">
     <div id="pagesWrap" class="pages-wrap"></div>
   </div>
 
@@ -490,6 +554,7 @@
     <div id="wheel" class="wheel">
       <div class="wheel-ticks"></div>
       <div class="wheel-ring"><div id="wheelBeam" class="wheel-beam"></div></div>
+      <div id="wheelNeedle" class="wheel-needle"></div>
       <div id="wheelBurst" class="wheel-burst"></div>
       <div id="w-a" class="w-opt w-a">A</div>
       <div id="w-b" class="w-opt w-b">B</div>
@@ -506,6 +571,7 @@
     <div class="sol-hdr">
       <span id="solTitle" class="sol-title">💡 Explanations &amp; Answer Key</span>
       <div style="display:flex; gap:6px; align-items:center;">
+        <button id="solRotateBtn" class="tool-btn" onclick="toggleSolRotate()" title="Rotate Landscape / Portrait">↻</button>
         <button id="solZoomPill" class="m-btn" style="display:none; color:var(--accent);" onclick="resetSolZoom()">1.0×</button>
         <button class="m-btn primary" onclick="closeSolModal()">✕ Close</button>
       </div>
@@ -564,12 +630,33 @@
       elapsedSec: 0, timerRunning: false, timerId: null,
       lastPinchEnd: 0,
       zoom: 1, panX: 0, panY: 0,
-      pagesLoaded: 0, pagesTotal: 0, soundsPct: 0
+      pagesLoaded: 0, pagesTotal: 0, soundsPct: 0,
+      theoryRotated: false, solRotated: false
     };
 
     const SOUND_MANIFEST = { right: [], wrong: [] };
     const SOUND_CACHE = {};
     let currentAudio = null, audioCtx = null;
+
+    /* Theory & Solution Landscape Rotate Toggles */
+    function toggleTheoryRotate() {
+      STATE.theoryRotated = !STATE.theoryRotated;
+      document.body.classList.toggle("theory-rotated", STATE.theoryRotated);
+      document.getElementById("theoryRotateBtn").classList.toggle("rotate-active", STATE.theoryRotated);
+      if (STATE.theoryRotated && screen.orientation?.lock) {
+        screen.orientation.lock("landscape").catch(() => {});
+      } else if (!STATE.theoryRotated && screen.orientation?.unlock) {
+        try { screen.orientation.unlock(); } catch {}
+      }
+      resetZoom();
+      showToast("info", STATE.theoryRotated ? "Landscape mode" : "Portrait mode");
+    }
+    function toggleSolRotate() {
+      STATE.solRotated = !STATE.solRotated;
+      document.getElementById("solOverlay").classList.toggle("rotated", STATE.solRotated);
+      document.getElementById("solRotateBtn").classList.toggle("rotate-active", STATE.solRotated);
+      resetSolZoom();
+    }
 
     function getPdfMode() {
       const m = localStorage.getItem("pm8_pdf_mode");
@@ -635,8 +722,10 @@
       }
     }
     function closeSolModal() {
+      STATE.solRotated = false;
+      document.getElementById("solOverlay").classList.remove("rotated", "show");
+      document.getElementById("solRotateBtn").classList.remove("rotate-active");
       resetSolZoom();
-      document.getElementById("solOverlay").classList.remove("show");
     }
     (function setupSolZoom() {
       const body = document.getElementById("solBody");
@@ -1009,6 +1098,7 @@
         document.getElementById("activePill").style.display = "none";
         document.getElementById("theoryPill").style.display = "inline-block";
         document.getElementById("theoryPill").textContent = `📖 ${STATE.data.chapter}`;
+        document.getElementById("theoryRotateBtn").style.display = "inline-flex";
         document.getElementById("theoryPdfBtn").style.display = "inline-flex";
 
         const tPages = STATE.data.theory_pages || [];
@@ -1264,7 +1354,8 @@
 
     function setupCenterLineTracker(isTheory) {
       let ticking = false;
-      window.addEventListener("scroll", () => {
+      const scroller = isTheory ? document.getElementById("zoomViewport") : window;
+      const onScroll = () => {
         if (STATE.zoom > 1.02) return;
         if (!isTheory && STATE.drawerOpen && !STATE.drawerLocked) closeDrawer();
         if (ticking) return; ticking = true;
@@ -1296,7 +1387,9 @@
           }
           ticking = false;
         });
-      }, { passive: true });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      document.getElementById("zoomViewport")?.addEventListener("scroll", onScroll, { passive: true });
     }
 
     let toastTimer = null;
@@ -1338,7 +1431,8 @@
     function setupRadialWheel() {
       const wrap = document.getElementById("pagesWrap"), topBar = document.getElementById("topBar");
       const overlay = document.getElementById("wheelOverlay"), wheel = document.getElementById("wheel");
-      const beam = document.getElementById("wheelBeam"), burst = document.getElementById("wheelBurst");
+      const beam = document.getElementById("wheelBeam"), needle = document.getElementById("wheelNeedle");
+      const burst = document.getElementById("wheelBurst");
       const wCenter = document.getElementById("w-center"), scrubHud = document.getElementById("scrubHud");
 
       let timer = null, wheelOpen = false, handoffScrub = false, activeDropTarget = null, locking = false;
@@ -1348,17 +1442,36 @@
       let panActive = false, panStartX = 0, panStartY = 0, panBaseX = 0, panBaseY = 0;
       let lastEdgeTapTime = 0, lastEdgeSide = null, lastZoomTapTime = 0;
 
+      // Exact button-center angles (degrees clockwise from 12 o'clock)
       const BEAM_DEG = { a: -67.5, b: -22.5, c: 22.5, d: 67.5, star: -135, move: 135 };
+      // Needle rotation using transform-origin: center top (0deg points down)
+      const NEEDLE_DEG = { a: 112.5, b: 157.5, c: 202.5, d: 247.5, star: 45, move: -45 };
+
       function setLit(choice) {
         currentChoice = choice;
         ["a", "b", "c", "d"].forEach(k => document.getElementById(`w-${k}`).classList.toggle("lit", k === choice));
         document.getElementById("w-star").classList.toggle("lit-star", choice === "star");
         document.getElementById("w-move").classList.toggle("lit-move", choice === "move");
-        beam.className = "wheel-beam"; wCenter.className = "w-center";
+        beam.className = "wheel-beam";
+        needle.className = "wheel-needle";
+        wCenter.className = "w-center";
         if (!choice) { wCenter.textContent = `Q.${STATE.activeQ}`; return; }
-        if (choice === "star") { beam.classList.add("wide", "show"); beam.style.transform = `rotate(${BEAM_DEG.star}deg)`; wCenter.textContent = "★"; }
-        else if (choice === "move") { beam.classList.add("wide-blue", "show"); beam.style.transform = `rotate(${BEAM_DEG.move}deg)`; wCenter.textContent = "⇄"; }
-        else { beam.classList.add("show"); beam.style.transform = `rotate(${BEAM_DEG[choice]}deg)`; wCenter.textContent = choice.toUpperCase(); }
+        needle.classList.add("show");
+        needle.style.transform = `rotate(${NEEDLE_DEG[choice]}deg)`;
+        if (choice === "star") {
+          needle.classList.add("star");
+          beam.classList.add("wide", "show");
+          beam.style.transform = `rotate(${BEAM_DEG.star}deg)`;
+          wCenter.textContent = "★";
+        } else if (choice === "move") {
+          beam.classList.add("wide-blue", "show");
+          beam.style.transform = `rotate(${BEAM_DEG.move}deg)`;
+          wCenter.textContent = "⇄";
+        } else {
+          beam.classList.add("show");
+          beam.style.transform = `rotate(${BEAM_DEG[choice]}deg)`;
+          wCenter.textContent = choice.toUpperCase();
+        }
       }
       function activateDth(clientX, clientY) {
         if (dthActive) return;
@@ -1438,8 +1551,12 @@
         if (wheelOpen) {
           e.preventDefault(); const dist = Math.hypot(dx, dy); if (dist < 26) { setLit(null); return; }
           if (dy < 0) {
-            const ang = Math.atan2(dy, dx);
-            if (ang < -Math.PI * 0.75) setLit("a"); else if (ang < -Math.PI * 0.5) setLit("b"); else if (ang < -Math.PI * 0.25) setLit("c"); else setLit("d");
+            // Aligned slices matching exact button positions so B doesn't drift into A
+            const deg = (Math.atan2(dy, dx) * 180) / Math.PI; // -180 (left) to 0 (right)
+            if (deg < -135) setLit("a");
+            else if (deg < -90) setLit("b");
+            else if (deg < -45) setLit("c");
+            else setLit("d");
           } else {
             if (dx < 0) setLit("star");
             else {
