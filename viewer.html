@@ -275,37 +275,44 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
-    /* CSS Landscape Rotate Mode for Theory Reading (matches working Solution overlay) */
+    /* Match the exact flexbox layout that works in Solution mode */
     body.theory-rotated {
+      position: fixed;
+      top: 0;
+      left: 100vw;
+      width: 100vh;
+      height: 100vw;
+      transform-origin: top left;
+      transform: rotate(90deg);
       overflow: hidden;
-      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    body.theory-rotated .top-bar {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      width: 100% !important;
+      transform: none !important;
+      flex-shrink: 0;
     }
     body.theory-rotated .zoom-viewport {
-      position: fixed;
-      inset: auto;
-      top: 0; left: 100vw;
-      width: 100vh; height: 100vw;
-      padding-top: 46px;
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      flex: 1;
+      padding-top: 0 !important;
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      transform-origin: top left;
-      transform: rotate(90deg);
-      background: var(--bg);
-      z-index: 90;
-    }
-    body.theory-rotated .top-bar {
-      position: fixed;
-      inset: auto;
-      top: 0; left: 100vw;
-      width: 100vh;
-      transform-origin: top left;
-      transform: rotate(90deg);
-      z-index: 115;
+      transform: none !important;
     }
     body.theory-rotated .pages-wrap {
       width: 100%;
-      min-height: 100%;
     }
 
     .zoom-rail {
