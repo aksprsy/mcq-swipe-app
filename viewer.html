@@ -275,7 +275,7 @@
       font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
     }
 
-    /* CSS Landscape Rotate Mode for Theory Reading (works even if phone Auto-Rotate is OFF) */
+    /* CSS Landscape Rotate Mode for Theory Reading */
     body.theory-rotated .zoom-viewport {
       position: fixed;
       top: 0; left: 100vw;
@@ -331,7 +331,7 @@
     .edge-flash.ok { opacity: 1; border: 5px solid rgba(34, 197, 94, 0.95); box-shadow: inset 0 0 110px 18px rgba(34, 197, 94, 0.85); }
     .edge-flash.bad { opacity: 1; border: 5px solid rgba(239, 68, 68, 0.95); box-shadow: inset 0 0 110px 18px rgba(239, 68, 68, 0.85); }
 
-    /* Radial Wheel with Crisp Aiming Needle */
+    /* Radial Wheel with Free-Moving Aiming Line Above the Wheel */
     .wheel-overlay {
       position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 23, 0.16);
       pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.13s ease, visibility 0.13s ease;
@@ -357,20 +357,29 @@
     .wheel-beam.wide-blue { background: conic-gradient(from -45deg, rgba(56, 189, 248, 0.45) 0deg 90deg, transparent 90deg 360deg); }
     .wheel-beam.show { opacity: 1; }
 
-    /* Aiming Line / Needle from center directly to active button */
+    /* Free-moving aiming line ABOVE the wheel */
     .wheel-needle {
       position: absolute;
       left: 134px; top: 134px;
-      width: 4px; height: 96px;
-      margin-left: -2px;
+      width: 3.5px; height: 0px;
+      margin-left: -1.75px;
       border-radius: 999px;
-      background: linear-gradient(to top, rgba(56, 189, 248, 0.35), #e0f2fe);
+      background: linear-gradient(to top, rgba(56, 189, 248, 0.35), #ffffff);
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
       transform-origin: center top;
-      transform: rotate(180deg);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.08s ease;
+      z-index: 5;
+    }
+    .wheel-needle::after {
+      content: "";
+      position: absolute;
+      bottom: -4px; left: 50%;
+      width: 9px; height: 9px;
+      margin-left: -4.5px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 1);
     }
     .wheel-needle.show { opacity: 1; }
     .wheel-needle.star {
@@ -396,6 +405,7 @@
       display: flex; align-items: center; justify-content: center;
       transform: translate(-50%, -50%);
       transition: transform 0.08s ease, background 0.08s ease;
+      z-index: 2;
     }
     .w-opt.lit { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: #e0f2fe; transform: translate(-50%, -50%) scale(1.24); box-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
     .w-opt.action {
@@ -406,7 +416,6 @@
     }
     .w-opt.action.lit-star { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fef3c7; }
     .w-opt.action.lit-move { background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: #e0f2fe; }
-    /* Exact positions matching aligned angles */
     .w-a { left: 43px; top: 96px; }
     .w-b { left: 96px; top: 43px; }
     .w-c { left: 172px; top: 43px; }
@@ -422,7 +431,7 @@
       z-index: 3;
     }
 
-    /* Full-Page Solution Popup Overlay (with Rotate + Pinch-to-Zoom) */
+    /* Full-Page Solution Popup Overlay (inner wrapper keeps scrolling smooth!) */
     .sol-overlay {
       position: fixed; inset: 0; z-index: 1300;
       background: rgba(2, 6, 23, 0.9);
@@ -446,20 +455,31 @@
     .sol-title { font-size: 13.5px; font-weight: 800; color: #bbf7d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52%; }
     [data-theme="light"] .sol-title { color: #14532d; }
     .sol-body {
-      flex: 1; overflow-y: auto; padding: 10px 6px 28px;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    .sol-inner {
+      padding: 10px 6px 36px;
       display: flex; flex-direction: column; gap: 10px;
-      touch-action: pan-y; transform-origin: 0 0;
+      transform-origin: 0 0;
     }
-    .sol-body.is-zoomed { touch-action: none; will-change: transform; }
-    .sol-body img {
+    .sol-inner.is-zoomed {
+      will-change: transform;
+      touch-action: none;
+    }
+    .sol-inner img {
       width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); background: #fff;
+      pointer-events: none; user-select: none;
     }
-    .sol-body img.sol-target {
+    .sol-inner img.sol-target {
       border: 2.5px solid var(--green);
       box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
     }
-    body[data-pdf-mode="dim"] .sol-body img { filter: brightness(0.78) contrast(1.06); }
-    body[data-pdf-mode="invert"] .sol-body img { filter: invert(0.92) hue-rotate(180deg) brightness(0.95); }
+    body[data-pdf-mode="dim"] .sol-inner img { filter: brightness(0.78) contrast(1.06); }
+    body[data-pdf-mode="invert"] .sol-inner img { filter: invert(0.92) hue-rotate(180deg) brightness(0.95); }
 
     /* Edit Answer Key Modal */
     .modal-bg { position: fixed; inset: 0; z-index: 1200; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -576,7 +596,9 @@
         <button class="m-btn primary" onclick="closeSolModal()">✕ Close</button>
       </div>
     </div>
-    <div id="solBody" class="sol-body"></div>
+    <div id="solBody" class="sol-body">
+      <div id="solInner" class="sol-inner"></div>
+    </div>
   </div>
 
   <!-- Upgraded Edit Answer Key Modal -->
@@ -679,21 +701,24 @@
       scheduleAutoHide();
     }
 
-    /* Auto-Jumping & Pinch-to-Zoom Solution Popup */
+    /* Auto-Jumping & Smooth Pinch-to-Zoom Solution Popup */
     let solZoom = 1, solPanX = 0, solPanY = 0;
     function applySolZoom() {
+      const inner = document.getElementById("solInner");
       const body = document.getElementById("solBody");
       const pill = document.getElementById("solZoomPill");
       if (solZoom <= 1.02) {
-        body.classList.remove("is-zoomed");
-        body.style.transform = "none";
+        inner.classList.remove("is-zoomed");
+        inner.style.transform = "none";
+        body.style.overflowY = "auto";
         pill.style.display = "none";
         return;
       }
-      body.classList.add("is-zoomed");
-      const maxX = Math.max(0, body.offsetWidth * (solZoom - 1));
+      inner.classList.add("is-zoomed");
+      body.style.overflowY = "hidden";
+      const maxX = Math.max(0, inner.offsetWidth * (solZoom - 1));
       solPanX = Math.max(-maxX, Math.min(0, solPanX));
-      body.style.transform = `translate3d(${solPanX.toFixed(1)}px, ${solPanY.toFixed(1)}px, 0) scale(${solZoom.toFixed(3)})`;
+      inner.style.transform = `translate3d(${solPanX.toFixed(1)}px, ${solPanY.toFixed(1)}px, 0) scale(${solZoom.toFixed(3)})`;
       pill.textContent = `${solZoom.toFixed(1)}×`;
       pill.style.display = "inline-flex";
     }
@@ -706,8 +731,8 @@
       if (!sols.length) { showToast("info", "No solution pages found"); return; }
       const q = STATE.activeQ;
       const targetIdx = sols.findIndex(p => (p.questions || []).includes(q));
-      const body = document.getElementById("solBody");
-      body.innerHTML = sols.map((p, idx) =>
+      const inner = document.getElementById("solInner");
+      inner.innerHTML = sols.map((p, idx) =>
         `<img id="sol-img-${idx}" class="${idx === targetIdx ? 'sol-target' : ''}" src="./${BOOK_CFG.dir}/${CH_SLUG}/${p.image}" alt="Solution p.${p.page}" loading="${idx === targetIdx ? 'eager' : 'lazy'}" />`
       ).join("");
       document.getElementById("solTitle").textContent = targetIdx >= 0
@@ -729,12 +754,14 @@
     }
     (function setupSolZoom() {
       const body = document.getElementById("solBody");
+      const inner = document.getElementById("solInner");
       let pinching = false, startDist = 0, startZoom = 1, midX = 0, midY = 0, origX = 0, origY = 0;
       let panning = false, pStartX = 0, pStartY = 0, pBaseX = 0, pBaseY = 0, lastTap = 0;
+
       body.addEventListener("touchstart", (e) => {
         if (e.touches.length === 2) {
           pinching = true; panning = false;
-          const rect = body.getBoundingClientRect();
+          const rect = inner.getBoundingClientRect();
           const t0 = e.touches[0], t1 = e.touches[1];
           startDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
           startZoom = solZoom;
@@ -748,6 +775,7 @@
           pBaseX = solPanX; pBaseY = solPanY;
         }
       }, { passive: true });
+
       body.addEventListener("touchmove", (e) => {
         if (e.touches.length === 2 && pinching) {
           e.preventDefault();
@@ -765,11 +793,19 @@
         }
         if (panning && solZoom > 1.02) {
           e.preventDefault();
-          solPanX = pBaseX + (e.touches[0].clientX - pStartX);
-          solPanY = pBaseY + (e.touches[0].clientY - pStartY);
+          const dx = e.touches[0].clientX - pStartX;
+          const dy = e.touches[0].clientY - pStartY;
+          if (STATE.solRotated) {
+            solPanX = pBaseX + dy;
+            solPanY = pBaseY - dx;
+          } else {
+            solPanX = pBaseX + dx;
+            solPanY = pBaseY + dy;
+          }
           applySolZoom();
         }
       }, { passive: false });
+
       body.addEventListener("touchend", (e) => {
         if (pinching && e.touches.length < 2) {
           pinching = false;
@@ -1354,7 +1390,6 @@
 
     function setupCenterLineTracker(isTheory) {
       let ticking = false;
-      const scroller = isTheory ? document.getElementById("zoomViewport") : window;
       const onScroll = () => {
         if (STATE.zoom > 1.02) return;
         if (!isTheory && STATE.drawerOpen && !STATE.drawerLocked) closeDrawer();
@@ -1442,10 +1477,7 @@
       let panActive = false, panStartX = 0, panStartY = 0, panBaseX = 0, panBaseY = 0;
       let lastEdgeTapTime = 0, lastEdgeSide = null, lastZoomTapTime = 0;
 
-      // Exact button-center angles (degrees clockwise from 12 o'clock)
       const BEAM_DEG = { a: -67.5, b: -22.5, c: 22.5, d: 67.5, star: -135, move: 135 };
-      // Needle rotation using transform-origin: center top (0deg points down)
-      const NEEDLE_DEG = { a: 112.5, b: 157.5, c: 202.5, d: 247.5, star: 45, move: -45 };
 
       function setLit(choice) {
         currentChoice = choice;
@@ -1453,13 +1485,10 @@
         document.getElementById("w-star").classList.toggle("lit-star", choice === "star");
         document.getElementById("w-move").classList.toggle("lit-move", choice === "move");
         beam.className = "wheel-beam";
-        needle.className = "wheel-needle";
         wCenter.className = "w-center";
+        needle.classList.toggle("star", choice === "star");
         if (!choice) { wCenter.textContent = `Q.${STATE.activeQ}`; return; }
-        needle.classList.add("show");
-        needle.style.transform = `rotate(${NEEDLE_DEG[choice]}deg)`;
         if (choice === "star") {
-          needle.classList.add("star");
           beam.classList.add("wide", "show");
           beam.style.transform = `rotate(${BEAM_DEG.star}deg)`;
           wCenter.textContent = "★";
@@ -1488,7 +1517,7 @@
         if (e.touches.length === 2) {
           clearTimeout(timer); clearTimeout(dthTimer);
           wheelOpen = false; handoffScrub = false; dthArmed = false; dthActive = false;
-          overlay.classList.remove("show"); scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active"); clearDropHover();
+          overlay.classList.remove("show"); needle.classList.remove("show"); scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active"); clearDropHover();
           pinching = true; panActive = false; STATE.lastPinchEnd = Date.now();
           const rect = wrap.getBoundingClientRect(), t0 = e.touches[0], t1 = e.touches[1];
           pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY); pinchStartZoom = STATE.zoom;
@@ -1509,7 +1538,7 @@
         timer = setTimeout(() => {
           if (movedDuringTouch || pinching || dthActive) return;
           panActive = false; wheelOpen = true; wheel.classList.remove("shake"); burst.className = "wheel-burst";
-          setLit(null); overlay.classList.add("show"); if (navigator.vibrate) navigator.vibrate(20);
+          setLit(null); needle.classList.remove("show"); overlay.classList.add("show"); if (navigator.vibrate) navigator.vibrate(20);
         }, 260);
       }, { passive: true });
 
@@ -1549,10 +1578,19 @@
         }
         const dx = t.clientX - startX, dy = t.clientY - startY;
         if (wheelOpen) {
-          e.preventDefault(); const dist = Math.hypot(dx, dy); if (dist < 26) { setLit(null); return; }
+          e.preventDefault();
+          const dist = Math.hypot(dx, dy);
+
+          // Free-moving aiming line following exact finger position
+          const needleDeg = (Math.atan2(dy, dx) * 180) / Math.PI - 90;
+          const needleLen = Math.min(dist, 108);
+          needle.classList.add("show");
+          needle.style.height = `${needleLen.toFixed(1)}px`;
+          needle.style.transform = `rotate(${needleDeg.toFixed(1)}deg)`;
+
+          if (dist < 26) { setLit(null); needle.classList.remove("show"); return; }
           if (dy < 0) {
-            // Aligned slices matching exact button positions so B doesn't drift into A
-            const deg = (Math.atan2(dy, dx) * 180) / Math.PI; // -180 (left) to 0 (right)
+            const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
             if (deg < -135) setLit("a");
             else if (deg < -90) setLit("b");
             else if (deg < -45) setLit("c");
@@ -1562,7 +1600,7 @@
             else {
               setLit("move");
               if (dist > 58) {
-                wheelOpen = false; overlay.classList.remove("show"); handoffScrub = true;
+                wheelOpen = false; overlay.classList.remove("show"); needle.classList.remove("show"); handoffScrub = true;
                 lastX = t.clientX; lastY = t.clientY; accumX = 0; accumY = 0;
                 topBar.classList.add("scrub-active"); openDrawer(false);
                 scrubHud.textContent = `Q.${STATE.activeQ}`; scrubHud.style.left = `${t.clientX}px`; scrubHud.style.top = `${t.clientY}px`; scrubHud.classList.add("show");
@@ -1582,6 +1620,7 @@
         clearTimeout(dthTimer);
         if (pinching && e.touches.length < 2) { pinching = false; STATE.lastPinchEnd = Date.now(); if (STATE.zoom < 1.05) resetZoom(); return; }
         clearTimeout(timer); panActive = false;
+        needle.classList.remove("show");
         if (dthActive) { dthActive = false; dthArmed = false; scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active"); lastEdgeTapTime = 0; lastEdgeSide = null; if (!STATE.drawerLocked) closeDrawer(); return; }
         dthArmed = false;
         if (handoffScrub) {
@@ -1629,7 +1668,7 @@
 
       wrap.addEventListener("touchcancel", () => {
         clearTimeout(timer); clearTimeout(dthTimer); pinching = false; panActive = false; wheelOpen = false; handoffScrub = false;
-        dthArmed = false; dthActive = false; overlay.classList.remove("show"); scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
+        dthArmed = false; dthActive = false; overlay.classList.remove("show"); needle.classList.remove("show"); scrubHud.classList.remove("show"); topBar.classList.remove("scrub-active");
         clearDropHover(); if (!STATE.drawerLocked) closeDrawer();
       });
     }
