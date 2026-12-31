@@ -366,7 +366,7 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Full-Page Solution Popup Overlay */
+    /* Full-Page Solution Popup Overlay (with pinch-to-zoom & target highlight) */
     .sol-overlay {
       position: fixed; inset: 0; z-index: 1300;
       background: rgba(2, 6, 23, 0.85);
@@ -378,15 +378,22 @@
       padding: 10px 12px;
       background: var(--topbar-bg);
       border-bottom: 1px solid var(--border);
+      z-index: 2;
     }
     .sol-title { font-size: 14px; font-weight: 800; color: #bbf7d0; }
     [data-theme="light"] .sol-title { color: #14532d; }
     .sol-body {
       flex: 1; overflow-y: auto; padding: 10px 6px 28px;
       display: flex; flex-direction: column; gap: 10px;
+      touch-action: pan-y; transform-origin: 0 0;
     }
+    .sol-body.is-zoomed { touch-action: none; will-change: transform; }
     .sol-body img {
       width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); background: #fff;
+    }
+    .sol-body img.sol-target {
+      border: 2.5px solid var(--green);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
     }
     body[data-pdf-mode="dim"] .sol-body img { filter: brightness(0.78) contrast(1.06); }
     body[data-pdf-mode="invert"] .sol-body img { filter: invert(0.92) hue-rotate(180deg) brightness(0.95); }
@@ -498,7 +505,10 @@
   <div id="solOverlay" class="sol-overlay">
     <div class="sol-hdr">
       <span id="solTitle" class="sol-title">💡 Explanations &amp; Answer Key</span>
-      <button class="m-btn primary" onclick="closeSolModal()">✕ Close</button>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="solZoomPill" class="m-btn" style="display:none; color:var(--accent);" onclick="resetSolZoom()">1.0×</button>
+        <button class="m-btn primary" onclick="closeSolModal()">✕ Close</button>
+      </div>
     </div>
     <div id="solBody" class="sol-body"></div>
   </div>
@@ -582,17 +592,109 @@
       scheduleAutoHide();
     }
 
+    /* Auto-Jumping & Pinch-to-Zoom Solution Popup */
+    let solZoom = 1, solPanX = 0, solPanY = 0;
+    function applySolZoom() {
+      const body = document.getElementById("solBody");
+      const pill = document.getElementById("solZoomPill");
+      if (solZoom <= 1.02) {
+        body.classList.remove("is-zoomed");
+        body.style.transform = "none";
+        pill.style.display = "none";
+        return;
+      }
+      body.classList.add("is-zoomed");
+      const maxX = Math.max(0, body.offsetWidth * (solZoom - 1));
+      solPanX = Math.max(-maxX, Math.min(0, solPanX));
+      body.style.transform = `translate3d(${solPanX.toFixed(1)}px, ${solPanY.toFixed(1)}px, 0) scale(${solZoom.toFixed(3)})`;
+      pill.textContent = `${solZoom.toFixed(1)}×`;
+      pill.style.display = "inline-flex";
+    }
+    function resetSolZoom() {
+      solZoom = 1; solPanX = 0; solPanY = 0;
+      applySolZoom();
+    }
     function openSolModal() {
       const sols = STATE.data?.solution_pages || [];
       if (!sols.length) { showToast("info", "No solution pages found"); return; }
+      const q = STATE.activeQ;
+      const targetIdx = sols.findIndex(p => (p.questions || []).includes(q));
       const body = document.getElementById("solBody");
-      body.innerHTML = sols.map(p => `<img src="./${BOOK_CFG.dir}/${CH_SLUG}/${p.image}" alt="Solution p.${p.page}" loading="lazy" />`).join("");
-      document.getElementById("solTitle").textContent = `💡 Explanations (${sols.length} page${sols.length > 1 ? "s" : ""})`;
+      body.innerHTML = sols.map((p, idx) =>
+        `<img id="sol-img-${idx}" class="${idx === targetIdx ? 'sol-target' : ''}" src="./${BOOK_CFG.dir}/${CH_SLUG}/${p.image}" alt="Solution p.${p.page}" loading="${idx === targetIdx ? 'eager' : 'lazy'}" />`
+      ).join("");
+      document.getElementById("solTitle").textContent = targetIdx >= 0
+        ? `💡 Sol for Q.${q} (p.${sols[targetIdx].page})`
+        : `💡 Explanations (${sols.length} pages)`;
+      resetSolZoom();
       document.getElementById("solOverlay").classList.add("show");
+      if (targetIdx >= 0) {
+        requestAnimationFrame(() => {
+          document.getElementById(`sol-img-${targetIdx}`)?.scrollIntoView({ behavior: "auto", block: "start" });
+        });
+      }
     }
     function closeSolModal() {
+      resetSolZoom();
       document.getElementById("solOverlay").classList.remove("show");
     }
+    (function setupSolZoom() {
+      const body = document.getElementById("solBody");
+      let pinching = false, startDist = 0, startZoom = 1, midX = 0, midY = 0, origX = 0, origY = 0;
+      let panning = false, pStartX = 0, pStartY = 0, pBaseX = 0, pBaseY = 0, lastTap = 0;
+      body.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          pinching = true; panning = false;
+          const rect = body.getBoundingClientRect();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          startDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+          startZoom = solZoom;
+          midX = (t0.clientX + t1.clientX) / 2; midY = (t0.clientY + t1.clientY) / 2;
+          origX = (midX - rect.left) / solZoom; origY = (midY - rect.top) / solZoom;
+          return;
+        }
+        if (solZoom > 1.02) {
+          panning = true;
+          pStartX = e.touches[0].clientX; pStartY = e.touches[0].clientY;
+          pBaseX = solPanX; pBaseY = solPanY;
+        }
+      }, { passive: true });
+      body.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pinching) {
+          e.preventDefault();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+          if (startDist < 30) return;
+          const next = Math.max(1, Math.min(3.5, startZoom * (dist / startDist)));
+          const nMidX = (t0.clientX + t1.clientX) / 2, nMidY = (t0.clientY + t1.clientY) / 2;
+          const dZ = next - solZoom;
+          solPanX += (nMidX - midX) - origX * dZ;
+          solPanY += (nMidY - midY) - origY * dZ;
+          solZoom = next; midX = nMidX; midY = nMidY;
+          applySolZoom();
+          return;
+        }
+        if (panning && solZoom > 1.02) {
+          e.preventDefault();
+          solPanX = pBaseX + (e.touches[0].clientX - pStartX);
+          solPanY = pBaseY + (e.touches[0].clientY - pStartY);
+          applySolZoom();
+        }
+      }, { passive: false });
+      body.addEventListener("touchend", (e) => {
+        if (pinching && e.touches.length < 2) {
+          pinching = false;
+          if (solZoom < 1.05) resetSolZoom();
+          return;
+        }
+        panning = false;
+        if (solZoom > 1.02) {
+          const now = Date.now();
+          if (now - lastTap < 300) { resetSolZoom(); lastTap = 0; }
+          else lastTap = now;
+        }
+      });
+    })();
 
     function updateLoadBar() {
       const bar = document.getElementById("loadBar");

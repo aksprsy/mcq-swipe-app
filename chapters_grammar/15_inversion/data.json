@@ -7,6 +7,10 @@
     {
       "page": 242,
       "image": "page_248.png"
+    },
+    {
+      "page": 243,
+      "image": "page_249.png"
     }
   ],
   "pages": [
@@ -38,7 +42,29 @@
   "solution_pages": [
     {
       "page": 244,
-      "image": "page_250.png"
+      "image": "page_250.png",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
     }
   ],
   "answers": {

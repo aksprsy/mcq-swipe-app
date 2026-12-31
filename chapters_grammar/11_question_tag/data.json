@@ -11,6 +11,10 @@
     {
       "page": 183,
       "image": "page_189.png"
+    },
+    {
+      "page": 184,
+      "image": "page_190.png"
     }
   ],
   "pages": [
@@ -204,15 +208,40 @@
   "solution_pages": [
     {
       "page": 189,
-      "image": "page_195.png"
+      "image": "page_195.png",
+      "questions": []
     },
     {
       "page": 190,
-      "image": "page_196.png"
+      "image": "page_196.png",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
     },
     {
       "page": 191,
-      "image": "page_197.png"
+      "image": "page_197.png",
+      "questions": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
     }
   ],
   "answers": {

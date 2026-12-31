@@ -35,11 +35,30 @@
   "solution_pages": [
     {
       "page": 246,
-      "image": "page_252.png"
+      "image": "page_252.png",
+      "questions": [
+        1,
+        2,
+        3,
+        4
+      ]
     },
     {
       "page": 247,
-      "image": "page_253.png"
+      "image": "page_253.png",
+      "questions": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
     }
   ],
   "answers": {

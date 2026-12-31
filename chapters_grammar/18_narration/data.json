@@ -23,6 +23,10 @@
     {
       "page": 291,
       "image": "page_297.png"
+    },
+    {
+      "page": 292,
+      "image": "page_298.png"
     }
   ],
   "pages": [
@@ -248,55 +252,218 @@
   "solution_pages": [
     {
       "page": 306,
-      "image": "page_312.png"
+      "image": "page_312.png",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "page": 307,
-      "image": "page_313.png"
+      "image": "page_313.png",
+      "questions": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
     },
     {
       "page": 308,
-      "image": "page_314.png"
+      "image": "page_314.png",
+      "questions": [
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
     },
     {
       "page": 309,
-      "image": "page_315.png"
+      "image": "page_315.png",
+      "questions": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
     },
     {
       "page": 310,
-      "image": "page_316.png"
+      "image": "page_316.png",
+      "questions": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
     },
     {
       "page": 311,
-      "image": "page_317.png"
+      "image": "page_317.png",
+      "questions": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
     },
     {
       "page": 312,
-      "image": "page_318.png"
+      "image": "page_318.png",
+      "questions": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ]
     },
     {
       "page": 313,
-      "image": "page_319.png"
+      "image": "page_319.png",
+      "questions": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
     },
     {
       "page": 314,
-      "image": "page_320.png"
+      "image": "page_320.png",
+      "questions": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
     },
     {
       "page": 315,
-      "image": "page_321.png"
+      "image": "page_321.png",
+      "questions": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ]
     },
     {
       "page": 316,
-      "image": "page_322.png"
+      "image": "page_322.png",
+      "questions": [
+        119,
+        120,
+        121,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ]
     },
     {
       "page": 317,
-      "image": "page_323.png"
+      "image": "page_323.png",
+      "questions": [
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        137,
+        138,
+        139
+      ]
     },
     {
       "page": 318,
-      "image": "page_324.png"
+      "image": "page_324.png",
+      "questions": [
+        140
+      ]
     }
   ],
   "answers": {
