@@ -1119,13 +1119,30 @@
       });
     }
     function resetZoom() {
-      const keepPage = STATE.activePageIdx;
+      // Find whichever page is actually in the center of the screen right now
+      const midY = window.innerHeight / 2;
+      const midX = window.innerWidth / 2;
+      let keepPage = STATE.activePageIdx;
+      for (const card of document.querySelectorAll(".page-card")) {
+        const r = card.getBoundingClientRect();
+        const hit = STATE.theoryRotated
+          ? (r.left <= midX && r.right >= midX)
+          : (r.top <= midY && r.bottom >= midY);
+        if (hit) {
+          keepPage = parseInt(card.dataset.idx, 10);
+          break;
+        }
+      }
+      STATE.activePageIdx = keepPage;
+
       STATE.zoom = 1; STATE.panX = 0; STATE.panY = 0;
       const wrap = document.getElementById("pagesWrap");
       wrap.classList.remove("is-zoomed"); wrap.style.transform = "none";
       document.getElementById("zoomPill").classList.remove("show");
       document.getElementById("zoomRail").classList.remove("show");
-      requestAnimationFrame(() => document.getElementById(`page-${keepPage}`)?.scrollIntoView({ behavior: "auto", block: "start" }));
+      requestAnimationFrame(() =>
+        document.getElementById(`page-${keepPage}`)?.scrollIntoView({ behavior: "auto", block: "start" })
+      );
       if (navigator.vibrate) navigator.vibrate(12);
     }
 
